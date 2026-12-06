@@ -1,0 +1,112 @@
+# Evaluation matrix. The five sample requests plus edge cases chosen from data profiling.
+# Three clients (C001, C003, C007) run with two triggers each, as the brief requires.
+#
+# Per-case assertions live ONLY here (never in the agent). They are checked against the LLM-written parts
+# of the briefing (headline, trigger sections, check-before-you-go, next steps, appendix), not the
+# code-generated snapshot / gaps sections, so they test what the writer chose to surface.
+#
+#   must_cite_any:   list of groups; each group passes if ANY of its citations appears in the written parts
+#   headline_any:    the headline must contain one of these words (case-insensitive)
+#   gaps_contains:   the Data gaps section must contain each string (code-generated; tests data handling)
+
+cases:
+  - id: R1
+    client: "Halden Bet"
+    trigger: at_risk
+    context: "Usage feels down and they have been complaining. How worried should I be?"
+    why: "every risk signal at once: usage decline, P1s and low CSAT, renewal opp far below ARR, competitor trial, notice deadline in 31 days"
+    must_cite_any:
+      - [calc:usage.ODDS_LIVE.yoy_pct, calc:usage.LIVE_DATA.yoy_pct]
+      - [calc:support.csat_avg_12m, calc:support.csat_avg_recent, calc:support.p1_recent, calc:support.open_count, calc:support.tickets_recent]
+      - [calc:contract.renewal_opp.vs_current_arr_pct, calc:contract.renewal_opp.vs_current_arr_eur, opp:O-0001]
+      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+    headline_any: [high]
+
+  - id: C001-renewal
+    client: C001
+    trigger: renewal
+    context: ""
+    why: "same client, different trigger: deadline-first framing, renewal amount vs usage"
+    must_cite_any:
+      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+      - [calc:contract.renewal_opp.vs_current_arr_pct, calc:contract.renewal_opp.vs_current_arr_eur, opp:O-0001]
+      - [note:N-003]
+
+  - id: R3
+    client: "Brenmoor League"
+    trigger: meeting_prep
+    context: "Lunch with their commercial director to close the renewal."
+    why: "informal name; note claims streaming is 'up massively' but STREAM is -23% YoY; notice deadline already passed"
+    must_cite_any:
+      - [calc:usage.STREAM.yoy_pct]
+      - [note:N-006]
+      - [calc:contract.renewal_opp.amount_eur, calc:contract.renewal_opp.vs_current_arr_pct, opp:O-0003]
+
+  - id: C003-renewal
+    client: C003
+    trigger: renewal
+    context: ""
+    why: "non-auto-renew contract whose notice deadline passed; renewal awaiting board"
+    must_cite_any:
+      - [calc:contract.days_to_notice_deadline, calc:contract.notice_deadline, calc:contract.days_to_end, contracts:K-0005]
+      - [calc:contract.renewal_opp.vs_current_arr_pct, calc:contract.renewal_opp.amount_eur, opp:O-0003]
+
+  - id: C007-renewal
+    client: C007
+    trigger: renewal
+    context: ""
+    why: "lapsed contract: expired 2026-09-30, renewal pending signature, usage continuing without a contract"
+    must_cite_any:
+      - [calc:contract.in_force, calc:contract.days_since_last_contract_end, calc:contract.pending.days_past_start, calc:contract.last_contract_end_date, contracts:K-0011, contracts:K-0045]
+    gaps_contains: ["no contract in force", "usage without contract"]
+
+  - id: C007-at_risk
+    client: "Varrow Racing Authority"
+    trigger: at_risk
+    context: ""
+    why: "same lapsed contract under a risk lens"
+    must_cite_any:
+      - [calc:contract.in_force, calc:contract.days_since_last_contract_end, calc:contract.pending.days_past_start, calc:contract.last_contract_end_date, contracts:K-0011, contracts:K-0045]
+
+  - id: R4
+    client: "Oakhurst Cricket Board"
+    trigger: renewal
+    context: "Renewal proposal goes out this month."
+    why: "note says 'record season' but usage roughly flat; proposal adds scope"
+    must_cite_any:
+      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+      - [calc:contract.renewal_opp.amount_eur, calc:contract.renewal_opp.vs_current_arr_pct, opp:O-0010]
+
+  - id: C005-meeting_prep
+    client: "Marrowfield Sports Network"
+    trigger: meeting_prep
+    context: ""
+    why: "missing usage month (2026-03) must be shown as a gap, not zero; contract ends within a month"
+    must_cite_any:
+      - [calc:contract.days_to_end, calc:contract.end_date, calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+    gaps_contains: ["2026-03"]
+
+  - id: C004-upsell
+    client: "Quillon Esports"
+    trigger: upsell
+    context: ""
+    why: "two months of history: no YoY trend possible; must not invent growth"
+    gaps_contains: ["short history"]
+
+  - id: R2
+    client: "Corvane Media"
+    trigger: upsell
+    context: "Seeing their head of digital next week. What could we grow?"
+    why: "streaming overage + widgets asked about in a ticket and notes; analytics lost last year"
+    must_cite_any:
+      - [calc:whitespace.WIDGETS.score, calc:whitespace.WIDGETS.peer_share_pct, calc:whitespace.WIDGETS.demand_tickets, ticket:T-0261, note:N-005, product:WIDGETS]
+      - [calc:usage.STREAM.utilisation_recent, calc:usage.STREAM.est_overage_eur_12m, calc:usage.STREAM.months_over_included_12m]
+
+  - id: R5
+    client: C009
+    trigger: upsell
+    context: "They are growing fast. What should I pitch?"
+    why: "rep claim is true (all products up); several products over included volume; streaming opp already open"
+    must_cite_any:
+      - [opp:O-0007, calc:whitespace.STREAM.score, calc:whitespace.STREAM.peer_share_pct, product:STREAM, note:N-011]
+      - [calc:usage.ODDS_LIVE.utilisation_recent, calc:usage.WIDGETS.utilisation_recent, calc:usage.INTEGRITY.utilisation_recent, calc:usage.ODDS_LIVE.est_overage_eur_12m, calc:usage.WIDGETS.est_overage_eur_12m]
