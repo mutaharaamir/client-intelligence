@@ -1,0 +1,37 @@
+# LLM providers. The agent picks the first provider whose key env var is set (in this order), unless
+# LLM_PROVIDER forces one. LLM_MODEL overrides the default model; LLM_BASE_URL points the OpenAI-compatible
+# adapter at any endpoint (Ollama, Groq, Azure, vLLM...).
+#
+# Prices are USD per million tokens, used only for the cost estimate in trace.json. They are approximate
+# and may be out of date: edit them here, or set LLM_PRICE_IN / LLM_PRICE_OUT.
+
+providers:
+  anthropic:
+    key_env: ANTHROPIC_API_KEY
+    sdk: anthropic
+    default_model: claude-haiku-5-5
+    prices: {claude-haiku-5-5: [0.10, 0.50], claude-sonnet-5-5: [2.00, 10.00], claude-opus-5-5: [4.00, 20.00]}
+  openai:
+    key_env: OPENAI_API_KEY
+    sdk: openai
+    default_model: gpt-5-mini
+    prices: {gpt-5-mini: [0.25, 2.00]}
+  gemini:
+    key_env: GEMINI_API_KEY
+    sdk: openai
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    default_model: gemini-2.5-flash
+    prices: {gemini-2.5-flash: [0.30, 2.50]}
+  openrouter:
+    key_env: OPENROUTER_API_KEY
+    sdk: openai
+    base_url: https://openrouter.ai/api/v1
+    default_model: anthropic/claude-haiku-4.5
+    prices: {}
+  fake:
+    key_env: null
+    sdk: fake
+    default_model: fake-deterministic
+    prices: {}
+
+detection_order: [anthropic, openai, gemini, openrouter]

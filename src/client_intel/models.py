@@ -69,7 +69,37 @@ class Claim(BaseModel):
 
 
 class Conflict(BaseModel):
+    """Result of checking one claim against the facts (deterministic, see comparator.py)."""
+
     claim: Claim
-    fact_id: str
-    verdict: Literal["contradicted", "supported", "uncheckable"]
+    fact_ids: list[str] = Field(default_factory=list)
+    verdict: Literal["contradicted", "supported", "partly_supported", "uncheckable"]
     explanation: str
+    dated: bool = False
+
+
+class Bullet(BaseModel):
+    text: str
+    cites: list[str] = Field(default_factory=list)
+
+
+class Section(BaseModel):
+    title: str
+    bullets: list[Bullet] = Field(default_factory=list)
+
+
+class Draft(BaseModel):
+    """Writer output. Numbers appear only as {{fact_id}} placeholders inside bullet text."""
+
+    headline: list[Bullet] = Field(default_factory=list)
+    sections: list[Section] = Field(default_factory=list)
+    check_before_you_go: list[Bullet] = Field(default_factory=list)
+    next_steps: list[Bullet] = Field(default_factory=list)
+    appendix: list[Bullet] = Field(default_factory=list)
+
+
+class Plan(BaseModel):
+    focus: str = ""
+    lead_findings: list[str] = Field(default_factory=list)
+    rep_claims: list[Claim] = Field(default_factory=list)
+    extra_tools: list[str] = Field(default_factory=list)

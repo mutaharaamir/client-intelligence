@@ -1,0 +1,194 @@
+"""Verifier, comparator and end-to-end (fake LLM) tests."""
+
+import json
+
+import pytest
+
+from client_intel.comparator import check_claims
+from client_intel.facts import FactTable, fmt
+from client_intel.llm import LLM, detect_provider
+from client_intel.models import Bullet, Claim, Draft, Section
+from client_intel.orchestrator import ResolutionError, run
+from client_intel.tools import run_tool
+from client_intel.verifier import verify
+
+TOOLS = [
+    "client_profile",
+    "contract_status",
+    "usage_trend",
+    "support_summary",
+    "opportunities",
+    "meeting_notes",
+    "data_quality",
+]
+
+
+@pytest.fixture(scope="module")
+def c001():
+    results = {t: run_tool(t, "C001") for t in TOOLS}
+    return FactTable.build(list(results.values())), results
+
+
+def _verify(facts, bullets, row_text=None):
+    d = Draft(
+        headline=[Bullet(text="Headline {{contract.arr_eur}}")],
+        sections=[Section(title="S", bullets=bullets)],
+    )
+    return verify(d, facts, row_text or {}, ["S"])
+
+
+# ---------- verifier ----------
+def test_verifier_keeps_grounded_bullet(c001):
+    facts, _ = c001
+    clean, rep = _verify(facts, [Bullet(text="In-play usage is {{usage.ODDS_LIVE.yoy_pct}} year on year.")])
+    assert len(clean.sections[0].bullets) == 1 and not rep.removed
+
+
+def test_verifier_removes_literal_number(c001):
+    facts, _ = c001
+    clean, rep = _verify(facts, [Bullet(text="Usage fell 40% {{usage.ODDS_LIVE.yoy_pct}}.")])
+    assert not clean.sections[0].bullets
+    assert "number" in rep.removed[0].reasons[0]
+
+
+def test_verifier_removes_unknown_placeholder(c001):
+    facts, _ = c001
+    clean, rep = _verify(facts, [Bullet(text="Churn probability is {{risk.churn_probability}}.")])
+    assert not clean.sections[0].bullets and "unknown fact" in rep.removed[0].reasons[0]
+
+
+def test_verifier_removes_uncited_and_fake_citation(c001):
+    facts, _ = c001
+    clean, rep = _verify(
+        facts, [Bullet(text="The client is unhappy."), Bullet(text="They love us.", cites=["note:N-999"])]
+    )
+    assert not clean.sections[0].bullets and len(rep.removed) == 2
+
+
+def test_verifier_allows_numbers_quoted_from_cited_note(c001):
+    facts, results = c001
+    note = results["meeting_notes"].data["notes"][-1]  # any real note
+    row_text = {note["cite"]: "renewal basically agreed at around +10%, pending board"}
+    clean, rep = _verify(
+        facts, [Bullet(text='Notes say renewal is "around +10%".', cites=[note["cite"]])], row_text
+    )
+    assert clean.sections[0].bullets, rep.removed
+
+
+def test_verifier_allows_evidence_dates_and_priorities(c001):
+    facts, _ = c001
+    t = run_tool("support_summary", "C001").data["open_tickets"][0]
+    clean, rep = _verify(
+        facts,
+        [
+            Bullet(
+                text="An open P1 ticket needs closing before 2026-12-02.",
+                cites=[t["cite"], "calc:contract.notice_deadline"],
+            )
+        ],
+    )
+    assert clean.sections[0].bullets, rep.removed
+
+
+def test_verifier_flags_missing_required_section(c001):
+    facts, _ = c001
+    d = Draft(headline=[Bullet(text="x {{contract.arr_eur}}")], sections=[])
+    _, rep = verify(d, facts, {}, ["Renewal position"])
+    assert rep.missing_sections == ["Renewal position"]
+
+
+# ---------- formatting ----------
+def test_fmt(c001):
+    facts, _ = c001
+    assert fmt(facts.facts["contract.arr_eur"]) == "€752,000"
+    assert fmt(facts.facts["usage.ODDS_LIVE.yoy_pct"]) == "-40.0%"
+    assert fmt(facts.facts["contract.days_to_notice_deadline"]) == "31 days"
+
+
+# ---------- comparator ----------
+def test_comparator_flags_note_contradicting_data():
+    results = [run_tool(t, "C003") for t in ["usage_trend", "contract_status"]]
+    facts = FactTable.build(results)
+    up = Claim(source="note:x", topic="usage", product_id="STREAM", direction="up", quote="up massively")
+    ten = Claim(source="note:x", topic="contract", stated_magnitude_pct=10, quote="around +10%")
+    out = check_claims([up, ten], facts, {})
+    assert out[0].verdict == "contradicted"
+    assert out[1].verdict == "supported"  # CRM renewal opp is +10.0% vs ARR
+
+
+def test_comparator_rep_context_growth_claim():
+    facts = FactTable.build([run_tool("usage_trend", "C009")])
+    c = Claim(source="rep_context", topic="usage", direction="up", quote="growing fast")
+    assert check_claims([c], facts, {})[0].verdict == "supported"
+
+
+def test_comparator_uncheckable_competitor():
+    facts = FactTable.build([run_tool("usage_trend", "C001")])
+    c = Claim(source="note:x", topic="competitor", quote="trialling another supplier")
+    assert check_claims([c], facts, {})[0].verdict == "uncheckable"
+
+
+# ---------- LLM layer ----------
+def test_no_key_gives_actionable_message(monkeypatch, tmp_path):
+    for k in [
+        "ANTHROPIC_API_KEY",
+        "OPENAI_API_KEY",
+        "GEMINI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "LLM_PROVIDER",
+        "LLM_BASE_URL",
+    ]:
+        monkeypatch.setenv(k, "")
+    monkeypatch.setattr("client_intel.llm.client.REPO_ROOT", tmp_path)  # no .env
+    with pytest.raises(Exception, match="No LLM API key found"):
+        detect_provider()
+
+
+def test_provider_detected_from_named_key(monkeypatch, tmp_path):
+    for k in [
+        "ANTHROPIC_API_KEY",
+        "GEMINI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "LLM_PROVIDER",
+        "LLM_MODEL",
+        "LLM_BASE_URL",
+    ]:
+        monkeypatch.setenv(k, "")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setattr("client_intel.llm.client.REPO_ROOT", tmp_path)
+    cfg = detect_provider()
+    assert cfg.name == "openai" and cfg.model
+
+
+# ---------- end to end ----------
+@pytest.fixture
+def fake_llm(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "fake")
+    return LLM(use_cache=False)
+
+
+@pytest.mark.parametrize(
+    "cid,trigger", [("C001", "at_risk"), ("C007", "renewal"), ("C004", "upsell"), ("C005", "meeting_prep")]
+)
+def test_end_to_end_fake(fake_llm, tmp_path, cid, trigger):
+    r = run(cid, trigger, "", llm=fake_llm, out_dir=tmp_path, log=lambda *_: None)
+    md = r.briefing_path.read_text()
+    for heading in [
+        "## Headline",
+        "## Account snapshot",
+        "## Check before you go",
+        "## Recommended next steps",
+        "## Data gaps & confidence",
+        "## Verification notes",
+    ]:
+        assert heading in md
+    ev = json.loads(r.evidence_path.read_text())
+    assert ev["facts"] and "issues" in ev
+    trace = json.loads(r.trace_path.read_text())
+    assert any(s["name"].startswith("tool:") for s in trace["stages"])
+    assert "{{" not in md  # every placeholder rendered
+
+
+def test_unresolvable_client_stops(fake_llm, tmp_path):
+    with pytest.raises(ResolutionError):
+        run("Media", "renewal", llm=fake_llm, out_dir=tmp_path, log=lambda *_: None)
