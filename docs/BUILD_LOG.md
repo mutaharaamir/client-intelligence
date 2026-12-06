@@ -19,3 +19,8 @@ How the coding agent (Claude Code) was steered, and what had to be corrected. Ne
   it. Decision: cite the client row as the query scope rather than relax the test.
 - Tool tests assert values computed during profiling (independent scratch scripts), e.g. C001 notice
   deadline 2026-12-02, ODDS_LIVE −40% YoY, C006 duplicate month counted once, C004 has no YoY.
+- **Fake provider from day one.** No API key was available while building, so a deterministic `fake`
+  provider lets the whole DAG (planner → writer → verifier → render) run in tests. The fake writer fails
+  the eval's must-surface checks (as it should — it's a template), which showed the checks discriminate.
+- **Sweep with the fake provider: 100/100 client×trigger runs** complete with zero errors, numbers and
+  citations checks passing — evidence the plumbing has no client-specific assumptions.

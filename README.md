@@ -1,1 +1,248 @@
-# Client intelligence agent (README written at the end)
+# Client intelligence agent
+
+Give it a client and a trigger. It produces a one-page briefing for a sales rep in which **every figure comes
+from code and every statement is cited**, plus an evidence file and a run trace.
+
+```bash
+uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been complaining."
+# ✓ Using anthropic (claude-haiku-5-5)
+# ✓ C001 at_risk: 21 statements checked, 21 passed, 0 removed, 0 flagged | 4 LLM calls, ... tokens, $0.00x, 9s
+#   briefing: out/C001_at_risk/briefing.md   evidence: .../evidence.json   trace: .../trace.json
+```
+
+Sample outputs from the evaluation runs are in [`out/`](out/), and results are in [`eval/results.md`](eval/results.md).
+
+## How to run it (clean checkout)
+
+Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is fetched automatically.
+
+```bash
+uv sync
+cp .env.example .env        # then set ONE key: ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY or OPENROUTER_API_KEY
+uv run brief "<client name or ID>" <renewal|meeting_prep|upsell|at_risk> [--context "..."]
+```
+
+- **Bring any key.** The provider is detected from whichever key variable is set, and a cheap default model
+  is used ([`config/providers.yaml`](config/providers.yaml)). `LLM_MODEL` overrides the model. `LLM_BASE_URL`
+  points at any OpenAI-compatible endpoint (Ollama, Groq, Azure, vLLM).
+- **Fail fast on a bad key.** Startup makes a free "list models" call and either prints
+  `✓ Using <provider> (<model>)` or stops with a plain message, such as "ANTHROPIC_API_KEY was rejected (401)",
+  "no credit left", or "model not found: set LLM_MODEL".
+- **No key?** `LLM_PROVIDER=fake uv run brief C001 renewal` runs the whole pipeline offline with a deterministic
+  stand-in model. Useful for checking the plumbing; the writing is deliberately dumb.
+- Other commands:
+  - `uv run pytest -q` runs the unit, guard and end-to-end tests (no key needed).
+  - `uv run brief-eval` runs the evaluation matrix.
+  - `uv run brief-eval --sweep` runs all 25 clients × 4 triggers.
+  - `--no-cache` forces fresh LLM calls.
+
+Each run writes `out/<client_id>_<trigger>/` containing:
+
+| File | Contents |
+|---|---|
+| `briefing.md` | The briefing |
+| `evidence.json` | Every fact with its value, display string, label and source rows. Also data issues, claim checks, raw tool outputs, the writer's draft *before* verification, and what the verifier removed or flagged |
+| `trace.json` | Every stage, with start offset, duration, thread, LLM tokens and cost, and stage-specific info |
+
+## Design
+
+### Flow: a fixed DAG with no framework
+```
+ request ─► preflight ─► resolve client ─► trigger config (triggers.yaml)
+                                               │
+              ┌────────────── parallel ────────┴──────────────────────┐
+              │ deterministic tools (pandas)        LLM notes extractor│
+              │ contract · usage · support · pipeline   notes → claims │
+              │ notes · whitespace · profile · data quality            │
+              └──────────────────────────┬─────────────────────────────┘
+                                         ▼
+          LLM planner (emphasis + checkable claims in the rep's context; may add tools, never drop them)
+                                         ▼
+          fact table  ─►  claim checks (code: notes / rep claims vs data)  ─►  LLM writer ({{fact_id}} placeholders)
+                                         ▼
+          verifier: deterministic gate (remove + list)  ─►  semantic LLM check (flag only)  ─►  render
+```
+[`orchestrator.py`](src/client_intel/orchestrator.py) is one readable function. I chose a fixed pipeline over
+an autonomous tool-calling loop because the work is the same shape every time. A fixed DAG is predictable,
+cheap, easy to trace, and easy to test, and the brief values "as simple as works".
+
+| Step | What it does | Model? |
+|---|---|---|
+| Resolve | ID, then exact name, then fuzzy match. Stops with candidates if ambiguous ("Media" → asks); never guesses | no |
+| Trigger config | [`config/triggers.yaml`](config/triggers.yaml) sets the required tools, sections, emphasis, key questions and thresholds per trigger | no |
+| Tools | 9 deterministic pandas tools. Each returns facts (`fact_id`, value, unit, label, **source row IDs**) plus records the writer can cite | no |
+| Notes extractor | Turns free-text meeting notes into structured claims (topic, product, direction, stated %, verbatim quote) | **yes** |
+| Planner | Picks 2–4 lead findings and extracts checkable claims from the rep's context (e.g. "growing fast" → usage up). It may add tools from an allow-list but cannot remove required ones | **yes** |
+| Claim checks | Code compares each claim with the facts: usage direction vs year on year (±5% counts as flat), a stated renewal % vs the CRM opportunity vs ARR, complaints vs the ticket trend. Contradictions become "Check before you go" items | no |
+| Writer | Writes structured JSON sections. **It never types a number:** it refers to `{{usage.ODDS_LIVE.yoy_pct}}` and code substitutes the value and citation. Non-numeric claims cite rows (`[note:N-003]`, `[ticket:T-0284]`) | **yes** |
+| Verifier | A deterministic gate, then an advisory semantic check (below) | gate: no; check: **yes** |
+| Render | Values, citations, account snapshot table, confidence levels, data gaps section. All code | no |
+
+**Where the model is used and why.** The model is used only where language is the job:
+- reading notes
+- interpreting the rep's request
+- choosing emphasis
+- writing
+- judging whether wording matches evidence
+
+Everything numeric, every threshold and every confidence level is code. This makes figures correct by
+construction and makes behaviour the same for every client.
+
+### Generality
+- No logic for particular clients anywhere.
+- `tests/test_guards.py` **fails the build** if any client ID, client name, record ID or system-clock call
+  appears in `src/`, `config/` or `prompts/`.
+- Thresholds such as "big move", "low CSAT" and "notice soon" are in config and apply to every client equally.
+- `brief-eval --sweep` runs all 100 combinations of client and trigger.
+- A new trigger is a YAML entry: `question`, `required_tools`, `sections`, `emphasis`.
+
+### Numbers and citations
+- Tools return each figure as a `Fact`. The fact table formats it once (e.g. `-40.0%`, `€752,000`,
+  `31 days`), and that display string is stored in `evidence.json`.
+- A rendered value carries its citation: `**-40.0%** [calc:usage.ODDS_LIVE.yoy_pct]`. A `calc:` citation
+  resolves in `evidence.json → facts`, which lists the input rows. Values copied straight from a source row
+  cite that row instead, e.g. `[contracts:K-0002]`.
+- Key metric definitions:
+  - **Usage trend:** last 3 full months vs the same 3 months a year earlier. This is the primary metric
+    because usage is strongly seasonal, with a summer dip every year. Last 3 vs the previous 3 is also shown,
+    labelled as seasonal.
+  - **Utilisation:** used ÷ included volume.
+  - **Estimated overage:** excess units × the contract's overage rate.
+  - **Notice deadline:** end date − notice period.
+  - **Support:** last 90 days vs the 90 days before.
+  - **White space:** products not held, scored with a documented additive score (segment fit, peer adoption,
+    related products, prerequisites, demand signals, recent lost opportunity). The components are shown, not
+    just the total.
+
+### Verifier: what happens when a check fails
+Deterministic checks, run on every bullet:
+1. Every placeholder resolves to a fact.
+2. There are **no literal numbers in the prose**. Allowed exceptions: P1–P4 labels, cited record IDs, dates
+   present in the evidence, and numbers quoted verbatim from a record the bullet cites, such as a note's
+   "+10%".
+3. Every bullet has a citation, and every citation exists in the evidence.
+4. All required sections are present.
+
+**A failing bullet is removed and listed under "Verification notes"**, with the reason. There is no repair
+loop. The reasons:
+- **Safe:** nothing unsupported reaches the rep.
+- **Honest:** removals are shown, not hidden.
+- **Simple and cheap:** no second writer call, and the result is deterministic.
+
+The cost is that a removed point is lost from that briefing. The removal rate is therefore tracked in the eval.
+
+The **semantic check** is one cheap LLM call. It asks whether each statement's wording is supported by the
+facts and records it cites, catching things like "growing" next to a negative number or a fact from the wrong
+product. It **only flags** (⚠ inline, plus a verification note), because an LLM judge can also be wrong.
+
+A deterministic safety net also sits in front of the verifier. If the claim checks found a contradiction
+that the writer didn't raise, code adds a templated "Check before you go" bullet.
+
+### Honest data handling
+[`loader.py`](src/client_intel/loader.py) is the only module that reads files, so it is the only module that
+would change to read from a warehouse. It cleans on load and logs every action:
+- **Duplicates:** exact duplicate rows are dropped, keeping the first. The dropped IDs are logged.
+- **Same key, different values:** all rows are kept and the value is treated as unknown.
+- **Missing months:** never filled in.
+- **Blank included volume:** utilisation is treated as unknown.
+
+Tools add their own issues, for example:
+- short history (no year-on-year figure is computed)
+- no contract in force
+- usage without a contract
+- stale or missing notes
+- sparse CSAT
+- truncated contract history
+
+The **Data gaps & confidence** section lists every issue with its source rows. It also shows a per-area
+confidence level (High / Medium / Low / Unknown) **computed in code** from the issues that affect that area,
+plus an overall level.
+
+What the profiling found in the starter data:
+- duplicate usage, contract and ticket rows
+- a missing month for one client
+- a client with two months of history
+- a lapsed contract with a pending renewal and usage continuing
+- contract history that starts later than `customer_since` for 17 clients
+- meeting notes that contradict the usage data
+
+Tests assert each of these.
+
+## Evaluation
+
+`uv run brief-eval` runs [`eval/cases.yaml`](eval/cases.yaml): the 5 sample requests plus 6 edge cases,
+11 runs in total. Three clients each run with two triggers. Checks:
+
+| Check | How |
+|---|---|
+| **numbers** | [`eval/number_scan.py`](eval/number_scan.py) **shares no code with the agent**. It reads only `briefing.md` and `evidence.json` and fails on any number in the briefing that isn't in the evidence. Unit-tested to catch invented numbers and dates |
+| **citations** | Every bullet in the written sections has a citation, and every citation exists in the evidence |
+| **sections** | All required headings are present |
+| **must_cite** | Per case, in the eval file only: did the writer surface the key signals? Checked via citations, e.g. R3 must cite both `usage.STREAM.yoy_pct` and the note that contradicts it |
+| **headline / gaps** | Per case: headline verdict word; data gaps section discloses the planted problem |
+
+RESULTS_PLACEHOLDER
+
+## Known limitations
+- **Whitespace demand signals** come from tickets and opportunities only. Interest expressed in notes reaches
+  the writer through the extractor's claims, not through the score.
+- **Claim checking covers usage, contract % and support direction.** Other claims (competitor, intent,
+  sentiment) are passed through as cited context, not verified.
+- **The semantic check is advisory** and uses the same small model as the writer. It can miss things or flag
+  wrongly.
+- **Removal without repair** means a briefing can lose a useful point when the writer slips. The eval reports
+  how often this happens.
+- **Thresholds are judgement calls** (±5% flat band, 90-day support window, 3-month usage window). They are
+  global and in config, not tuned per segment.
+- **Prices in `providers.yaml` are approximate**, so the cost figures in traces are estimates.
+- **Single-run evaluation.** Writer output varies between models and runs, and the cache makes reruns
+  identical. Measuring variance would need repeated `--no-cache` runs.
+
+## What I'd do next to make it production-ready
+1. **Data:** replace the CSV loader with warehouse queries and data contracts. Run data-quality checks
+   upstream and alert on them, rather than per briefing.
+2. **Evaluation:**
+   - a larger labelled set written with analysts (expected signals per case)
+   - repeated runs to measure variance
+   - a rubric-based human review loop
+   - tracking removal and flag rates over time as a regression signal for prompt changes
+3. **Writer robustness:** constrained JSON (structured outputs) where the provider supports it, and possibly
+   one targeted repair pass limited to removed bullets, if removal rates warrant it.
+4. **Product:**
+   - a thin UI or CRM integration (button on the account page)
+   - caching tool outputs per day
+   - a portfolio view ranking accounts by risk or growth from the same tools
+5. **Ops:**
+   - tracing to an observability backend
+   - per-run cost budgets
+   - PII review of note text sent to the LLM provider
+   - provider allow-listing
+
+## How I built it
+I built this with Claude Code. The steering, in order:
+
+1. **Profile before code.** I had Claude profile the data with throwaway pandas scripts first. That found the
+   planted problems listed above, and **the tests assert those hand-checked values**, not whatever the code
+   happened to output.
+2. **Interview-driven design.** Claude interviewed me one question at a time (stack, provider-agnostic keys,
+   planner shape, placeholders vs literal numbers, verifier failure policy, orchestration, eval). I overrode
+   several of its recommendations:
+   - no repair loop
+   - a writer-chosen appendix instead of a rules engine
+   - CLI only, no UI
+   - no LLM judge
+   - key handling simplified to "bring one key"
+
+   The decisions went into a plan, then into [`CLAUDE.md`](CLAUDE.md): hard rules, an architecture map, and
+   a definition of done.
+3. **Mechanical guards over instructions.** Generality is enforced by a test, not a request. The guard test
+   caught Claude's own docstring examples, which contained real record IDs. An "every tool, every client
+   cites its rows" test caught zero-count facts with no provenance.
+4. **Subagents:**
+   - [`tool-builder`](.claude/agents/tool-builder.md): one tool plus hand-checked tests.
+   - [`briefing-reviewer`](.claude/agents/briefing-reviewer.md): a read-only audit of briefings against
+     their evidence, used after eval runs.
+5. **Test loop.** The `fake` provider made the whole pipeline testable without a key from the start. The
+   end-to-end tests, verifier unit tests and an independent number scan run in about 3 seconds.
+
+What I had to correct along the way is logged in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).
