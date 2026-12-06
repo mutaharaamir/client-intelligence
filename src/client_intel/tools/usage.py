@@ -147,7 +147,7 @@ def usage_trend(ctx: ToolContext) -> ToolResult:
                 )
             )
 
-        def window_sum(ms):
+        def window_sum(ms, pu=pu, ids=ids):
             if all(m in ids for m in ms):
                 return float(pu.loc[ms, "units_used"].sum()), [ids[m] for m in ms]
             return None, [ids[m] for m in ms if m in ids]
