@@ -13,3 +13,9 @@ How the coding agent (Claude Code) was steered, and what had to be corrected. Ne
   `briefing-reviewer` (read-only audit of outputs vs evidence).
 
 ## Log
+- **Guard test caught the agent's own docstrings.** Example citations like `usage:U-…` with real IDs in
+  docstrings tripped `test_no_record_ids…`. Kept the guard strict; replaced examples with `U-nnnnn`.
+- **Zero-count facts had no provenance** (e.g. "0 P1 tickets"). The every-tool/every-client test flagged
+  it. Decision: cite the client row as the query scope rather than relax the test.
+- Tool tests assert values computed during profiling (independent scratch scripts), e.g. C001 notice
+  deadline 2026-12-02, ODDS_LIVE −40% YoY, C006 duplicate month counted once, C004 has no YoY.

@@ -1,0 +1,79 @@
+# Trigger configuration. Adding a trigger = adding an entry here (no code changes).
+#
+#   question:        what the rep is asking; the headline must answer it
+#   required_tools:  always run (the planner can add tools from optional_tools, never drop these)
+#   optional_tools:  the planner may add these if the rep's context makes them relevant
+#   sections:        trigger-specific briefing sections, in order (title + what to cover)
+#   emphasis:        what the writer should lead with / weigh most
+#   key_questions:   questions the briefing should help answer
+
+common_tools: [client_profile, data_quality, contract_status]
+
+triggers:
+  renewal:
+    question: "The contract is coming up for renewal. What is the position and what should I propose?"
+    required_tools: [usage_trend, opportunities, support_summary, meeting_notes]
+    optional_tools: [whitespace]
+    sections:
+      - {title: "Renewal position", covers: "contract in force, end date, notice deadline and days left, auto-renew, open renewal opportunity vs current ARR, ARR change at last renewal"}
+      - {title: "Usage vs contract", covers: "per-product usage trend (year on year), utilisation of included volume, overage; which lines are under- or over-used"}
+      - {title: "Relationship & support", covers: "support volume and CSAT trend, open/critical tickets, what recent notes say"}
+    emphasis: "Deadlines first (notice deadline, end date). Then whether usage justifies the proposed price; products with overage support an uplift, under-used lines are downsell risk."
+    key_questions: ["What must happen before the notice deadline?", "Is the proposed renewal amount supported by usage?", "What could derail the renewal?"]
+
+  meeting_prep:
+    question: "I am meeting the client soon. What do I need to know?"
+    required_tools: [usage_trend, support_summary, opportunities, meeting_notes]
+    optional_tools: [whitespace]
+    sections:
+      - {title: "Where things stand", covers: "contract and renewal timing, open opportunities and their stage"}
+      - {title: "Usage and support", covers: "biggest usage moves year on year, utilisation, support issues and CSAT, anything open"}
+      - {title: "What they told us", covers: "recent meeting notes, commitments made, things they asked for"}
+    emphasis: "What the client will raise and what the rep must not be surprised by. Contradictions between what notes say and what the data shows matter most."
+    key_questions: ["What will the client bring up?", "Is anything in our notes contradicted by the data?", "What do we want out of the meeting?"]
+
+  upsell:
+    question: "Where can we grow this account (more volume or new products)?"
+    required_tools: [usage_trend, whitespace, opportunities, support_summary]
+    optional_tools: [meeting_notes]
+    sections:
+      - {title: "Growth signals in usage", covers: "products near or above included volume (more volume / higher tier), year-on-year growth by product, overage spend"}
+      - {title: "New products (white space)", covers: "best-fit products they do not hold, with evidence: segment fit, peer adoption, related products, prerequisites, demand signals, past lost opportunities"}
+      - {title: "Pipeline & blockers", covers: "open upsell/cross-sell opportunities, support issues that could block expansion"}
+    emphasis: "Evidence-backed opportunities only. Rank by strength of evidence. Flag blockers (open critical tickets, low CSAT, unmet prerequisites, recently lost deals)."
+    key_questions: ["Which products would we pitch first and why?", "Where are they paying overage?", "What could block expansion?"]
+
+  at_risk:
+    question: "Is this account at risk, why, and what should I do?"
+    required_tools: [usage_trend, support_summary, opportunities, meeting_notes]
+    optional_tools: [whitespace]
+    sections:
+      - {title: "Risk assessment", covers: "the risk signals found and how strong each is: usage declines, support deterioration, CSAT, renewal amount below current ARR, competitor mentions, lapsed or soon-ending contract"}
+      - {title: "Usage trend", covers: "per-product year-on-year change and utilisation; which products are declining"}
+      - {title: "Support & relationship", covers: "ticket volume trend, P1s, open tickets, CSAT, tone of recent notes"}
+    emphasis: "Lead with an explicit risk level (high / medium / low) justified by the signals. Separate hard data from what notes say. Recommend concrete retention actions with dates."
+    key_questions: ["How worried should we be?", "What is driving the risk?", "What should the rep do first, and by when?"]
+
+# Sections every briefing gets (rendered around the trigger-specific ones).
+common_sections:
+  - {title: "Check before you go", covers: "contradictions between notes / rep context and the data, phrased as questions for the rep"}
+  - {title: "Recommended next steps", covers: "3-5 concrete actions, dated where the facts give a date"}
+
+# Optional extra tools allowed for any trigger (planner allow-list).
+allowed_extra_tools: [whitespace, meeting_notes, opportunities, support_summary, usage_trend]
+
+# Thresholds used by deterministic tools and the comparator. Same for every client.
+thresholds:
+  recent_months: 3              # usage comparison window (full months before as_of)
+  flat_band_pct: 5              # |change| <= this is "flat" when checking claims
+  big_move_pct: 15              # a year-on-year move this large is notable
+  high_utilisation: 1.0         # used / included above this = overage
+  low_utilisation: 0.5          # below this = paying for unused volume
+  short_history_months: 12      # fewer months of usage than this = trends unreliable
+  support_window_days: 90
+  min_csat_responses: 3         # fewer CSAT responses than this = average not reliable
+  low_csat: 3.5
+  notice_soon_days: 90
+  renewal_gap_pct: 10           # renewal opp amount vs current ARR difference worth flagging
+  stale_note_days: 183
+  recent_closed_opp_days: 365

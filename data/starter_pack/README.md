@@ -33,6 +33,7 @@ sqlite3 client_intel.db "SELECT client_id, client_name, segment FROM clients LIM
 
 ```python
 import sqlite3, pandas as pd
+
 con = sqlite3.connect("client_intel.db")
 usage = pd.read_sql("SELECT * FROM usage_monthly", con)
 ```
