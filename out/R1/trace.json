@@ -1,0 +1,308 @@
+{
+  "totals": {
+    "seconds": 0.08,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 9567,
+    "output_tokens": 273,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.031,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "fake (fake-deterministic)"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.031,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Halden Bet",
+        "status": "resolved",
+        "client_id": "C001",
+        "client_name": "Halden Bet",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.032,
+      "duration_s": 0.005,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "at_risk",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.037,
+      "duration_s": 0.034,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.037,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.038,
+      "duration_s": 0.014,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.039,
+      "duration_s": 0.005,
+      "thread": "ThreadPoolExecutor-0_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 31,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.045,
+      "duration_s": 0.022,
+      "thread": "ThreadPoolExecutor-0_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 47,
+        "rows_used": 96,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.045,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-0_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 22,
+        "rows_used": 14,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.052,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.067,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-0_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 3,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.068,
+      "duration_s": 0.003,
+      "thread": "ThreadPoolExecutor-0_2",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 627,
+          "output_tokens": 3,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 0,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 0.071,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 3352,
+          "output_tokens": 24,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "deterministic offline plan",
+          "lead_findings": [],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 0.072,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 115,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 0.072,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 0.072,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 4925,
+          "output_tokens": 243,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 0.073,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "11 statements checked, 11 passed, 0 removed, semantic check not run"
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 0.073,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 663,
+          "output_tokens": 3,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 0
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 0.073,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

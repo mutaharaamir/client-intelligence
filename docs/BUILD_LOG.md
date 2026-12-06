@@ -24,3 +24,6 @@ How the coding agent (Claude Code) was steered, and what had to be corrected. Ne
   the eval's must-surface checks (as it should — it's a template), which showed the checks discriminate.
 - **Sweep with the fake provider: 100/100 client×trigger runs** complete with zero errors, numbers and
   citations checks passing — evidence the plumbing has no client-specific assumptions.
+- **Finished without a key.** Committed sample outputs and eval results come from the fake provider and are
+  labelled as such in the README and in every briefing header. Real-model eval, reviewer-subagent audit and
+  writer-quality claims are explicitly left as not done rather than estimated.

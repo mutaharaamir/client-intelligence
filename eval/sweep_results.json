@@ -1,0 +1,3205 @@
+{
+  "provider": "fake (fake-deterministic)",
+  "rows": [
+    {
+      "id": "C001-renewal",
+      "client_id": "C001",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9569,
+        "output_tokens": 275,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C001-renewal"
+    },
+    {
+      "id": "C001-meeting_prep",
+      "client_id": "C001",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9439,
+        "output_tokens": 255,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C001-meeting_prep"
+    },
+    {
+      "id": "C001-upsell",
+      "client_id": "C001",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 11013,
+        "output_tokens": 251,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C001-upsell"
+    },
+    {
+      "id": "C001-at_risk",
+      "client_id": "C001",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9531,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C001-at_risk"
+    },
+    {
+      "id": "C002-renewal",
+      "client_id": "C002",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 7773,
+        "output_tokens": 276,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C002-renewal"
+    },
+    {
+      "id": "C002-meeting_prep",
+      "client_id": "C002",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 7645,
+        "output_tokens": 256,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C002-meeting_prep"
+    },
+    {
+      "id": "C002-upsell",
+      "client_id": "C002",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9914,
+        "output_tokens": 250,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C002-upsell"
+    },
+    {
+      "id": "C002-at_risk",
+      "client_id": "C002",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 7735,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C002-at_risk"
+    },
+    {
+      "id": "C003-renewal",
+      "client_id": "C003",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8559,
+        "output_tokens": 276,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C003-renewal"
+    },
+    {
+      "id": "C003-meeting_prep",
+      "client_id": "C003",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8430,
+        "output_tokens": 257,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C003-meeting_prep"
+    },
+    {
+      "id": "C003-upsell",
+      "client_id": "C003",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 10209,
+        "output_tokens": 251,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C003-upsell"
+    },
+    {
+      "id": "C003-at_risk",
+      "client_id": "C003",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8521,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C003-at_risk"
+    },
+    {
+      "id": "C004-renewal",
+      "client_id": "C004",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "8 statements checked, 8 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.01,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 4022,
+        "output_tokens": 221,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C004-renewal"
+    },
+    {
+      "id": "C004-meeting_prep",
+      "client_id": "C004",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "8 statements checked, 8 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.01,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 3949,
+        "output_tokens": 217,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C004-meeting_prep"
+    },
+    {
+      "id": "C004-upsell",
+      "client_id": "C004",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "7 statements checked, 7 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7433,
+        "output_tokens": 210,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C004-upsell"
+    },
+    {
+      "id": "C004-at_risk",
+      "client_id": "C004",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "8 statements checked, 8 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.01,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 3984,
+        "output_tokens": 220,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C004-at_risk"
+    },
+    {
+      "id": "C005-renewal",
+      "client_id": "C005",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8238,
+        "output_tokens": 276,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C005-renewal"
+    },
+    {
+      "id": "C005-meeting_prep",
+      "client_id": "C005",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8109,
+        "output_tokens": 256,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C005-meeting_prep"
+    },
+    {
+      "id": "C005-upsell",
+      "client_id": "C005",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 10023,
+        "output_tokens": 251,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C005-upsell"
+    },
+    {
+      "id": "C005-at_risk",
+      "client_id": "C005",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8200,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C005-at_risk"
+    },
+    {
+      "id": "C006-renewal",
+      "client_id": "C006",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 6989,
+        "output_tokens": 276,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C006-renewal"
+    },
+    {
+      "id": "C006-meeting_prep",
+      "client_id": "C006",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 6859,
+        "output_tokens": 256,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C006-meeting_prep"
+    },
+    {
+      "id": "C006-upsell",
+      "client_id": "C006",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9297,
+        "output_tokens": 249,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C006-upsell"
+    },
+    {
+      "id": "C006-at_risk",
+      "client_id": "C006",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 6950,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C006-at_risk"
+    },
+    {
+      "id": "C007-renewal",
+      "client_id": "C007",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 6735,
+        "output_tokens": 260,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C007-renewal"
+    },
+    {
+      "id": "C007-meeting_prep",
+      "client_id": "C007",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 6605,
+        "output_tokens": 241,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C007-meeting_prep"
+    },
+    {
+      "id": "C007-upsell",
+      "client_id": "C007",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9076,
+        "output_tokens": 247,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C007-upsell"
+    },
+    {
+      "id": "C007-at_risk",
+      "client_id": "C007",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 6696,
+        "output_tokens": 259,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C007-at_risk"
+    },
+    {
+      "id": "C008-renewal",
+      "client_id": "C008",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8300,
+        "output_tokens": 276,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C008-renewal"
+    },
+    {
+      "id": "C008-meeting_prep",
+      "client_id": "C008",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8171,
+        "output_tokens": 257,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C008-meeting_prep"
+    },
+    {
+      "id": "C008-upsell",
+      "client_id": "C008",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 10079,
+        "output_tokens": 250,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C008-upsell"
+    },
+    {
+      "id": "C008-at_risk",
+      "client_id": "C008",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8262,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C008-at_risk"
+    },
+    {
+      "id": "C009-renewal",
+      "client_id": "C009",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9061,
+        "output_tokens": 275,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C009-renewal"
+    },
+    {
+      "id": "C009-meeting_prep",
+      "client_id": "C009",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8931,
+        "output_tokens": 255,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C009-meeting_prep"
+    },
+    {
+      "id": "C009-upsell",
+      "client_id": "C009",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.06,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 10394,
+        "output_tokens": 250,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C009-upsell"
+    },
+    {
+      "id": "C009-at_risk",
+      "client_id": "C009",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 9023,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C009-at_risk"
+    },
+    {
+      "id": "C010-renewal",
+      "client_id": "C010",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8430,
+        "output_tokens": 275,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C010-renewal"
+    },
+    {
+      "id": "C010-meeting_prep",
+      "client_id": "C010",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8301,
+        "output_tokens": 255,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C010-meeting_prep"
+    },
+    {
+      "id": "C010-upsell",
+      "client_id": "C010",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 10225,
+        "output_tokens": 251,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C010-upsell"
+    },
+    {
+      "id": "C010-at_risk",
+      "client_id": "C010",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8392,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C010-at_risk"
+    },
+    {
+      "id": "C011-renewal",
+      "client_id": "C011",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8334,
+        "output_tokens": 276,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C011-renewal"
+    },
+    {
+      "id": "C011-meeting_prep",
+      "client_id": "C011",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8198,
+        "output_tokens": 257,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C011-meeting_prep"
+    },
+    {
+      "id": "C011-upsell",
+      "client_id": "C011",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 10133,
+        "output_tokens": 251,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C011-upsell"
+    },
+    {
+      "id": "C011-at_risk",
+      "client_id": "C011",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 8296,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C011-at_risk"
+    },
+    {
+      "id": "C012-renewal",
+      "client_id": "C012",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5416,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C012-renewal"
+    },
+    {
+      "id": "C012-meeting_prep",
+      "client_id": "C012",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5282,
+        "output_tokens": 252,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C012-meeting_prep"
+    },
+    {
+      "id": "C012-upsell",
+      "client_id": "C012",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8283,
+        "output_tokens": 246,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C012-upsell"
+    },
+    {
+      "id": "C012-at_risk",
+      "client_id": "C012",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5378,
+        "output_tokens": 270,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C012-at_risk"
+    },
+    {
+      "id": "C013-renewal",
+      "client_id": "C013",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7448,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C013-renewal"
+    },
+    {
+      "id": "C013-meeting_prep",
+      "client_id": "C013",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7312,
+        "output_tokens": 254,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C013-meeting_prep"
+    },
+    {
+      "id": "C013-upsell",
+      "client_id": "C013",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9352,
+        "output_tokens": 247,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C013-upsell"
+    },
+    {
+      "id": "C013-at_risk",
+      "client_id": "C013",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7409,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C013-at_risk"
+    },
+    {
+      "id": "C014-renewal",
+      "client_id": "C014",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5541,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C014-renewal"
+    },
+    {
+      "id": "C014-meeting_prep",
+      "client_id": "C014",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5404,
+        "output_tokens": 255,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C014-meeting_prep"
+    },
+    {
+      "id": "C014-upsell",
+      "client_id": "C014",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8433,
+        "output_tokens": 249,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C014-upsell"
+    },
+    {
+      "id": "C014-at_risk",
+      "client_id": "C014",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5503,
+        "output_tokens": 272,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C014-at_risk"
+    },
+    {
+      "id": "C015-renewal",
+      "client_id": "C015",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6226,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C015-renewal"
+    },
+    {
+      "id": "C015-meeting_prep",
+      "client_id": "C015",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6090,
+        "output_tokens": 252,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C015-meeting_prep"
+    },
+    {
+      "id": "C015-upsell",
+      "client_id": "C015",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8762,
+        "output_tokens": 245,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C015-upsell"
+    },
+    {
+      "id": "C015-at_risk",
+      "client_id": "C015",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6188,
+        "output_tokens": 270,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C015-at_risk"
+    },
+    {
+      "id": "C016-renewal",
+      "client_id": "C016",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7677,
+        "output_tokens": 272,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C016-renewal"
+    },
+    {
+      "id": "C016-meeting_prep",
+      "client_id": "C016",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7547,
+        "output_tokens": 252,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C016-meeting_prep"
+    },
+    {
+      "id": "C016-upsell",
+      "client_id": "C016",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9669,
+        "output_tokens": 247,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C016-upsell"
+    },
+    {
+      "id": "C016-at_risk",
+      "client_id": "C016",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7639,
+        "output_tokens": 270,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C016-at_risk"
+    },
+    {
+      "id": "C017-renewal",
+      "client_id": "C017",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6613,
+        "output_tokens": 274,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C017-renewal"
+    },
+    {
+      "id": "C017-meeting_prep",
+      "client_id": "C017",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6478,
+        "output_tokens": 255,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C017-meeting_prep"
+    },
+    {
+      "id": "C017-upsell",
+      "client_id": "C017",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8966,
+        "output_tokens": 249,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C017-upsell"
+    },
+    {
+      "id": "C017-at_risk",
+      "client_id": "C017",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6574,
+        "output_tokens": 272,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C017-at_risk"
+    },
+    {
+      "id": "C018-renewal",
+      "client_id": "C018",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6241,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C018-renewal"
+    },
+    {
+      "id": "C018-meeting_prep",
+      "client_id": "C018",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6104,
+        "output_tokens": 253,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C018-meeting_prep"
+    },
+    {
+      "id": "C018-upsell",
+      "client_id": "C018",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8746,
+        "output_tokens": 247,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C018-upsell"
+    },
+    {
+      "id": "C018-at_risk",
+      "client_id": "C018",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6203,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C018-at_risk"
+    },
+    {
+      "id": "C019-renewal",
+      "client_id": "C019",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6928,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C019-renewal"
+    },
+    {
+      "id": "C019-meeting_prep",
+      "client_id": "C019",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6799,
+        "output_tokens": 253,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C019-meeting_prep"
+    },
+    {
+      "id": "C019-upsell",
+      "client_id": "C019",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9401,
+        "output_tokens": 246,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C019-upsell"
+    },
+    {
+      "id": "C019-at_risk",
+      "client_id": "C019",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6889,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C019-at_risk"
+    },
+    {
+      "id": "C020-renewal",
+      "client_id": "C020",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6715,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C020-renewal"
+    },
+    {
+      "id": "C020-meeting_prep",
+      "client_id": "C020",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6587,
+        "output_tokens": 251,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C020-meeting_prep"
+    },
+    {
+      "id": "C020-upsell",
+      "client_id": "C020",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9224,
+        "output_tokens": 246,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C020-upsell"
+    },
+    {
+      "id": "C020-at_risk",
+      "client_id": "C020",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6677,
+        "output_tokens": 269,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C020-at_risk"
+    },
+    {
+      "id": "C021-renewal",
+      "client_id": "C021",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6364,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C021-renewal"
+    },
+    {
+      "id": "C021-meeting_prep",
+      "client_id": "C021",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6236,
+        "output_tokens": 253,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C021-meeting_prep"
+    },
+    {
+      "id": "C021-upsell",
+      "client_id": "C021",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8823,
+        "output_tokens": 247,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C021-upsell"
+    },
+    {
+      "id": "C021-at_risk",
+      "client_id": "C021",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 6326,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C021-at_risk"
+    },
+    {
+      "id": "C022-renewal",
+      "client_id": "C022",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5342,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C022-renewal"
+    },
+    {
+      "id": "C022-meeting_prep",
+      "client_id": "C022",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5206,
+        "output_tokens": 253,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C022-meeting_prep"
+    },
+    {
+      "id": "C022-upsell",
+      "client_id": "C022",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8110,
+        "output_tokens": 247,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C022-upsell"
+    },
+    {
+      "id": "C022-at_risk",
+      "client_id": "C022",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.02,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 5304,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C022-at_risk"
+    },
+    {
+      "id": "C023-renewal",
+      "client_id": "C023",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7583,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C023-renewal"
+    },
+    {
+      "id": "C023-meeting_prep",
+      "client_id": "C023",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7448,
+        "output_tokens": 252,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C023-meeting_prep"
+    },
+    {
+      "id": "C023-upsell",
+      "client_id": "C023",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9595,
+        "output_tokens": 246,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C023-upsell"
+    },
+    {
+      "id": "C023-at_risk",
+      "client_id": "C023",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7545,
+        "output_tokens": 270,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C023-at_risk"
+    },
+    {
+      "id": "C024-renewal",
+      "client_id": "C024",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8373,
+        "output_tokens": 257,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C024-renewal"
+    },
+    {
+      "id": "C024-meeting_prep",
+      "client_id": "C024",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8300,
+        "output_tokens": 252,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C024-meeting_prep"
+    },
+    {
+      "id": "C024-upsell",
+      "client_id": "C024",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.06,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9936,
+        "output_tokens": 248,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C024-upsell"
+    },
+    {
+      "id": "C024-at_risk",
+      "client_id": "C024",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.04,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 8335,
+        "output_tokens": 255,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C024-at_risk"
+    },
+    {
+      "id": "C025-renewal",
+      "client_id": "C025",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7728,
+        "output_tokens": 273,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C025-renewal"
+    },
+    {
+      "id": "C025-meeting_prep",
+      "client_id": "C025",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7592,
+        "output_tokens": 254,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C025-meeting_prep"
+    },
+    {
+      "id": "C025-upsell",
+      "client_id": "C025",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.05,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 9708,
+        "output_tokens": 248,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C025-upsell"
+    },
+    {
+      "id": "C025-at_risk",
+      "client_id": "C025",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "removed": [],
+      "flags": [],
+      "totals": {
+        "seconds": 0.03,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 7690,
+        "output_tokens": 271,
+        "cost_usd": null
+      },
+      "out_dir": "out/_sweep/C025-at_risk"
+    }
+  ]
+}

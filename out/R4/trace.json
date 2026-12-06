@@ -1,0 +1,308 @@
+{
+  "totals": {
+    "seconds": 0.03,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 8353,
+    "output_tokens": 276,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "fake (fake-deterministic)"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.0,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Oakhurst Cricket Board",
+        "status": "resolved",
+        "client_id": "C011",
+        "client_name": "Oakhurst Cricket Board",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.001,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "renewal",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.001,
+      "duration_s": 0.022,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.001,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-6_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.001,
+      "duration_s": 0.011,
+      "thread": "ThreadPoolExecutor-6_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.003,
+      "duration_s": 0.003,
+      "thread": "ThreadPoolExecutor-6_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 31,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.006,
+      "duration_s": 0.016,
+      "thread": "ThreadPoolExecutor-6_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 47,
+        "rows_used": 96,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.006,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-6_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.007,
+      "duration_s": 0.005,
+      "thread": "ThreadPoolExecutor-6_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 20,
+        "rows_used": 10,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.012,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-6_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.012,
+      "duration_s": 0.01,
+      "thread": "ThreadPoolExecutor-6_0",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 299,
+          "output_tokens": 3,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 0,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 0.022,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 3264,
+          "output_tokens": 24,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "deterministic offline plan",
+          "lead_findings": [],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 0.023,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 113,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 0.023,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 0.023,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 4115,
+          "output_tokens": 246,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 0.023,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "11 statements checked, 11 passed, 0 removed, semantic check not run"
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 0.023,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "fake-deterministic",
+          "input_tokens": 675,
+          "output_tokens": 3,
+          "cached": false,
+          "seconds": 0.0,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 0
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 0.024,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

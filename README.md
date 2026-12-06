@@ -6,11 +6,13 @@ from code and every statement is cited**, plus an evidence file and a run trace.
 ```bash
 uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been complaining."
 # ✓ Using anthropic (claude-haiku-5-5)
-# ✓ C001 at_risk: 21 statements checked, 21 passed, 0 removed, 0 flagged | 4 LLM calls, ... tokens, $0.00x, 9s
+# ✓ C001 at_risk: <n> statements checked, <n> passed, <n> removed, <n> flagged | 4 LLM calls, <tokens>, $<cost>, <s>
 #   briefing: out/C001_at_risk/briefing.md   evidence: .../evidence.json   trace: .../trace.json
 ```
 
 Sample outputs from the evaluation runs are in [`out/`](out/), and results are in [`eval/results.md`](eval/results.md).
+**These were produced with the offline `fake` model, not a real LLM** (no API key was available while
+building). See [Evaluation](#evaluation) for what that does and doesn't show.
 
 ## How to run it (clean checkout)
 
@@ -181,7 +183,46 @@ Tests assert each of these.
 | **must_cite** | Per case, in the eval file only: did the writer surface the key signals? Checked via citations, e.g. R3 must cite both `usage.STREAM.yoy_pct` and the note that contradicts it |
 | **headline / gaps** | Per case: headline verdict word; data gaps section discloses the planted problem |
 
-RESULTS_PLACEHOLDER
+### Results so far: offline model only
+
+**The real-model evaluation has not been run.** No LLM API key was available while building, so every run
+below uses the deterministic `fake` provider ([`llm/fake.py`](src/client_intel/llm/fake.py)). It produces
+structurally valid but deliberately dumb output: it picks facts by section keyword and writes
+"Figure: {{fact}}". The sample briefings in `out/` therefore show the **structure, citations, snapshot, data
+gaps and verification sections**, but not real writing quality. Each briefing's header names the model that
+produced it.
+
+**Case matrix (11 runs)** — [`eval/results.md`](eval/results.md):
+
+| Check | Result | What it shows |
+|---|---|---|
+| numbers | 11/11 pass | No number in any briefing is missing from its evidence file (independent scan) |
+| citations | 11/11 pass | Every bullet cited; every citation resolves in evidence |
+| sections | 11/11 pass | Skeleton and trigger sections render for every trigger |
+| gaps | 3/3 pass | C007's lapsed contract, C005's missing 2026-03 month and C004's short history are all disclosed, by code |
+| must_cite / headline | 5/11 pass | **Expected to fail with the fake writer.** It doesn't choose what matters, so it misses e.g. R3's streaming contradiction and R1's renewal gap. This shows the per-case checks discriminate between useful and useless briefings |
+
+**Sweep (all 25 clients × 4 triggers = 100 runs)** — [`eval/sweep_results.md`](eval/sweep_results.md):
+100/100 complete with no errors, and all pass the numbers, citations and sections checks. This is the evidence
+that the pipeline makes no client-specific assumptions.
+
+**Not yet covered, and what a real run would add:**
+- Writer quality and the must_cite checks: does a real model lead with the right signals?
+- The verifier's removal rate on real output.
+- The semantic check's flags.
+- The note extractor on real notes. Offline it returns no claims, so the end-to-end "Check before you go" path
+  with real claims is untested; the claim checker itself is unit-tested on the planted contradictions (C003
+  streaming, C003 +10% renewal, C009 "growing fast").
+
+To run it:
+
+```bash
+cp .env.example .env    # set one key
+uv run brief-eval       # writes out/<case>/ and eval/results.md
+uv run brief-eval --sweep
+```
+
+After a real run, the `briefing-reviewer` subagent is meant to audit the briefings against their evidence.
 
 ## Known limitations
 - **Whitespace demand signals** come from tickets and opportunities only. Interest expressed in notes reaches
@@ -195,6 +236,7 @@ RESULTS_PLACEHOLDER
 - **Thresholds are judgement calls** (±5% flat band, 90-day support window, 3-month usage window). They are
   global and in config, not tuned per segment.
 - **Prices in `providers.yaml` are approximate**, so the cost figures in traces are estimates.
+- **No real-model evaluation yet.** All committed results use the offline fake model (see Evaluation).
 - **Single-run evaluation.** Writer output varies between models and runs, and the cache makes reruns
   identical. Measuring variance would need repeated `--no-cache` runs.
 
@@ -241,7 +283,7 @@ I built this with Claude Code. The steering, in order:
 4. **Subagents:**
    - [`tool-builder`](.claude/agents/tool-builder.md): one tool plus hand-checked tests.
    - [`briefing-reviewer`](.claude/agents/briefing-reviewer.md): a read-only audit of briefings against
-     their evidence, used after eval runs.
+     their evidence. Not used yet, because it needs real-model briefings to review.
 5. **Test loop.** The `fake` provider made the whole pipeline testable without a key from the start. The
    end-to-end tests, verifier unit tests and an independent number scan run in about 3 seconds.
 
