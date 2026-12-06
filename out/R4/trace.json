@@ -1,28 +1,28 @@
 {
   "totals": {
-    "seconds": 0.03,
+    "seconds": 18.36,
     "llm_calls": 4,
-    "llm_calls_cached": 0,
-    "input_tokens": 8353,
-    "output_tokens": 276,
-    "cost_usd": null
+    "llm_calls_cached": 3,
+    "input_tokens": 29176,
+    "output_tokens": 15867,
+    "cost_usd": 0.00201
   },
   "stages": [
     {
       "name": "preflight",
       "start_s": 0.0,
-      "duration_s": 0.0,
+      "duration_s": 4.239,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "provider": "fake (fake-deterministic)"
+        "provider": "claude_cli (haiku)"
       },
       "error": null
     },
     {
       "name": "resolve_client",
-      "start_s": 0.0,
-      "duration_s": 0.001,
+      "start_s": 4.239,
+      "duration_s": 0.003,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -38,7 +38,7 @@
     },
     {
       "name": "trigger_config",
-      "start_s": 0.001,
+      "start_s": 4.242,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -58,8 +58,8 @@
     },
     {
       "name": "parallel_tools_and_extractor",
-      "start_s": 0.001,
-      "duration_s": 0.022,
+      "start_s": 4.242,
+      "duration_s": 0.043,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -77,8 +77,8 @@
     },
     {
       "name": "tool:client_profile",
-      "start_s": 0.001,
-      "duration_s": 0.0,
+      "start_s": 4.243,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-6_0",
       "llm_calls": [],
       "info": {
@@ -91,9 +91,9 @@
     },
     {
       "name": "tool:data_quality",
-      "start_s": 0.001,
-      "duration_s": 0.011,
-      "thread": "ThreadPoolExecutor-6_0",
+      "start_s": 4.244,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-6_1",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -105,8 +105,8 @@
     },
     {
       "name": "tool:contract_status",
-      "start_s": 0.003,
-      "duration_s": 0.003,
+      "start_s": 4.251,
+      "duration_s": 0.006,
       "thread": "ThreadPoolExecutor-6_1",
       "llm_calls": [],
       "info": {
@@ -119,8 +119,8 @@
     },
     {
       "name": "tool:usage_trend",
-      "start_s": 0.006,
-      "duration_s": 0.016,
+      "start_s": 4.257,
+      "duration_s": 0.018,
       "thread": "ThreadPoolExecutor-6_2",
       "llm_calls": [],
       "info": {
@@ -133,7 +133,7 @@
     },
     {
       "name": "tool:opportunities",
-      "start_s": 0.006,
+      "start_s": 4.257,
       "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-6_1",
       "llm_calls": [],
@@ -147,8 +147,8 @@
     },
     {
       "name": "tool:support_summary",
-      "start_s": 0.007,
-      "duration_s": 0.005,
+      "start_s": 4.275,
+      "duration_s": 0.008,
       "thread": "ThreadPoolExecutor-6_3",
       "llm_calls": [],
       "info": {
@@ -161,8 +161,8 @@
     },
     {
       "name": "tool:meeting_notes",
-      "start_s": 0.012,
-      "duration_s": 0.0,
+      "start_s": 4.283,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-6_3",
       "llm_calls": [],
       "info": {
@@ -175,44 +175,49 @@
     },
     {
       "name": "llm:extractor",
-      "start_s": 0.012,
-      "duration_s": 0.01,
-      "thread": "ThreadPoolExecutor-6_0",
+      "start_s": 4.284,
+      "duration_s": 0.002,
+      "thread": "ThreadPoolExecutor-6_3",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 299,
-          "output_tokens": 3,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2143,
+          "output_tokens": 231,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
-        "claims": 0,
+        "claims": 3,
         "warnings": []
       },
       "error": null
     },
     {
       "name": "llm:planner",
-      "start_s": 0.022,
-      "duration_s": 0.0,
+      "start_s": 4.286,
+      "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 3264,
-          "output_tokens": 24,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 7701,
+          "output_tokens": 2796,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
         "plan": {
-          "focus": "deterministic offline plan",
-          "lead_findings": [],
+          "focus": "Lead with the notice deadline, which is close and falls before the expected close date, then state that usage does not support an uplift on this renewal: most lines are under-used and falling, with no overage. The briefing should steer toward holding at or near current ARR, or restructuring the lines, and should address the recent data-accuracy and latency tickets before the proposal goes out.",
+          "lead_findings": [
+            "The notice deadline is close and comes before the expected close date, and the contract does not auto-renew, so the rep must confirm what action is needed by the deadline and secure a signed renewal before the contract end date (contract.notice_deadline, contract.days_to_notice_deadline, contract.auto_renew, contract.end_date, opp.O-0010.expected_close_date).",
+            "The proposed uplift is not supported by usage: no line has any overage, and utilisation is well below included volume on INTEGRITY, STATS_ARCHIVE and STREAM, with year-on-year declines on INTEGRITY and STATS_ARCHIVE (contract.renewal_opp.vs_current_arr_pct, usage.INTEGRITY.utilisation_recent, usage.STATS_ARCHIVE.utilisation_recent, usage.STREAM.utilisation_recent, usage.INTEGRITY.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, usage.FAN_INSIGHTS.est_overage_eur_12m).",
+            "INTEGRITY is the main downsell risk: its usage has dropped sharply against the previous window, although that comparison is seasonal and the writer should say so (usage.INTEGRITY.vs_prev_pct, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.utilisation_recent).",
+            "Support activity has risen from zero to several tickets in the last 90 days, including data-accuracy issues, and CSAT is too thin to rely on, so it could derail the renewal if unresolved (support.tickets_recent, support.tickets_previous, support.category.data_accuracy_recent, support.csat_n_12m)."
+          ],
           "rep_claims": [],
           "extra_tools": []
         },
@@ -222,7 +227,7 @@
     },
     {
       "name": "fact_table",
-      "start_s": 0.023,
+      "start_s": 4.287,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -235,70 +240,85 @@
     },
     {
       "name": "claim_checks",
-      "start_s": 0.023,
+      "start_s": 4.287,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "verdicts": []
+        "verdicts": [
+          {
+            "source": "note:N-012",
+            "quote": "Record summer season for streaming",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-012",
+            "quote": "Record summer season for streaming and fan dashboards",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-012",
+            "quote": "Keen to add the new women's competition to the renewal scope.",
+            "verdict": "uncheckable"
+          }
+        ]
       },
       "error": null
     },
     {
       "name": "llm:writer",
-      "start_s": 0.023,
+      "start_s": 4.287,
       "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 4115,
-          "output_tokens": 246,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 10934,
+          "output_tokens": 10500,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 4.288,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
       "info": {
+        "summary": "24 statements checked, 24 passed, 0 removed, semantic check not run",
         "conflict_bullets_added_by_code": 0
       },
       "error": null
     },
     {
-      "name": "verify:deterministic",
-      "start_s": 0.023,
-      "duration_s": 0.0,
-      "thread": "MainThread",
-      "llm_calls": [],
-      "info": {
-        "summary": "11 statements checked, 11 passed, 0 removed, semantic check not run"
-      },
-      "error": null
-    },
-    {
       "name": "llm:semantic_verifier",
-      "start_s": 0.023,
-      "duration_s": 0.0,
+      "start_s": 4.288,
+      "duration_s": 14.066,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 675,
-          "output_tokens": 3,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 8398,
+          "output_tokens": 2340,
           "cached": false,
-          "seconds": 0.0,
-          "cost_usd": null
+          "seconds": 14.06,
+          "cost_usd": 0.0020098000000000004
         }
       ],
       "info": {
-        "flags": 0
+        "flags": 2
       },
       "error": null
     },
     {
       "name": "render",
-      "start_s": 0.024,
-      "duration_s": 0.002,
+      "start_s": 18.355,
+      "duration_s": 0.006,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {},

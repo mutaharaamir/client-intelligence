@@ -65,6 +65,51 @@ def test_verifier_removes_uncited_and_fake_citation(c001):
     assert not clean.sections[0].bullets and len(rep.removed) == 2
 
 
+def test_verifier_normalises_bare_fact_id_citations_but_not_fake_ones(c001):
+    # Found on the first real-model run: the writer put fact ids in `cites` instead of row citations.
+    facts, _ = c001
+    ok = Bullet(text="Usage is down {{usage.ODDS_LIVE.yoy_pct}}.", cites=["usage.ODDS_LIVE.yoy_pct"])
+    ok2 = Bullet(text="Usage is down {{usage.ODDS_LIVE.yoy_pct}}.", cites=["{{usage.ODDS_LIVE.yoy_pct}}"])
+    bad = Bullet(text="Usage is down {{usage.ODDS_LIVE.yoy_pct}}.", cites=["usage.ODDS_LIVE.made_up"])
+    clean, rep = _verify(facts, [ok, ok2, bad])
+    assert len(clean.sections[0].bullets) == 2 and len(rep.removed) == 1
+    assert clean.sections[0].bullets[0].cites == ["calc:usage.ODDS_LIVE.yoy_pct"]
+
+
+def test_contradiction_restored_when_writer_bullet_removed(fake_llm, tmp_path, monkeypatch):
+    # If the writer raised a contradiction in a bullet the verifier then removed, code must still add it.
+    import client_intel.orchestrator as orch
+
+    real_write = orch.write_draft
+
+    def broken_writer(*a, **k):
+        draft, resp = real_write(*a, **k)
+        draft.check_before_you_go = [
+            Bullet(text="Streaming is up 99% per the note {{usage.STREAM.yoy_pct}}.", cites=["note:N-006"])
+        ]
+        return draft, resp
+
+    claim = Claim(
+        source="note:N-006", topic="usage", product_id="STREAM", direction="up", quote="up massively"
+    )
+    monkeypatch.setattr(orch, "extract_claims", lambda *a, **k: ([claim], [], []))
+    monkeypatch.setattr(orch, "write_draft", broken_writer)
+    r = run("C003", "meeting_prep", "", llm=fake_llm, out_dir=tmp_path, semantic=False, log=lambda *_: None)
+    md = (r.out_dir / "briefing.md").read_text()
+    check = md.split("## Check before you go")[1].split("## ")[0]
+    assert "up 99%" not in check and "note:N-006" in check and "calc:usage.STREAM.yoy_pct" in check
+
+
+def test_note_rows_citable_for_every_trigger(fake_llm, tmp_path):
+    # The extractor reads notes for every trigger, so note rows must always be valid citations.
+    from client_intel.config import triggers
+
+    for t in triggers():
+        r = run("C002", t, "", llm=fake_llm, out_dir=tmp_path / t, semantic=False, log=lambda *_: None)
+        ev = json.loads((r.out_dir / "evidence.json").read_text())
+        assert "meeting_notes" in ev["tool_outputs"], t
+
+
 def test_verifier_allows_numbers_quoted_from_cited_note(c001):
     facts, results = c001
     note = results["meeting_notes"].data["notes"][-1]  # any real note

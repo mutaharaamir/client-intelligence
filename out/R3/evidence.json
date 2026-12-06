@@ -58,13 +58,160 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
-      "rep_claims": [],
+      "focus": "Direct the writer to lead with the renewal timing and the commercial gap: the contract lapses at term end with no auto-renew and the notice window has already closed, so an unsigned renewal means a lapse. The proposed uplift over current ARR is the likely point of pushback, and the main usage counterargument is the drop in the largest product line year on year. The rep should not assume the lunch closes the deal, since the opportunity is still at Proposal stage with a close date ahead of contract end.",
+      "lead_findings": [
+        "Contract K-0005 ends with no auto-renew and the 90-day notice deadline has already passed, so the renewal must be signed before term end or the contract lapses. The expected close date sits only about two weeks before term end (contract.days_to_end, contract.auto_renew, contract.notice_deadline, contract.days_to_notice_deadline, opp.O-0003.expected_close_date).",
+        "The proposed renewal ARR is a double-digit uplift on current ARR, while STREAM, the largest line, is down sharply year on year. Expect the client to challenge the uplift on this basis (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, usage.STREAM.yoy_pct, usage.STREAM.utilisation_recent).",
+        "STREAM is the only line with overage in the last 12 months, which the client may raise as a cost concern or query (usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m).",
+        "Service health is good: tickets are down, none are open, and satisfaction is stable, so service issues are unlikely to derail the discussion. The commercial terms are the main issue (support.tickets_change_pct, support.open_count, support.csat_avg_12m, support.csat_avg_previous)."
+      ],
+      "rep_claims": [
+        {
+          "source": "rep_context",
+          "topic": "intent",
+          "product_id": null,
+          "direction": null,
+          "stated_magnitude_pct": null,
+          "quote": "close the renewal"
+        }
+      ],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "streaming usage is \"up massively\""
+      },
+      "fact_ids": [
+        "usage.STREAM.yoy_pct"
+      ],
+      "verdict": "contradicted",
+      "explanation": "claim says up; year-on-year: STREAM -22.6%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "moved all second-division matches onto our streams this season"
+      },
+      "fact_ids": [
+        "usage.STREAM.yoy_pct"
+      ],
+      "verdict": "contradicted",
+      "explanation": "claim says up; year-on-year: STREAM -22.6%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "relationship",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "they are delighted"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "contract",
+        "product_id": null,
+        "direction": "up",
+        "stated_magnitude_pct": 10.0,
+        "quote": "Renewal \"basically agreed\" at around +10%"
+      },
+      "fact_ids": [
+        "contract.renewal_opp.vs_current_arr_pct"
+      ],
+      "verdict": "supported",
+      "explanation": "claim says +10%; CRM renewal opportunity is +10.0% vs current ARR",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "relationship",
+        "product_id": "INTEGRITY",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Integrity alerts continue to be valued by the league."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "other",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Tomas to send renewal paperwork."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-007",
+        "topic": "other",
+        "product_id": "INTEGRITY",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "two cases escalated to the league disciplinary panel"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-007",
+        "topic": "relationship",
+        "product_id": "INTEGRITY",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "League happy with reporting format."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "rep_context",
+        "topic": "intent",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "close the renewal"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2815,8 +2962,18 @@
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Timing risk is high. Contract {{contract.id}} ends {{contract.end_date}} with {{contract.days_to_end}} to go, it does not auto-renew ({{contract.auto_renew}}), and the notice deadline of {{contract.notice_deadline}} has already passed. An unsigned renewal means the contract lapses at term end.",
         "cites": []
+      },
+      {
+        "text": "Expect pushback on price. The proposed renewal of {{contract.renewal_opp.amount_eur}} is {{contract.renewal_opp.vs_current_arr_pct}} against current ARR of {{contract.arr_eur}}, while STREAM, the largest line by fee, is down {{usage.STREAM.yoy_pct}} year on year.",
+        "cites": []
+      },
+      {
+        "text": "Do not assume the lunch closes it. The renewal opportunity is still at {{contract.renewal_opp.stage}} stage, with expected close {{opp.O-0003.expected_close_date}}, and its recorded next step is awaiting client board approval.",
+        "cites": [
+          "opp:O-0003"
+        ]
       }
     ],
     "sections": [
@@ -2824,15 +2981,17 @@
         "title": "Where things stand",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
+            "text": "The current contract is worth {{contract.arr_eur}} a year, runs from {{contract.start_date}} to {{contract.end_date}}, and covers {{contract.products_held_count}} products.",
             "cites": []
           },
           {
-            "text": "Figure: {{contract.end_date}}.",
-            "cites": []
+            "text": "The renewal opportunity is for {{contract.renewal_opp.amount_eur}}, expected to close {{opp.O-0003.expected_close_date}}, with the next step recorded as awaiting client board approval.",
+            "cites": [
+              "opp:O-0003"
+            ]
           },
           {
-            "text": "Figure: {{contract.days_to_notice_deadline}}.",
+            "text": "Without a signed renewal the contract simply ends at term end, since there is no auto-renewal and the notice window has closed.",
             "cites": []
           }
         ]
@@ -2841,16 +3000,31 @@
         "title": "Usage and support",
         "bullets": [
           {
-            "text": "Figure: {{usage.FAN_INSIGHTS.yoy_pct}}.",
+            "text": "STREAM is the main concern. It used {{usage.STREAM.recent_units}} in the recent window against {{usage.STREAM.last_year_units}} in the same months last year, a change of {{usage.STREAM.yoy_pct}}, with utilisation at {{usage.STREAM.utilisation_recent}}.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.FAN_INSIGHTS.utilisation_recent}}.",
+            "text": "Against the window before, STREAM is up {{usage.STREAM.vs_prev_pct}}, but that comparison is seasonal. The client may point to it, so be ready to explain why the year-on-year figure is the better measure.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.INTEGRITY.yoy_pct}}.",
+            "text": "STREAM is the only line that went over its included volume in the last year ({{usage.STREAM.months_over_included_12m}} month, estimated overage {{usage.STREAM.est_overage_eur_12m}}), so expect a cost question.",
             "cites": []
+          },
+          {
+            "text": "The other lines are holding up year on year: INTEGRITY {{usage.INTEGRITY.yoy_pct}}, STATS_ARCHIVE {{usage.STATS_ARCHIVE.yoy_pct}}, and FAN_INSIGHTS {{usage.FAN_INSIGHTS.yoy_pct}}.",
+            "cites": []
+          },
+          {
+            "text": "Service is healthy. Tickets are {{support.tickets_change_pct}} on the window before, {{support.open_count}} tickets are open, and average satisfaction over the last year is {{support.csat_avg_12m}}, against {{support.csat_avg_previous}} in the previous 90 days.",
+            "cites": []
+          },
+          {
+            "text": "Two closed incidents could come up: streaming buffering on second-division matches, which scored lower on satisfaction, and a feed outage on the stats archive.",
+            "cites": [
+              "ticket:T-0222",
+              "ticket:T-0243"
+            ]
           }
         ]
       },
@@ -2858,29 +3032,140 @@
         "title": "What they told us",
         "bullets": [
           {
-            "text": "Figure: {{opp.open_count}}.",
-            "cites": []
+            "text": "The notes say streaming usage is “up massively” since second-division matches moved onto our streams this season. The data does not support this: STREAM is {{usage.STREAM.yoy_pct}} year on year.",
+            "cites": [
+              "note:N-006"
+            ]
           },
           {
-            "text": "Figure: {{notes.count}}.",
-            "cites": []
+            "text": "The notes say the renewal is “basically agreed” at around the proposed uplift, pending their board. The opportunity matches that uplift ({{contract.renewal_opp.vs_current_arr_pct}}), but board approval is still shown as pending.",
+            "cites": [
+              "note:N-006",
+              "opp:O-0003"
+            ]
+          },
+          {
+            "text": "The notes say the league values integrity alerts. Integrity usage is {{usage.INTEGRITY.yoy_pct}} year on year at {{usage.INTEGRITY.utilisation_recent}} utilisation, which is steady but does not show growth.",
+            "cites": [
+              "note:N-006"
+            ]
+          },
+          {
+            "text": "An older integrity review, marked dated, records two cases escalated to the league disciplinary panel and that the league was happy with the reporting format. Use it as background only.",
+            "cites": [
+              "note:N-007"
+            ]
+          },
+          {
+            "text": "Our commitment from the lunch is for Tomas to send the renewal paperwork. Nothing is drafted yet, with {{contract.pending_count}} contracts drafted but unsigned.",
+            "cites": [
+              "note:N-006"
+            ]
           }
         ]
       }
     ],
-    "check_before_you_go": [],
+    "check_before_you_go": [
+      {
+        "text": "The lunch note says streaming is “up massively”, but STREAM is down {{usage.STREAM.yoy_pct}} year on year. Ask what the director is measuring before you repeat or agree with it.",
+        "cites": [
+          "note:N-006"
+        ]
+      },
+      {
+        "text": "The note says all second-division matches moved onto our streams this season, but STREAM is down {{usage.STREAM.yoy_pct}} year on year. Ask for their second-division streaming figures before accepting this.",
+        "cites": [
+          "note:N-006"
+        ]
+      },
+      {
+        "text": "The note says the renewal is “basically agreed”, yet the opportunity is still at {{contract.renewal_opp.stage}} and awaiting board approval. Confirm the board date before treating it as agreed.",
+        "cites": [
+          "note:N-006",
+          "opp:O-0003"
+        ]
+      }
+    ],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Confirm the board approval date and whether it falls before the expected close of {{opp.O-0003.expected_close_date}}, which is ahead of the contract end of {{contract.end_date}}.",
+        "cites": [
+          "opp:O-0003"
+        ]
+      },
+      {
+        "text": "Get the renewal paperwork moving now. The lunch note assigns it to Tomas, and nothing is drafted yet ({{contract.pending_count}} pending).",
+        "cites": [
+          "note:N-006"
+        ]
+      },
+      {
+        "text": "Agree before lunch what you can flex on the uplift of {{contract.renewal_opp.vs_current_arr_eur}}, since the STREAM decline of {{usage.STREAM.yoy_pct}} will be the client’s main argument.",
+        "cites": []
+      },
+      {
+        "text": "Ask for the streaming figures behind the “up massively” claim, and do not repeat that claim in the meeting.",
+        "cites": [
+          "note:N-006"
+        ]
+      },
+      {
+        "text": "Prepare an answer on the STREAM overage, estimated at {{usage.STREAM.est_overage_eur_12m}}, and on its utilisation of {{usage.STREAM.utilisation_recent}}, in case cost comes up.",
         "cites": []
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "10 statements checked, 10 passed, 0 removed, 0 flagged",
-    "removed": [],
+    "summary": "25 statements checked, 23 passed, 2 removed, 5 flagged",
+    "removed": [
+      {
+        "where": "Where things stand",
+        "text": "Without a signed renewal the contract simply ends at term end, since there is no auto-renewal and the notice window has closed.",
+        "reasons": [
+          "no citation"
+        ]
+      },
+      {
+        "where": "Usage and support",
+        "text": "Service is healthy. Tickets are {{support.tickets_change_pct}} on the window before, {{support.open_count}} tickets are open, and average satisfaction over the last year is {{support.csat_avg_12m}}, against {{support.csat_avg_previous}} in the previous 90 days.",
+        "reasons": [
+          "number(s) not from a fact: 90"
+        ]
+      }
+    ],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s8",
+        "where": "Usage and support",
+        "text": "STREAM is the only line that went over its included volume in the last year ({{usage.STREAM.months_over_included_12m}} month, estimated overage {{usage.STREAM.est_overage_eur_12m}}), so expect a cost question.",
+        "problem": "The evidence covers only STREAM's overage; it shows nothing about the other lines, so calling STREAM the only line over included volume is unsupported."
+      },
+      {
+        "id": "s10",
+        "where": "Usage and support",
+        "text": "Two closed incidents could come up: streaming buffering on second-division matches, which scored lower on satisfaction, and a feed outage on the stats archive.",
+        "problem": "The cited ticket records describe the buffering and outage incidents but contain no satisfaction data, so the claim that buffering scored lower on satisfaction is unsupported."
+      },
+      {
+        "id": "s13",
+        "where": "What they told us",
+        "text": "The notes say the league values integrity alerts. Integrity usage is {{usage.INTEGRITY.yoy_pct}} year on year at {{usage.INTEGRITY.utilisation_recent}} utilisation, which is steady but does not show growth.",
+        "problem": "INTEGRITY's +3.0% year-on-year change is positive growth, so saying it does not show growth misstates the cited figure."
+      },
+      {
+        "id": "s15",
+        "where": "What they told us",
+        "text": "Our commitment from the lunch is for Tomas to send the renewal paperwork. Nothing is drafted yet, with {{contract.pending_count}} contracts drafted but unsigned.",
+        "problem": "The cited count is only contracts drafted but not signed (0), which does not establish that nothing has been drafted at all."
+      },
+      {
+        "id": "s20",
+        "where": "Recommended next steps",
+        "text": "Get the renewal paperwork moving now. The lunch note assigns it to Tomas, and nothing is drafted yet ({{contract.pending_count}} pending).",
+        "problem": "The cited count is only contracts drafted but not signed (0), which does not establish that nothing has been drafted at all."
+      }
+    ]
   }
 }

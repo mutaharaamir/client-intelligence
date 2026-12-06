@@ -58,13 +58,75 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Lead with the contract gap: no signed contract covers the account now, and the €200k renewal is unsigned and past its start date. Establish the signature path and a firm close date first, then frame the price as a modest uplift that current LIVE_DATA usage supports, while flagging the INTEGRITY decline as the downsell risk.",
+      "lead_findings": [
+        "No contract is in force and the last signed contract has lapsed. The pending contract has passed its start date without signature, and the renewal opportunity is past its expected close date while still in Negotiation. Getting a signature is the first action (contract.in_force, contract.days_since_last_contract_end, contract.pending.days_past_start, opp.O-0005.days_to_expected_close).",
+        "The proposed price is a small uplift on current ARR. LIVE_DATA usage is growing strongly year on year, and there is no overage on that line, so the uplift is supported by volume growth rather than overage (contract.renewal_opp.vs_current_arr_pct, usage.LIVE_DATA.yoy_pct, usage.LIVE_DATA.est_overage_eur_12m).",
+        "INTEGRITY usage is down year on year and has one month over included volume. That line is the downsell risk, so the proposal should not assume uplift there (usage.INTEGRITY.yoy_pct, usage.INTEGRITY.months_over_included_12m, usage.INTEGRITY.est_overage_eur_12m).",
+        "Support signals are quiet: no open tickets, a single recent ticket resolved quickly, and CSAT is positive but the recent sample is too small to rely on. Usage is recorded across all three products with no covering contract line, which should be reconciled before terms are discussed (support.open_count, support.csat_avg_12m, data_issues usage_without_contract)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "contract",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Renewal terms agreed commercially"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "contract",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "their legal team is reviewing the data-rights clause"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "intent",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "They want service to continue without interruption after 30 September"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "other",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Tomas to confirm interim arrangement internally"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2195,8 +2257,23 @@
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Risk is high. No signed contract is in force, the last one ended {{contract.last_contract_end_date}}, and the replacement contract is still unsigned {{contract.pending.days_past_start}} after its start date. Get a signature and a firm close date before anything else.",
+        "cites": [
+          "contracts:K-0011",
+          "contracts:K-0045",
+          "opp:O-0005"
+        ]
+      },
+      {
+        "text": "Propose renewing at {{contract.renewal_opp.amount_eur}}, a modest {{contract.renewal_opp.vs_current_arr_pct}} uplift on current ARR of {{contract.last_contract_arr_eur}}. LIVE_DATA volume growth of {{usage.LIVE_DATA.yoy_pct}} supports it. Do not assume any uplift on the Integrity Monitoring line.",
         "cites": []
+      },
+      {
+        "text": "Lead with the signature path. The customer has asked for service to continue after the end date while legal reviews the data-rights clause, so agree an interim arrangement in writing alongside a firm close date.",
+        "cites": [
+          "note:N-009",
+          "opp:O-0005"
+        ]
       }
     ],
     "sections": [
@@ -2204,12 +2281,22 @@
         "title": "Renewal position",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
-            "cites": []
+            "text": "Whether a signed contract is in force today: {{contract.in_force}}. The last signed renewal ended {{contract.last_contract_end_date}}, {{contract.days_since_last_contract_end}} ago, at {{contract.last_contract_arr_eur}} ARR, and it does not auto-renew.",
+            "cites": [
+              "contracts:K-0011"
+            ]
           },
           {
-            "text": "Figure: {{contract.renewal_opp.vs_current_arr_pct}}.",
-            "cites": []
+            "text": "The replacement contract at {{contract.pending.arr_eur}} ({{contract.pending.arr_change_pct}} against the last signed ARR) was due to start {{contract.pending.start_date}}. It is still unsigned, {{contract.pending.days_past_start}} past that date.",
+            "cites": [
+              "contracts:K-0045"
+            ]
+          },
+          {
+            "text": "The renewal opportunity proposes {{contract.renewal_opp.amount_eur}}, which is {{contract.renewal_opp.vs_current_arr_eur}} above current ARR. It remains in {{contract.renewal_opp.stage}}. Its expected close was {{opp.O-0005.expected_close_date}}, and days until that date are now {{opp.O-0005.days_to_expected_close}}.",
+            "cites": [
+              "opp:O-0005"
+            ]
           }
         ]
       },
@@ -2217,15 +2304,21 @@
         "title": "Usage vs contract",
         "bullets": [
           {
-            "text": "Figure: {{usage.INTEGRITY.yoy_pct}}.",
+            "text": "LIVE_DATA is the growth line at {{usage.LIVE_DATA.yoy_pct}} versus the same months last year, with no overage over the last year ({{usage.LIVE_DATA.est_overage_eur_12m}}). Its growth supports the modest uplift on volume alone.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.LIVE_DATA.yoy_pct}}.",
+            "text": "Utilisation of included volume is {{usage.LIVE_DATA.utilisation_recent}} for LIVE_DATA, and the same on the other two lines, because no signed contract line covers these months. The uplift is therefore justified by growth, not by a measured share of entitlement.",
+            "cites": [
+              "contracts:K-0045"
+            ]
+          },
+          {
+            "text": "INTEGRITY is the downsell risk. It is {{usage.INTEGRITY.yoy_pct}} versus the same months last year, and it went above included volume in {{usage.INTEGRITY.months_over_included_12m}} month(s) over the last year, with estimated overage of {{usage.INTEGRITY.est_overage_eur_12m}}. Do not assume uplift here.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.STATS_ARCHIVE.yoy_pct}}.",
+            "text": "STATS_ARCHIVE is steady at {{usage.STATS_ARCHIVE.yoy_pct}} versus last year, with no overage ({{usage.STATS_ARCHIVE.est_overage_eur_12m}}). Hold it at current terms rather than pricing it up.",
             "cites": []
           }
         ]
@@ -2234,16 +2327,24 @@
         "title": "Relationship & support",
         "bullets": [
           {
-            "text": "Figure: {{support.tickets_recent}}.",
+            "text": "Support is quiet: {{support.tickets_recent}} ticket in the recent window against {{support.tickets_previous}} in the window before, {{support.open_count}} open now, and {{support.p1_12m}} critical-priority tickets over the last year. The average time to close recent tickets was {{support.avg_resolution_days_recent}}.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.open_count}}.",
+            "text": "Satisfaction is positive over the last year, averaging {{support.csat_avg_12m}} from {{support.csat_n_12m}} responses. The recent score of {{support.csat_avg_recent}} rests on {{support.csat_n_recent}} response, so it is not reliable.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.csat_avg_12m}}.",
-            "cites": []
+            "text": "Notes say commercial terms were agreed and the customer's legal team is reviewing the data-rights clause. The customer wants service to continue without interruption after the end date. That note is dated {{notes.latest_date}}, {{notes.latest_age_days}} ago, so confirm where things stand now.",
+            "cites": [
+              "note:N-009"
+            ]
+          },
+          {
+            "text": "The open renewal step is legal review of the data-rights clause, which the renewal opportunity records as its next action.",
+            "cites": [
+              "opp:O-0005"
+            ]
           }
         ]
       }
@@ -2251,16 +2352,47 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Agree the interim arrangement for service after {{contract.last_contract_end_date}} in writing, since the customer asked for it and no contract is in force ({{contract.in_force}}).",
+        "cites": [
+          "note:N-009"
+        ]
+      },
+      {
+        "text": "Get the replacement contract signed. It was due to start {{contract.pending.start_date}} and is {{contract.pending.days_past_start}} past that without signature.",
+        "cites": [
+          "contracts:K-0045"
+        ]
+      },
+      {
+        "text": "Reset the renewal opportunity. It is still in {{contract.renewal_opp.stage}} and its expected close of {{opp.O-0005.expected_close_date}} has passed. Clear the data-rights legal review and set a firm close date.",
+        "cites": [
+          "opp:O-0005"
+        ]
+      },
+      {
+        "text": "Reconcile usage recorded through {{usage.LIVE_DATA.latest_month}} against contract lines before discussing terms, because no signed line covers those months.",
+        "cites": [
+          "contracts:K-0045"
+        ]
+      },
+      {
+        "text": "Propose {{contract.renewal_opp.amount_eur}}, framed on LIVE_DATA growth of {{usage.LIVE_DATA.yoy_pct}}. Hold INTEGRITY at current terms given its change of {{usage.INTEGRITY.yoy_pct}} against last year.",
         "cites": []
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+    "summary": "19 statements checked, 19 passed, 0 removed, 1 flagged",
     "removed": [],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s8",
+        "where": "Usage vs contract",
+        "text": "Utilisation of included volume is {{usage.LIVE_DATA.utilisation_recent}} for LIVE_DATA, and the same on the other two lines, because no signed contract line covers these months. The uplift is therefore justified by growth, not by a measured share of entitlement.",
+        "problem": "The evidence shows utilisation as unknown only for LIVE_DATA and only for some months, so the claim that it is unknown on the other two lines and for these months generally is not supported."
+      }
+    ]
   }
 }

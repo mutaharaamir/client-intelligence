@@ -27,7 +27,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9569,
+        "input_tokens": 9587,
         "output_tokens": 275,
         "cost_usd": null
       },
@@ -59,7 +59,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9439,
+        "input_tokens": 9457,
         "output_tokens": 255,
         "cost_usd": null
       },
@@ -84,15 +84,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 11013,
-        "output_tokens": 251,
+        "input_tokens": 11684,
+        "output_tokens": 263,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C001-upsell"
@@ -123,7 +123,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9531,
+        "input_tokens": 9549,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -155,7 +155,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 7773,
+        "input_tokens": 7791,
         "output_tokens": 276,
         "cost_usd": null
       },
@@ -187,7 +187,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 7645,
+        "input_tokens": 7661,
         "output_tokens": 256,
         "cost_usd": null
       },
@@ -212,15 +212,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9914,
-        "output_tokens": 250,
+        "input_tokens": 10415,
+        "output_tokens": 262,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C002-upsell"
@@ -251,7 +251,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 7735,
+        "input_tokens": 7753,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -283,7 +283,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8559,
+        "input_tokens": 8575,
         "output_tokens": 276,
         "cost_usd": null
       },
@@ -315,7 +315,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8430,
+        "input_tokens": 8447,
         "output_tokens": 257,
         "cost_usd": null
       },
@@ -340,15 +340,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 10209,
-        "output_tokens": 251,
+        "input_tokens": 10678,
+        "output_tokens": 263,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C003-upsell"
@@ -379,7 +379,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8521,
+        "input_tokens": 8537,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -411,7 +411,7 @@
         "seconds": 0.01,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 4022,
+        "input_tokens": 4040,
         "output_tokens": 221,
         "cost_usd": null
       },
@@ -443,7 +443,7 @@
         "seconds": 0.01,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 3949,
+        "input_tokens": 3966,
         "output_tokens": 217,
         "cost_usd": null
       },
@@ -468,15 +468,15 @@
           "detail": []
         }
       },
-      "verification": "7 statements checked, 7 passed, 0 removed, 0 flagged",
+      "verification": "8 statements checked, 8 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7433,
-        "output_tokens": 210,
+        "input_tokens": 7568,
+        "output_tokens": 223,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C004-upsell"
@@ -507,7 +507,7 @@
         "seconds": 0.01,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 3984,
+        "input_tokens": 4002,
         "output_tokens": 220,
         "cost_usd": null
       },
@@ -539,7 +539,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8238,
+        "input_tokens": 8256,
         "output_tokens": 276,
         "cost_usd": null
       },
@@ -571,7 +571,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8109,
+        "input_tokens": 8126,
         "output_tokens": 256,
         "cost_usd": null
       },
@@ -596,15 +596,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 10023,
-        "output_tokens": 251,
+        "input_tokens": 10335,
+        "output_tokens": 264,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C005-upsell"
@@ -632,10 +632,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8200,
+        "input_tokens": 8217,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -664,10 +664,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 6989,
+        "input_tokens": 7006,
         "output_tokens": 276,
         "cost_usd": null
       },
@@ -699,7 +699,7 @@
         "seconds": 0.02,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 6859,
+        "input_tokens": 6877,
         "output_tokens": 256,
         "cost_usd": null
       },
@@ -724,15 +724,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9297,
-        "output_tokens": 249,
+        "input_tokens": 9599,
+        "output_tokens": 262,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C006-upsell"
@@ -763,7 +763,7 @@
         "seconds": 0.02,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 6950,
+        "input_tokens": 6968,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -795,7 +795,7 @@
         "seconds": 0.02,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 6735,
+        "input_tokens": 6752,
         "output_tokens": 260,
         "cost_usd": null
       },
@@ -827,7 +827,7 @@
         "seconds": 0.02,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 6605,
+        "input_tokens": 6623,
         "output_tokens": 241,
         "cost_usd": null
       },
@@ -852,15 +852,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9076,
-        "output_tokens": 247,
+        "input_tokens": 9412,
+        "output_tokens": 259,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C007-upsell"
@@ -891,7 +891,7 @@
         "seconds": 0.02,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 6696,
+        "input_tokens": 6714,
         "output_tokens": 259,
         "cost_usd": null
       },
@@ -923,7 +923,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8300,
+        "input_tokens": 8317,
         "output_tokens": 276,
         "cost_usd": null
       },
@@ -955,7 +955,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8171,
+        "input_tokens": 8188,
         "output_tokens": 257,
         "cost_usd": null
       },
@@ -980,15 +980,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 10079,
-        "output_tokens": 250,
+        "input_tokens": 10393,
+        "output_tokens": 263,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C008-upsell"
@@ -1019,7 +1019,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8262,
+        "input_tokens": 8279,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -1051,7 +1051,7 @@
         "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9061,
+        "input_tokens": 9078,
         "output_tokens": 275,
         "cost_usd": null
       },
@@ -1083,7 +1083,7 @@
         "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8931,
+        "input_tokens": 8949,
         "output_tokens": 255,
         "cost_usd": null
       },
@@ -1108,15 +1108,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.06,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 10394,
-        "output_tokens": 250,
+        "input_tokens": 10693,
+        "output_tokens": 263,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C009-upsell"
@@ -1147,7 +1147,7 @@
         "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 9023,
+        "input_tokens": 9040,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -1179,7 +1179,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8430,
+        "input_tokens": 8447,
         "output_tokens": 275,
         "cost_usd": null
       },
@@ -1211,7 +1211,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8301,
+        "input_tokens": 8318,
         "output_tokens": 255,
         "cost_usd": null
       },
@@ -1236,15 +1236,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 10225,
-        "output_tokens": 251,
+        "input_tokens": 10546,
+        "output_tokens": 263,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C010-upsell"
@@ -1275,7 +1275,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8392,
+        "input_tokens": 8409,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -1307,7 +1307,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8334,
+        "input_tokens": 8351,
         "output_tokens": 276,
         "cost_usd": null
       },
@@ -1339,7 +1339,7 @@
         "seconds": 0.03,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8198,
+        "input_tokens": 8215,
         "output_tokens": 257,
         "cost_usd": null
       },
@@ -1364,15 +1364,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 10133,
-        "output_tokens": 251,
+        "input_tokens": 10448,
+        "output_tokens": 263,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C011-upsell"
@@ -1400,10 +1400,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.04,
         "llm_calls": 4,
         "llm_calls_cached": 0,
-        "input_tokens": 8296,
+        "input_tokens": 8313,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -1435,7 +1435,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5416,
+        "input_tokens": 5434,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -1464,10 +1464,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5282,
+        "input_tokens": 5298,
         "output_tokens": 252,
         "cost_usd": null
       },
@@ -1492,15 +1492,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8283,
-        "output_tokens": 246,
+        "input_tokens": 8418,
+        "output_tokens": 259,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C012-upsell"
@@ -1531,7 +1531,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5378,
+        "input_tokens": 5396,
         "output_tokens": 270,
         "cost_usd": null
       },
@@ -1560,10 +1560,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7448,
+        "input_tokens": 7463,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -1592,10 +1592,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7312,
+        "input_tokens": 7330,
         "output_tokens": 254,
         "cost_usd": null
       },
@@ -1620,15 +1620,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9352,
-        "output_tokens": 247,
+        "input_tokens": 9488,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C013-upsell"
@@ -1656,10 +1656,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7409,
+        "input_tokens": 7425,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -1691,7 +1691,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5541,
+        "input_tokens": 5558,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -1723,7 +1723,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5404,
+        "input_tokens": 5422,
         "output_tokens": 255,
         "cost_usd": null
       },
@@ -1748,15 +1748,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8433,
-        "output_tokens": 249,
+        "input_tokens": 8569,
+        "output_tokens": 261,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C014-upsell"
@@ -1787,7 +1787,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5503,
+        "input_tokens": 5520,
         "output_tokens": 272,
         "cost_usd": null
       },
@@ -1819,7 +1819,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6226,
+        "input_tokens": 6244,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -1851,7 +1851,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6090,
+        "input_tokens": 6107,
         "output_tokens": 252,
         "cost_usd": null
       },
@@ -1876,15 +1876,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8762,
-        "output_tokens": 245,
+        "input_tokens": 8898,
+        "output_tokens": 258,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C015-upsell"
@@ -1915,7 +1915,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6188,
+        "input_tokens": 6205,
         "output_tokens": 270,
         "cost_usd": null
       },
@@ -1947,7 +1947,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7677,
+        "input_tokens": 7694,
         "output_tokens": 272,
         "cost_usd": null
       },
@@ -1979,7 +1979,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7547,
+        "input_tokens": 7565,
         "output_tokens": 252,
         "cost_usd": null
       },
@@ -2004,15 +2004,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9669,
-        "output_tokens": 247,
+        "input_tokens": 9805,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C016-upsell"
@@ -2040,10 +2040,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7639,
+        "input_tokens": 7655,
         "output_tokens": 270,
         "cost_usd": null
       },
@@ -2075,7 +2075,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6613,
+        "input_tokens": 6630,
         "output_tokens": 274,
         "cost_usd": null
       },
@@ -2107,7 +2107,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6478,
+        "input_tokens": 6495,
         "output_tokens": 255,
         "cost_usd": null
       },
@@ -2132,15 +2132,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8966,
-        "output_tokens": 249,
+        "input_tokens": 9103,
+        "output_tokens": 261,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C017-upsell"
@@ -2171,7 +2171,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6574,
+        "input_tokens": 6592,
         "output_tokens": 272,
         "cost_usd": null
       },
@@ -2203,7 +2203,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6241,
+        "input_tokens": 6259,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -2235,7 +2235,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6104,
+        "input_tokens": 6122,
         "output_tokens": 253,
         "cost_usd": null
       },
@@ -2260,15 +2260,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8746,
-        "output_tokens": 247,
+        "input_tokens": 8882,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C018-upsell"
@@ -2296,10 +2296,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6203,
+        "input_tokens": 6220,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -2328,10 +2328,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.04,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6928,
+        "input_tokens": 6944,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -2360,10 +2360,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6799,
+        "input_tokens": 6816,
         "output_tokens": 253,
         "cost_usd": null
       },
@@ -2388,15 +2388,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9401,
-        "output_tokens": 246,
+        "input_tokens": 9538,
+        "output_tokens": 259,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C019-upsell"
@@ -2424,10 +2424,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6889,
+        "input_tokens": 6906,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -2459,7 +2459,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6715,
+        "input_tokens": 6732,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -2488,10 +2488,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6587,
+        "input_tokens": 6603,
         "output_tokens": 251,
         "cost_usd": null
       },
@@ -2516,15 +2516,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9224,
-        "output_tokens": 246,
+        "input_tokens": 9361,
+        "output_tokens": 259,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C020-upsell"
@@ -2552,10 +2552,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6677,
+        "input_tokens": 6694,
         "output_tokens": 269,
         "cost_usd": null
       },
@@ -2587,7 +2587,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6364,
+        "input_tokens": 6382,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -2619,7 +2619,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6236,
+        "input_tokens": 6253,
         "output_tokens": 253,
         "cost_usd": null
       },
@@ -2644,15 +2644,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8823,
-        "output_tokens": 247,
+        "input_tokens": 8959,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C021-upsell"
@@ -2683,7 +2683,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 6326,
+        "input_tokens": 6343,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -2715,7 +2715,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5342,
+        "input_tokens": 5360,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -2747,7 +2747,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5206,
+        "input_tokens": 5224,
         "output_tokens": 253,
         "cost_usd": null
       },
@@ -2772,15 +2772,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8110,
-        "output_tokens": 247,
+        "input_tokens": 8246,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C022-upsell"
@@ -2811,7 +2811,7 @@
         "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 5304,
+        "input_tokens": 5322,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -2843,7 +2843,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7583,
+        "input_tokens": 7600,
         "output_tokens": 271,
         "cost_usd": null
       },
@@ -2875,7 +2875,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7448,
+        "input_tokens": 7465,
         "output_tokens": 252,
         "cost_usd": null
       },
@@ -2900,15 +2900,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9595,
-        "output_tokens": 246,
+        "input_tokens": 9731,
+        "output_tokens": 259,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C023-upsell"
@@ -2939,7 +2939,7 @@
         "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7545,
+        "input_tokens": 7561,
         "output_tokens": 270,
         "cost_usd": null
       },
@@ -2968,10 +2968,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.04,
+        "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8373,
+        "input_tokens": 8391,
         "output_tokens": 257,
         "cost_usd": null
       },
@@ -3000,10 +3000,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.04,
+        "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8300,
+        "input_tokens": 8317,
         "output_tokens": 252,
         "cost_usd": null
       },
@@ -3028,15 +3028,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.06,
+        "seconds": 0.05,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9936,
-        "output_tokens": 248,
+        "input_tokens": 10071,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C024-upsell"
@@ -3064,10 +3064,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.04,
+        "seconds": 0.03,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 8335,
+        "input_tokens": 8353,
         "output_tokens": 255,
         "cost_usd": null
       },
@@ -3096,10 +3096,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.04,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7728,
+        "input_tokens": 7745,
         "output_tokens": 273,
         "cost_usd": null
       },
@@ -3128,10 +3128,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7592,
+        "input_tokens": 7610,
         "output_tokens": 254,
         "cost_usd": null
       },
@@ -3156,15 +3156,15 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
         "seconds": 0.05,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 9708,
-        "output_tokens": 248,
+        "input_tokens": 9842,
+        "output_tokens": 260,
         "cost_usd": null
       },
       "out_dir": "out/_sweep/C025-upsell"
@@ -3192,10 +3192,10 @@
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 0.02,
         "llm_calls": 3,
         "llm_calls_cached": 0,
-        "input_tokens": 7690,
+        "input_tokens": 7706,
         "output_tokens": 271,
         "cost_usd": null
       },

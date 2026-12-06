@@ -1,28 +1,28 @@
 {
   "totals": {
-    "seconds": 0.04,
+    "seconds": 19.02,
     "llm_calls": 3,
-    "llm_calls_cached": 0,
-    "input_tokens": 7433,
-    "output_tokens": 210,
-    "cost_usd": null
+    "llm_calls_cached": 2,
+    "input_tokens": 24044,
+    "output_tokens": 13220,
+    "cost_usd": 0.00196
   },
   "stages": [
     {
       "name": "preflight",
       "start_s": 0.0,
-      "duration_s": 0.0,
+      "duration_s": 4.472,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "provider": "fake (fake-deterministic)"
+        "provider": "claude_cli (haiku)"
       },
       "error": null
     },
     {
       "name": "resolve_client",
-      "start_s": 0.0,
-      "duration_s": 0.001,
+      "start_s": 4.472,
+      "duration_s": 0.003,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -38,7 +38,7 @@
     },
     {
       "name": "trigger_config",
-      "start_s": 0.001,
+      "start_s": 4.475,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -51,15 +51,16 @@
           "usage_trend",
           "whitespace",
           "opportunities",
-          "support_summary"
+          "support_summary",
+          "meeting_notes"
         ]
       },
       "error": null
     },
     {
       "name": "parallel_tools_and_extractor",
-      "start_s": 0.001,
-      "duration_s": 0.034,
+      "start_s": 4.475,
+      "duration_s": 0.059,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -70,15 +71,16 @@
           "usage_trend",
           "whitespace",
           "opportunities",
-          "support_summary"
+          "support_summary",
+          "meeting_notes"
         ]
       },
       "error": null
     },
     {
       "name": "tool:client_profile",
-      "start_s": 0.001,
-      "duration_s": 0.0,
+      "start_s": 4.475,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-8_0",
       "llm_calls": [],
       "info": {
@@ -91,8 +93,8 @@
     },
     {
       "name": "tool:data_quality",
-      "start_s": 0.001,
-      "duration_s": 0.002,
+      "start_s": 4.476,
+      "duration_s": 0.006,
       "thread": "ThreadPoolExecutor-8_0",
       "llm_calls": [],
       "info": {
@@ -105,8 +107,8 @@
     },
     {
       "name": "tool:contract_status",
-      "start_s": 0.003,
-      "duration_s": 0.003,
+      "start_s": 4.482,
+      "duration_s": 0.006,
       "thread": "ThreadPoolExecutor-8_0",
       "llm_calls": [],
       "info": {
@@ -119,9 +121,9 @@
     },
     {
       "name": "tool:usage_trend",
-      "start_s": 0.006,
-      "duration_s": 0.029,
-      "thread": "ThreadPoolExecutor-8_0",
+      "start_s": 4.488,
+      "duration_s": 0.005,
+      "thread": "ThreadPoolExecutor-8_2",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -133,9 +135,9 @@
     },
     {
       "name": "tool:whitespace",
-      "start_s": 0.006,
-      "duration_s": 0.023,
-      "thread": "ThreadPoolExecutor-8_1",
+      "start_s": 4.493,
+      "duration_s": 0.041,
+      "thread": "ThreadPoolExecutor-8_2",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -147,9 +149,9 @@
     },
     {
       "name": "tool:opportunities",
-      "start_s": 0.028,
+      "start_s": 4.499,
       "duration_s": 0.001,
-      "thread": "ThreadPoolExecutor-8_1",
+      "thread": "ThreadPoolExecutor-8_3",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -161,9 +163,9 @@
     },
     {
       "name": "tool:support_summary",
-      "start_s": 0.029,
-      "duration_s": 0.003,
-      "thread": "ThreadPoolExecutor-8_1",
+      "start_s": 4.5,
+      "duration_s": 0.006,
+      "thread": "ThreadPoolExecutor-8_3",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -174,10 +176,24 @@
       "error": null
     },
     {
+      "name": "tool:meeting_notes",
+      "start_s": 4.51,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-8_4",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
       "name": "llm:extractor",
-      "start_s": 0.032,
-      "duration_s": 0.0,
-      "thread": "ThreadPoolExecutor-8_1",
+      "start_s": 4.51,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-8_4",
       "llm_calls": [],
       "info": {
         "claims": 0,
@@ -187,23 +203,27 @@
     },
     {
       "name": "llm:planner",
-      "start_s": 0.035,
-      "duration_s": 0.0,
+      "start_s": 4.534,
+      "duration_s": 0.002,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 2893,
-          "output_tokens": 24,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 7159,
+          "output_tokens": 1886,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
         "plan": {
-          "focus": "deterministic offline plan",
-          "lead_findings": [],
+          "focus": "Direct the writer to lead with the evidence-backed cross-sell into WIDGETS (segment peers hold it, strong fit), then STATS_ARCHIVE, and to state plainly that there is no overage or client demand signal for more volume on LIVE_DATA, and that this two-month-old account has too little history to judge satisfaction.",
+          "lead_findings": [
+            "Volume upsell is not supported: usage stays within the included monthly volume with no overage charged in the last 12 months, so do not pitch a higher LIVE_DATA tier on usage grounds (usage.LIVE_DATA.months_over_included_12m, usage.LIVE_DATA.est_overage_eur_12m, usage.LIVE_DATA.latest_units, contract.line.LIVE_DATA.included_units_monthly).",
+            "Pitch WIDGETS first: highest white-space fit score, typically sold to this segment, and both other Fantasy & Gaming clients hold it, though the client has raised no demand for it (whitespace.WIDGETS.score, whitespace.WIDGETS.segment_fit, whitespace.WIDGETS.peer_share_pct, whitespace.WIDGETS.demand_tickets, whitespace.WIDGETS.list_price_from_eur). STATS_ARCHIVE is the secondary pitch on the same peer evidence at a lower entry price (whitespace.STATS_ARCHIVE.score, whitespace.STATS_ARCHIVE.list_price_from_eur).",
+            "Blockers and gaps: no support tickets or CSAT responses on record, so satisfaction is unknown rather than healthy; only two months of LIVE_DATA usage and no year-on-year trend; no meeting notes (support.csat_n_12m, support.tickets_12m, usage.LIVE_DATA.months_of_data, notes.count). ODDS_LIVE and ODDS_PRE score too low on fit to lead with (whitespace.ODDS_LIVE.score, whitespace.ODDS_LIVE.segment_fit)."
+          ],
           "rep_claims": [],
           "extra_tools": []
         },
@@ -213,20 +233,20 @@
     },
     {
       "name": "fact_table",
-      "start_s": 0.035,
+      "start_s": 4.535,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "facts": 108,
-        "issues": 1,
+        "facts": 109,
+        "issues": 2,
         "tool_errors": {}
       },
       "error": null
     },
     {
       "name": "claim_checks",
-      "start_s": 0.035,
+      "start_s": 4.535,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -237,59 +257,58 @@
     },
     {
       "name": "llm:writer",
-      "start_s": 0.035,
+      "start_s": 4.535,
       "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 4125,
-          "output_tokens": 183,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 10686,
+          "output_tokens": 8652,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 4.536,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
       "info": {
+        "summary": "23 statements checked, 22 passed, 1 removed, semantic check not run",
         "conflict_bullets_added_by_code": 0
       },
       "error": null
     },
     {
-      "name": "verify:deterministic",
-      "start_s": 0.036,
-      "duration_s": 0.0,
-      "thread": "MainThread",
-      "llm_calls": [],
-      "info": {
-        "summary": "7 statements checked, 7 passed, 0 removed, semantic check not run"
-      },
-      "error": null
-    },
-    {
       "name": "llm:semantic_verifier",
-      "start_s": 0.036,
-      "duration_s": 0.0,
+      "start_s": 4.537,
+      "duration_s": 14.474,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 415,
-          "output_tokens": 3,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 6199,
+          "output_tokens": 2682,
           "cached": false,
-          "seconds": 0.0,
-          "cost_usd": null
+          "seconds": 14.47,
+          "cost_usd": 0.0019609000000000002
         }
       ],
       "info": {
-        "flags": 0
+        "flags": 4
       },
       "error": null
     },
     {
       "name": "render",
-      "start_s": 0.036,
-      "duration_s": 0.002,
+      "start_s": 19.011,
+      "duration_s": 0.005,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {},

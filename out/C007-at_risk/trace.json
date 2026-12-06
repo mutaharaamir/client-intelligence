@@ -1,28 +1,28 @@
 {
   "totals": {
-    "seconds": 0.02,
+    "seconds": 15.75,
     "llm_calls": 4,
-    "llm_calls_cached": 0,
-    "input_tokens": 6696,
-    "output_tokens": 259,
-    "cost_usd": null
+    "llm_calls_cached": 3,
+    "input_tokens": 24353,
+    "output_tokens": 11759,
+    "cost_usd": 0.00163
   },
   "stages": [
     {
       "name": "preflight",
       "start_s": 0.0,
-      "duration_s": 0.0,
+      "duration_s": 4.038,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "provider": "fake (fake-deterministic)"
+        "provider": "claude_cli (haiku)"
       },
       "error": null
     },
     {
       "name": "resolve_client",
-      "start_s": 0.0,
-      "duration_s": 0.001,
+      "start_s": 4.038,
+      "duration_s": 0.003,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -38,7 +38,7 @@
     },
     {
       "name": "trigger_config",
-      "start_s": 0.001,
+      "start_s": 4.042,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -58,8 +58,8 @@
     },
     {
       "name": "parallel_tools_and_extractor",
-      "start_s": 0.001,
-      "duration_s": 0.021,
+      "start_s": 4.042,
+      "duration_s": 0.043,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -77,8 +77,8 @@
     },
     {
       "name": "tool:client_profile",
-      "start_s": 0.001,
-      "duration_s": 0.0,
+      "start_s": 4.042,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-5_0",
       "llm_calls": [],
       "info": {
@@ -91,9 +91,9 @@
     },
     {
       "name": "tool:data_quality",
-      "start_s": 0.001,
-      "duration_s": 0.005,
-      "thread": "ThreadPoolExecutor-5_0",
+      "start_s": 4.044,
+      "duration_s": 0.04,
+      "thread": "ThreadPoolExecutor-5_1",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -105,9 +105,9 @@
     },
     {
       "name": "tool:contract_status",
-      "start_s": 0.003,
-      "duration_s": 0.002,
-      "thread": "ThreadPoolExecutor-5_1",
+      "start_s": 4.049,
+      "duration_s": 0.006,
+      "thread": "ThreadPoolExecutor-5_0",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -119,8 +119,8 @@
     },
     {
       "name": "tool:usage_trend",
-      "start_s": 0.006,
-      "duration_s": 0.015,
+      "start_s": 4.055,
+      "duration_s": 0.016,
       "thread": "ThreadPoolExecutor-5_0",
       "llm_calls": [],
       "info": {
@@ -133,9 +133,9 @@
     },
     {
       "name": "tool:support_summary",
-      "start_s": 0.006,
-      "duration_s": 0.005,
-      "thread": "ThreadPoolExecutor-5_2",
+      "start_s": 4.072,
+      "duration_s": 0.009,
+      "thread": "ThreadPoolExecutor-5_3",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -147,7 +147,7 @@
     },
     {
       "name": "tool:opportunities",
-      "start_s": 0.011,
+      "start_s": 4.08,
       "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-5_3",
       "llm_calls": [],
@@ -161,8 +161,8 @@
     },
     {
       "name": "tool:meeting_notes",
-      "start_s": 0.012,
-      "duration_s": 0.0,
+      "start_s": 4.081,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-5_3",
       "llm_calls": [],
       "info": {
@@ -175,44 +175,49 @@
     },
     {
       "name": "llm:extractor",
-      "start_s": 0.013,
-      "duration_s": 0.008,
-      "thread": "ThreadPoolExecutor-5_2",
+      "start_s": 4.082,
+      "duration_s": 0.003,
+      "thread": "ThreadPoolExecutor-5_0",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 320,
-          "output_tokens": 3,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2175,
+          "output_tokens": 657,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
-        "claims": 0,
+        "claims": 4,
         "warnings": []
       },
       "error": null
     },
     {
       "name": "llm:planner",
-      "start_s": 0.021,
-      "duration_s": 0.0,
+      "start_s": 4.085,
+      "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 2461,
-          "output_tokens": 24,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 6156,
+          "output_tokens": 1755,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
         "plan": {
-          "focus": "deterministic offline plan",
-          "lead_findings": [],
+          "focus": "Frame this as high risk, driven by a commercial lapse rather than product dissatisfaction: the account has no signed contract in force and the renewal is unsigned past its expected close. The first action is to secure signature on the pending contract with a dated plan, and to check why the INTEGRITY product usage is declining.",
+          "lead_findings": [
+            "High risk from a lapsed contract: no signed contract is in force, the last one ended 32 days ago, and the replacement contract's start date passed with no signature while usage continues without contract coverage (contract.in_force, contract.days_since_last_contract_end, contract.pending.days_past_start, data_issues usage_without_contract).",
+            "The \u20ac200k renewal is stalled: it is still in Negotiation with an expected close that passed 32 days ago. The uplift is small (contract.renewal_opp.vs_current_arr_pct), so price alone is unlikely to explain the delay, but the meeting notes are 52 days old and do not confirm the blocker (contract.renewal_opp.stage, opp.O-0005.days_to_expected_close, notes.latest_age_days).",
+            "Usage signals conflict by product: LIVE_DATA is up year on year, but INTEGRITY is down, which is the product most worth probing for early churn (usage.LIVE_DATA.yoy_pct, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.recent_units).",
+            "Support is not a risk driver: one ticket in 90 days, none open, and a CSAT sample of one that is not reliable, so the absence of complaints should not be read as health (support.tickets_recent, support.open_count, support.csat_n_recent)."
+          ],
           "rep_claims": [],
           "extra_tools": []
         },
@@ -222,7 +227,7 @@
     },
     {
       "name": "fact_table",
-      "start_s": 0.022,
+      "start_s": 4.086,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -235,70 +240,90 @@
     },
     {
       "name": "claim_checks",
-      "start_s": 0.022,
+      "start_s": 4.086,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "verdicts": []
+        "verdicts": [
+          {
+            "source": "note:N-009",
+            "quote": "Renewal terms agreed commercially",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-009",
+            "quote": "their legal team is reviewing the data-rights clause",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-009",
+            "quote": "They want service to continue without interruption after 30 September",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-009",
+            "quote": "Tomas to confirm interim arrangement internally",
+            "verdict": "uncheckable"
+          }
+        ]
       },
       "error": null
     },
     {
       "name": "llm:writer",
-      "start_s": 0.022,
-      "duration_s": 0.0,
+      "start_s": 4.086,
+      "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 3312,
-          "output_tokens": 229,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 9194,
+          "output_tokens": 7453,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 4.087,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
       "info": {
+        "summary": "22 statements checked, 21 passed, 1 removed, semantic check not run",
         "conflict_bullets_added_by_code": 0
       },
       "error": null
     },
     {
-      "name": "verify:deterministic",
-      "start_s": 0.022,
-      "duration_s": 0.0,
-      "thread": "MainThread",
-      "llm_calls": [],
-      "info": {
-        "summary": "10 statements checked, 10 passed, 0 removed, semantic check not run"
-      },
-      "error": null
-    },
-    {
       "name": "llm:semantic_verifier",
-      "start_s": 0.022,
-      "duration_s": 0.0,
+      "start_s": 4.087,
+      "duration_s": 11.66,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 603,
-          "output_tokens": 3,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 6828,
+          "output_tokens": 1894,
           "cached": false,
-          "seconds": 0.0,
-          "cost_usd": null
+          "seconds": 11.66,
+          "cost_usd": 0.0016298000000000003
         }
       ],
       "info": {
-        "flags": 0
+        "flags": 1
       },
       "error": null
     },
     {
       "name": "render",
-      "start_s": 0.022,
-      "duration_s": 0.002,
+      "start_s": 15.747,
+      "duration_s": 0.005,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {},

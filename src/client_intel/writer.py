@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import ValidationError
 
-from .config import prompt
+from .config import AS_OF, prompt
 from .facts import FactTable
 from .llm import LLM, complete_json
 from .models import Conflict, Draft, Plan, ToolResult
@@ -52,6 +52,7 @@ def write_draft(
     rep_context: str,
 ) -> tuple[Draft, list]:
     payload = {
+        "as_of": AS_OF.isoformat(),
         "trigger": sp["trigger"],
         "question": sp["question"],
         "emphasis": sp["emphasis"],

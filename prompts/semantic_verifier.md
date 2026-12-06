@@ -2,7 +2,10 @@ You check a draft sales briefing against its evidence. Each statement has alread
 (every number comes from the evidence and every statement has a citation). Your job is to catch statements
 whose wording does not match what the cited evidence actually says.
 
-Input JSON: `statements`, each with `id`, `text` (rendered, with values), and `evidence` (the cited facts
+`as_of` is today's date for this briefing: day counts and deadlines were computed as of it, so judge them
+against `as_of` and ignore any other idea you have of today's date.
+
+Input JSON: `as_of`, `statements`, each with `id`, `text` (rendered, with values), and `evidence` (the cited facts
 with their labels and values, and cited records with their text).
 
 Flag a statement only if it is clearly not supported by its evidence, for example:

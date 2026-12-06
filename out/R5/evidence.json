@@ -18,11 +18,10 @@
         "usage_trend",
         "whitespace",
         "opportunities",
-        "support_summary"
-      ],
-      "allowed_extra_tools": [
+        "support_summary",
         "meeting_notes"
       ],
+      "allowed_extra_tools": [],
       "sections": [
         {
           "title": "Growth signals in usage",
@@ -58,13 +57,96 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
-      "rep_claims": [],
+      "focus": "Lead with the volume case: several included-volume allowances are already exceeded and overage is being billed, led by ODDS_LIVE. Position a right-sized volume uplift as the first pitch, and present STREAM as a secondary, less-evidenced new-product option whose open opportunity value and list price need reconciling.",
+      "lead_findings": [
+        "ODDS_LIVE is the clearest expansion case: usage is above included volume, growing strongly year on year, and generating most of the estimated overage over the last 12 months (usage.ODDS_LIVE.utilisation_recent, usage.ODDS_LIVE.yoy_pct, usage.ODDS_LIVE.est_overage_eur_12m, usage.ODDS_LIVE.months_over_included_12m).",
+        "Overage is spread across several products, so a volume uplift can be sized per product: WIDGETS is over included volume in most recent months at a high overage rate, and ODDS_PRE and INTEGRITY are also running above allowance (usage.WIDGETS.utilisation_recent, usage.WIDGETS.est_overage_eur_12m, usage.ODDS_PRE.utilisation_recent, usage.ODDS_PRE.est_overage_eur_12m, usage.INTEGRITY.utilisation_recent, usage.INTEGRITY.est_overage_eur_12m).",
+        "STREAM is the strongest new-product candidate on fit and peer adoption, but the client has raised no demand tickets for it, and the open cross-sell value (€120k) is roughly double the indicative entry list price, so the pitch needs a sized scope before it is presented (whitespace.STREAM.score, whitespace.STREAM.peer_share_pct, whitespace.STREAM.demand_tickets, whitespace.STREAM.list_price_from_eur, opp.O-0007.amount_eur, opp.O-0007.expected_close_date).",
+        "Timing and blockers: the LIVE_DATA upsell (O-0008) expected close date is long past and should not be presented as a live deal. There are no open tickets or P1/P2 issues and no unsigned contracts, but the CSAT sample is small. The auto-renewal notice deadline is still far off, which makes it a natural point to bundle expansion into the renewal (opp.O-0008.expected_close_date, support.open_count, support.csat_n_12m, contract.notice_deadline, contract.days_to_notice_deadline)."
+      ],
+      "rep_claims": [
+        {
+          "source": "rep_context",
+          "topic": "usage",
+          "product_id": null,
+          "direction": "up",
+          "stated_magnitude_pct": null,
+          "quote": "They are growing fast."
+        }
+      ],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-011",
+        "topic": "usage",
+        "product_id": null,
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "Growth across all markets"
+      },
+      "fact_ids": [
+        "usage.INTEGRITY.yoy_pct",
+        "usage.LIVE_DATA.yoy_pct",
+        "usage.ODDS_LIVE.yoy_pct",
+        "usage.ODDS_PRE.yoy_pct",
+        "usage.WIDGETS.yoy_pct"
+      ],
+      "verdict": "supported",
+      "explanation": "claim says up; year-on-year: INTEGRITY +14.0%, LIVE_DATA +12.5%, ODDS_LIVE +22.5%, ODDS_PRE +20.9%, WIDGETS +12.2%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-011",
+        "topic": "intent",
+        "product_id": "STREAM",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "they want to add live streaming for in-play customers next year"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-011",
+        "topic": "other",
+        "product_id": "STREAM",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Grace to scope streaming territories."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "rep_context",
+        "topic": "usage",
+        "product_id": null,
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "They are growing fast."
+      },
+      "fact_ids": [
+        "usage.INTEGRITY.yoy_pct",
+        "usage.LIVE_DATA.yoy_pct",
+        "usage.ODDS_LIVE.yoy_pct",
+        "usage.ODDS_PRE.yoy_pct",
+        "usage.WIDGETS.yoy_pct"
+      ],
+      "verdict": "supported",
+      "explanation": "claim says up; year-on-year: INTEGRITY +14.0%, LIVE_DATA +12.5%, ODDS_LIVE +22.5%, ODDS_PRE +20.9%, WIDGETS +12.2%",
+      "dated": false
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2397,6 +2479,48 @@
       "note": null,
       "display": "3 days",
       "citation": "calc:support.avg_resolution_days_recent"
+    },
+    "notes.count": {
+      "fact_id": "notes.count",
+      "value": 1,
+      "unit": "count",
+      "label": "Meeting notes on record",
+      "source_rows": [
+        "note:N-011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:notes.count"
+    },
+    "notes.latest_date": {
+      "fact_id": "notes.latest_date",
+      "value": "2026-10-01",
+      "unit": "date",
+      "label": "Most recent meeting note",
+      "source_rows": [
+        "note:N-011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-10-01",
+      "citation": "note:N-011"
+    },
+    "notes.latest_age_days": {
+      "fact_id": "notes.latest_age_days",
+      "value": 31,
+      "unit": "days",
+      "label": "Days since most recent meeting note",
+      "source_rows": [
+        "note:N-011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "31 days",
+      "citation": "calc:notes.latest_age_days"
     }
   },
   "issues": [
@@ -3559,13 +3683,48 @@
         "ticket:T-0238",
         "ticket:T-0285"
       ]
+    },
+    "meeting_notes": {
+      "tool": "meeting_notes",
+      "client_id": "C009",
+      "ok": true,
+      "error": null,
+      "data": {
+        "notes": [
+          {
+            "cite": "note:N-011",
+            "date": "2026-10-01",
+            "age_days": 31,
+            "dated": false,
+            "title": "Expansion discussion",
+            "author": "Grace Okafor",
+            "body": "# Expansion discussion: Pellucid Odds\n\nDate: 2026-10-01\nAuthor: Grace Okafor\n\nAttendees: Pellucid CEO, Grace Okafor.\n\n- Growth across all markets; they want to add live streaming for in-play customers next year.\n\nActions: Grace to scope streaming territories.\n"
+          }
+        ]
+      },
+      "rows_used": [
+        "note:N-011"
+      ]
     }
   },
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Volume is the strongest case. In-play Odds Feed (ODDS_LIVE) is running at {{usage.ODDS_LIVE.utilisation_recent}} of included volume, with an estimated {{usage.ODDS_LIVE.est_overage_eur_12m}} of overage over the last year. Lead with a right-sized ODDS_LIVE uplift.",
         "cites": []
+      },
+      {
+        "text": "Pitch order: ODDS_LIVE first, then Match Visualisation Widgets (WIDGETS, at {{usage.WIDGETS.utilisation_recent}} of included volume), with Pre-match Odds (ODDS_PRE) and Integrity Monitoring as smaller add-ons. Live Streaming (STREAM) is the secondary new-product option. Its fit is strong, but it has no demand tickets yet and its open deal value needs sizing.",
+        "cites": [
+          "product:STREAM",
+          "opp:O-0007"
+        ]
+      },
+      {
+        "text": "Blockers are light: there are {{support.open_count}} open tickets and {{support.p1_12m}} P1 tickets over the last year. The timing point is the auto-renewal notice deadline of {{contract.notice_deadline}}, which is the natural moment to bundle expansion into the renewal.",
+        "cites": [
+          "contracts:K-0015"
+        ]
       }
     ],
     "sections": [
@@ -3573,16 +3732,24 @@
         "title": "Growth signals in usage",
         "bullets": [
           {
-            "text": "Figure: {{usage.INTEGRITY.yoy_pct}}.",
+            "text": "ODDS_LIVE is the clearest case: up {{usage.ODDS_LIVE.yoy_pct}} year on year, above included volume in {{usage.ODDS_LIVE.months_over_included_12m}} months over the last year, and generating about {{usage.ODDS_LIVE.est_overage_eur_12m}} of estimated overage, most of the account's overage.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.INTEGRITY.utilisation_recent}}.",
+            "text": "WIDGETS is the second overage source. It runs at {{usage.WIDGETS.utilisation_recent}} of its {{contract.line.WIDGETS.included_units_monthly}} monthly allowance, was over it in {{usage.WIDGETS.months_over_included_12m}} months, and carries overage at {{contract.line.WIDGETS.overage_rate_eur}} per unit, about {{usage.WIDGETS.est_overage_eur_12m}} estimated. The high per-unit rate makes it worth sizing carefully.",
+            "cites": [
+              "line:L-00054"
+            ]
+          },
+          {
+            "text": "ODDS_PRE is at {{usage.ODDS_PRE.utilisation_recent}} of allowance, growing {{usage.ODDS_PRE.yoy_pct}}, with about {{usage.ODDS_PRE.est_overage_eur_12m}} of overage. Integrity Monitoring ({{usage.INTEGRITY.utilisation_recent}}) and Live Match Data Feed ({{usage.LIVE_DATA.utilisation_recent}}) are near allowance with small overage, so they are secondary.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.LIVE_DATA.yoy_pct}}.",
-            "cites": []
+            "text": "Growth is positive across every held product, from {{usage.WIDGETS.yoy_pct}} to {{usage.ODDS_LIVE.yoy_pct}} year on year. The meeting note's claim of growth across all markets matches the data.",
+            "cites": [
+              "note:N-011"
+            ]
           }
         ]
       },
@@ -3590,16 +3757,35 @@
         "title": "New products (white space)",
         "bullets": [
           {
-            "text": "Figure: {{whitespace.STREAM.score}}.",
-            "cites": []
+            "text": "Live Streaming (STREAM) has the top white-space score at {{whitespace.STREAM.score}}. It is typically sold to Sportsbook clients, and {{whitespace.STREAM.peer_count}} of {{whitespace.STREAM.segment_peers}} peers hold it ({{whitespace.STREAM.peer_share_pct}}).",
+            "cites": [
+              "product:STREAM"
+            ]
           },
           {
-            "text": "Figure: {{whitespace.STATS_ARCHIVE.score}}.",
-            "cites": []
+            "text": "It pairs with products already held: it is often bought alongside ODDS_LIVE and WIDGETS, no prerequisite is missing, and no sale of it has been lost in the last year.",
+            "cites": [
+              "product:STREAM"
+            ]
           },
           {
-            "text": "Figure: {{whitespace.FAN_INSIGHTS.score}}.",
-            "cites": []
+            "text": "Demand is thin. The client has raised {{whitespace.STREAM.demand_tickets}} support tickets about it. The main signal is the meeting note, where the CEO wants live streaming for in-play customers next year. That is a stated intent, not measured volume.",
+            "cites": [
+              "note:N-011"
+            ]
+          },
+          {
+            "text": "The open cross-sell is worth {{opp.O-0007.amount_eur}} a year, against an indicative entry price of {{whitespace.STREAM.list_price_from_eur}}. That is more than double the entry price, so the territory scope needs to justify the number before it is presented.",
+            "cites": [
+              "opp:O-0007"
+            ]
+          },
+          {
+            "text": "Other candidates are weak. Historical Stats Archive and Fan Engagement Analytics score {{whitespace.STATS_ARCHIVE.score}} and {{whitespace.FAN_INSIGHTS.score}}, are not typically sold to Sportsbook clients, and no peer holds either.",
+            "cites": [
+              "product:STATS_ARCHIVE",
+              "product:FAN_INSIGHTS"
+            ]
           }
         ]
       },
@@ -3607,8 +3793,30 @@
         "title": "Pipeline & blockers",
         "bullets": [
           {
-            "text": "Figure: {{opp.open_count}}.",
+            "text": "The only open deal is the STREAM cross-sell (O-0007) in Qualification. Its next step is to scope leagues and territories, and it is expected to close on {{opp.O-0007.expected_close_date}}, {{opp.O-0007.days_to_expected_close}} away.",
+            "cites": [
+              "opp:O-0007"
+            ]
+          },
+          {
+            "text": "The LIVE_DATA upsell (O-0008) is closed won, with an expected value of {{opp.O-0008.amount_eur}}. Its expected close date of {{opp.O-0008.expected_close_date}} is well in the past, so present it as delivered history, not a live deal.",
+            "cites": [
+              "opp:O-0008"
+            ]
+          },
+          {
+            "text": "Support is not blocking expansion: there are {{support.open_count}} open tickets, {{support.p1_12m}} P1 and {{support.p2_12m}} P2 tickets over the last year, and {{support.category.access_recent}} access ticket in the recent window.",
             "cites": []
+          },
+          {
+            "text": "Satisfaction evidence is thin. Average satisfaction is {{support.csat_avg_12m}} from {{support.csat_n_12m}} responses over the last year, with no responses in the recent window.",
+            "cites": []
+          },
+          {
+            "text": "The contract auto-renews, with the contract ending on {{contract.end_date}} and the notice deadline {{contract.days_to_notice_deadline}} away, on {{contract.notice_deadline}}. This makes the renewal the place to bundle expansion.",
+            "cites": [
+              "contracts:K-0015"
+            ]
           }
         ]
       }
@@ -3616,16 +3824,77 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
-        "cites": []
+        "text": "Build the ODDS_LIVE uplift first. It runs at {{usage.ODDS_LIVE.utilisation_recent}} of its {{contract.line.ODDS_LIVE.included_units_monthly}} monthly allowance, with overage at {{contract.line.ODDS_LIVE.overage_rate_eur}} per unit. Size the new allowance from the recent run rate before the call.",
+        "cites": [
+          "line:L-00052"
+        ]
+      },
+      {
+        "text": "Prepare the WIDGETS uplift second, using its {{contract.line.WIDGETS.overage_rate_eur}} per-unit overage as the cost case. Add ODDS_PRE as a third item.",
+        "cites": [
+          "line:L-00054",
+          "line:L-00051"
+        ]
+      },
+      {
+        "text": "Before presenting STREAM, scope leagues and territories with the client, which is the open next step. Reconcile the {{opp.O-0007.amount_eur}} value with the {{whitespace.STREAM.list_price_from_eur}} entry price.",
+        "cites": [
+          "opp:O-0007",
+          "note:N-011"
+        ]
+      },
+      {
+        "text": "Use the renewal to lock in uplift terms. Agree the expanded volume and any STREAM scope before the notice deadline of {{contract.notice_deadline}}.",
+        "cites": [
+          "contracts:K-0015"
+        ]
       }
     ],
-    "appendix": []
+    "appendix": [
+      {
+        "text": "The LIVE_DATA upsell (O-0008) is recorded as won, with an expected value of {{opp.O-0008.amount_eur}}, but the LIVE_DATA line still shows {{contract.line.LIVE_DATA.included_units_monthly}} included per month. Check whether the uplift is reflected in the current contract before pitching more LIVE_DATA volume.",
+        "cites": [
+          "opp:O-0008",
+          "line:L-00050"
+        ]
+      }
+    ]
   },
   "verification": {
-    "summary": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+    "summary": "22 statements checked, 22 passed, 0 removed, 5 flagged",
     "removed": [],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s6",
+        "where": "Growth signals in usage",
+        "text": "ODDS_PRE is at {{usage.ODDS_PRE.utilisation_recent}} of allowance, growing {{usage.ODDS_PRE.yoy_pct}}, with about {{usage.ODDS_PRE.est_overage_eur_12m}} of overage. Integrity Monitoring ({{usage.INTEGRITY.utilisation_recent}}) and Live Match Data Feed ({{usage.LIVE_DATA.utilisation_recent}}) are near allowance with small overage, so they are secondary.",
+        "problem": "Says Live Match Data Feed and Integrity Monitoring have small overage, but the cited evidence gives no overage figure for either, and LIVE_DATA is at 94%, under allowance."
+      },
+      {
+        "id": "s7",
+        "where": "Growth signals in usage",
+        "text": "Growth is positive across every held product, from {{usage.WIDGETS.yoy_pct}} to {{usage.ODDS_LIVE.yoy_pct}} year on year. The meeting note's claim of growth across all markets matches the data.",
+        "problem": "Claims growth across every held product, but only WIDGETS and ODDS_LIVE are shown; it also presents the meeting note's market-level claim as matching product-level growth data."
+      },
+      {
+        "id": "s9",
+        "where": "New products (white space)",
+        "text": "It pairs with products already held: it is often bought alongside ODDS_LIVE and WIDGETS, no prerequisite is missing, and no sale of it has been lost in the last year.",
+        "problem": "States pairing with ODDS_LIVE and WIDGETS, no missing prerequisite, and no lost sale as data, but the cited product record contains only the product name and no facts back these claims."
+      },
+      {
+        "id": "s12",
+        "where": "New products (white space)",
+        "text": "Other candidates are weak. Historical Stats Archive and Fan Engagement Analytics score {{whitespace.STATS_ARCHIVE.score}} and {{whitespace.FAN_INSIGHTS.score}}, are not typically sold to Sportsbook clients, and no peer holds either.",
+        "problem": "Says no peer holds either product, but the cited evidence has no peer-holding data for STATS_ARCHIVE or FAN_INSIGHTS."
+      },
+      {
+        "id": "s16",
+        "where": "Pipeline & blockers",
+        "text": "Satisfaction evidence is thin. Average satisfaction is {{support.csat_avg_12m}} from {{support.csat_n_12m}} responses over the last year, with no responses in the recent window.",
+        "problem": "Says there are no responses in the recent window, but the cited evidence only covers the 12-month CSAT figures and says nothing about the recent window."
+      }
+    ]
   }
 }

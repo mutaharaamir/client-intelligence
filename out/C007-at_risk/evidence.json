@@ -58,13 +58,75 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Frame this as high risk, driven by a commercial lapse rather than product dissatisfaction: the account has no signed contract in force and the renewal is unsigned past its expected close. The first action is to secure signature on the pending contract with a dated plan, and to check why the INTEGRITY product usage is declining.",
+      "lead_findings": [
+        "High risk from a lapsed contract: no signed contract is in force, the last one ended 32 days ago, and the replacement contract's start date passed with no signature while usage continues without contract coverage (contract.in_force, contract.days_since_last_contract_end, contract.pending.days_past_start, data_issues usage_without_contract).",
+        "The €200k renewal is stalled: it is still in Negotiation with an expected close that passed 32 days ago. The uplift is small (contract.renewal_opp.vs_current_arr_pct), so price alone is unlikely to explain the delay, but the meeting notes are 52 days old and do not confirm the blocker (contract.renewal_opp.stage, opp.O-0005.days_to_expected_close, notes.latest_age_days).",
+        "Usage signals conflict by product: LIVE_DATA is up year on year, but INTEGRITY is down, which is the product most worth probing for early churn (usage.LIVE_DATA.yoy_pct, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.recent_units).",
+        "Support is not a risk driver: one ticket in 90 days, none open, and a CSAT sample of one that is not reliable, so the absence of complaints should not be read as health (support.tickets_recent, support.open_count, support.csat_n_recent)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "contract",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Renewal terms agreed commercially"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "contract",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "their legal team is reviewing the data-rights clause"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "intent",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "They want service to continue without interruption after 30 September"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-009",
+        "topic": "other",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Tomas to confirm interim arrangement internally"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2195,7 +2257,15 @@
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Risk level: high. The driver is a commercial lapse, not product dissatisfaction. No signed contract is in force today, the last one ended {{contract.days_since_last_contract_end}} ago, and usage continues without contract cover.",
+        "cites": []
+      },
+      {
+        "text": "The {{contract.pending.arr_eur}} renewal is stalled in Negotiation. Its start date, {{contract.pending.start_date}}, passed {{contract.pending.days_past_start}} ago with no signature, and the expected close was {{opp.O-0005.expected_close_date}}.",
+        "cites": []
+      },
+      {
+        "text": "Act this week: secure signature on the pending contract with a dated plan, and find out why INTEGRITY usage is falling, at {{usage.INTEGRITY.yoy_pct}} year on year, before it turns into churn.",
         "cites": []
       }
     ],
@@ -2204,11 +2274,29 @@
         "title": "Risk assessment",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
+            "text": "The strongest signal is the lapse. A signed contract in force today: {{contract.in_force}}. The last one, {{contract.last_contract_id}}, ended {{contract.last_contract_end_date}} at {{contract.last_contract_arr_eur}} ARR.",
             "cites": []
           },
           {
-            "text": "Figure: {{contract.renewal_opp.vs_current_arr_pct}}.",
+            "text": "The data shows no contract line covering the current period, and the pending contract is unsigned. Included volume is therefore unknown ({{usage.INTEGRITY.utilisation_recent}} for INTEGRITY), so the exposure is live, not just paperwork.",
+            "cites": [
+              "contracts:K-0045"
+            ]
+          },
+          {
+            "text": "The renewal uplift is {{contract.renewal_opp.vs_current_arr_pct}} ({{contract.renewal_opp.vs_current_arr_eur}}) over current ARR. A change that small makes price an unlikely cause of the delay. The open item is the data-rights clause under legal review.",
+            "cites": [
+              "opp:O-0005"
+            ]
+          },
+          {
+            "text": "Notes say the renewal terms were agreed commercially and the client's legal team is reviewing the data-rights clause. The client asked for uninterrupted service after the current end date, and Tomas was to confirm an interim arrangement. These are the notes' claims, not confirmed by the data.",
+            "cites": [
+              "note:N-009"
+            ]
+          },
+          {
+            "text": "No competitor mentions or open tickets appear in the record, so there is no evidence of a competing move. The risk rests on the commercial timeline.",
             "cites": []
           }
         ]
@@ -2217,15 +2305,23 @@
         "title": "Usage trend",
         "bullets": [
           {
-            "text": "Figure: {{usage.INTEGRITY.yoy_pct}}.",
+            "text": "INTEGRITY is the product to probe: {{usage.INTEGRITY.yoy_pct}} year on year, with {{usage.INTEGRITY.recent_units}} in the recent window against {{usage.INTEGRITY.last_year_units}} in the same months last year.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.LIVE_DATA.yoy_pct}}.",
+            "text": "INTEGRITY's rise of {{usage.INTEGRITY.vs_prev_pct}} against the window before is seasonal and should not be read as recovery.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.STATS_ARCHIVE.yoy_pct}}.",
+            "text": "LIVE_DATA is the healthiest product, up {{usage.LIVE_DATA.yoy_pct}} year on year to {{usage.LIVE_DATA.recent_units}} in the recent window. It is not a source of risk.",
+            "cites": []
+          },
+          {
+            "text": "STATS_ARCHIVE is broadly flat, at {{usage.STATS_ARCHIVE.yoy_pct}} year on year.",
+            "cites": []
+          },
+          {
+            "text": "Over the last year INTEGRITY exceeded included volume in {{usage.INTEGRITY.months_over_included_12m}} month, an estimated overage of {{usage.INTEGRITY.est_overage_eur_12m}}. That is too small to explain the risk.",
             "cites": []
           }
         ]
@@ -2234,15 +2330,21 @@
         "title": "Support & relationship",
         "bullets": [
           {
-            "text": "Figure: {{support.tickets_recent}}.",
+            "text": "Support is quiet. There were {{support.tickets_recent}} tickets in the recent window, {{support.tickets_previous}} in the window before, and {{support.open_count}} are open. Critical tickets in the recent window: {{support.p1_recent}}.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.open_count}}.",
+            "text": "Do not read silence as health. The recent CSAT of {{support.csat_avg_recent}} rests on {{support.csat_n_recent}} response. Over the last year the average is {{support.csat_avg_12m}} across {{support.csat_n_12m}} responses, which is also a small sample.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.csat_avg_12m}}.",
+            "text": "The tone of the latest meeting note is cooperative. Notes say the client wants service to continue without interruption while the review completes.",
+            "cites": [
+              "note:N-009"
+            ]
+          },
+          {
+            "text": "The one recent ticket closed in {{support.avg_resolution_days_recent}}, so service issues are not the source of the lapse.",
             "cites": []
           }
         ]
@@ -2251,16 +2353,56 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "This week, get a signed pending contract or a dated signing plan from Varrow's legal counsel. Its start date passed {{contract.pending.days_past_start}} ago, and it is {{contract.pending.arr_eur}} ARR.",
+        "cites": [
+          "contracts:K-0045"
+        ]
+      },
+      {
+        "text": "Confirm the interim arrangement the client asked for, and put in writing that service continues while the data-rights review completes. The note assigned this action to Tomas, and the data shows no contract covering the current period.",
+        "cites": [
+          "note:N-009",
+          "contracts:K-0045"
+        ]
+      },
+      {
+        "text": "Ask the client's head of data why INTEGRITY usage is {{usage.INTEGRITY.yoy_pct}} year on year, and whether a planned change in use explains it.",
         "cites": []
+      },
+      {
+        "text": "Find out where the data-rights review stands. The renewal opportunity still shows Negotiation, with an expected close of {{opp.O-0005.expected_close_date}}, so set a new dated close.",
+        "cites": [
+          "opp:O-0005"
+        ]
+      },
+      {
+        "text": "Log the outcome of the next call. The latest meeting note is {{notes.latest_age_days}} old, so the account record needs a fresh entry.",
+        "cites": [
+          "note:N-009"
+        ]
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "10 statements checked, 10 passed, 0 removed, 0 flagged",
-    "removed": [],
+    "summary": "22 statements checked, 21 passed, 1 removed, 1 flagged",
+    "removed": [
+      {
+        "where": "Risk assessment",
+        "text": "No competitor mentions or open tickets appear in the record, so there is no evidence of a competing move. The risk rests on the commercial timeline.",
+        "reasons": [
+          "no citation"
+        ]
+      }
+    ],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s16",
+        "where": "Support & relationship",
+        "text": "The one recent ticket closed in {{support.avg_resolution_days_recent}}, so service issues are not the source of the lapse.",
+        "problem": "The claim that service issues are not the source of the lapse rests on a single recent ticket's resolution time, which does not establish that service was not a factor."
+      }
+    ]
   }
 }

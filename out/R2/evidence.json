@@ -18,11 +18,10 @@
         "usage_trend",
         "whitespace",
         "opportunities",
-        "support_summary"
-      ],
-      "allowed_extra_tools": [
+        "support_summary",
         "meeting_notes"
       ],
+      "allowed_extra_tools": [],
       "sections": [
         {
           "title": "Growth signals in usage",
@@ -58,13 +57,133 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Lead with STREAM, where the client already exceeds its included volume and pays overage, and tie any volume re-scope to the upcoming notice window. Position WIDGETS as the strongest new-product fit, and acknowledge the recent reliability incidents before pitching.",
+      "lead_findings": [
+        "STREAM is the clearest expansion lever: utilisation is above included volume, the client was over the limit in most of the last 12 months, and estimated overage is substantial (usage.STREAM.utilisation_recent, usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m, usage.STREAM.yoy_pct).",
+        "The contract has no auto-renew and a 90-day notice period, so the notice deadline is about 4 months away and must drive the timing of any volume or scope conversation (contract.end_date, contract.notice_deadline, contract.days_to_notice_deadline, contract.auto_renew, contract.notice_period_days).",
+        "WIDGETS is the strongest new-product fit: high fit score, typically sold to this segment, held by 4 of 5 peer Broadcasters, and an entry price well within reach. FAN_INSIGHTS is secondary. The FAN_INSIGHTS opportunity record (O-0002) has a 2025 close date and no open opportunities, so it should not be treated as live pipeline (whitespace.WIDGETS.score, whitespace.WIDGETS.peer_share_pct, whitespace.WIDGETS.list_price_from_eur, whitespace.WIDGETS.demand_tickets, opp.O-0002.expected_close_date, opp.open_count).",
+        "Blocker: support tickets rose sharply in the last 90 days, including a P1 outage-category incident, although none are open and recent CSAT is high on a small sample. Acknowledge this with the head of digital before any expansion pitch (support.tickets_change_pct, support.p1_recent, support.category.outage_recent, support.open_count, support.csat_avg_recent)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-005",
+        "topic": "intent",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Corvane plans to launch a second-screen companion app in spring 2027."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-005",
+        "topic": "intent",
+        "product_id": "WIDGETS",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "They asked whether we have embeddable live match visualisations they could use instead of building their own."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-005",
+        "topic": "intent",
+        "product_id": "FAN_INSIGHTS",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Previous analytics proposal was declined last year for budget reasons; not a priority now."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-005",
+        "topic": "other",
+        "product_id": "WIDGETS",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Jonas to follow up with information on embeddable options."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-004",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "Streaming is a big success for them, audience growing every month."
+      },
+      "fact_ids": [
+        "usage.STREAM.yoy_pct"
+      ],
+      "verdict": "supported",
+      "explanation": "claim says up; year-on-year: STREAM +25.2%",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-004",
+        "topic": "contract",
+        "product_id": "STREAM",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "They are worried about overage bills on streaming and want predictable costs."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-004",
+        "topic": "usage",
+        "product_id": "STATS_ARCHIVE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Historical stats used heavily by their studio graphics team."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "usage claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-004",
+        "topic": "other",
+        "product_id": "STREAM",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Jonas to look at options for a larger streaming allowance."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": true
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2186,6 +2305,49 @@
       "note": null,
       "display": "5 days",
       "citation": "calc:support.avg_resolution_days_recent"
+    },
+    "notes.count": {
+      "fact_id": "notes.count",
+      "value": 2,
+      "unit": "count",
+      "label": "Meeting notes on record",
+      "source_rows": [
+        "note:N-005",
+        "note:N-004"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2",
+      "citation": "calc:notes.count"
+    },
+    "notes.latest_date": {
+      "fact_id": "notes.latest_date",
+      "value": "2026-08-26",
+      "unit": "date",
+      "label": "Most recent meeting note",
+      "source_rows": [
+        "note:N-005"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-08-26",
+      "citation": "note:N-005"
+    },
+    "notes.latest_age_days": {
+      "fact_id": "notes.latest_age_days",
+      "value": 67,
+      "unit": "days",
+      "label": "Days since most recent meeting note",
+      "source_rows": [
+        "note:N-005"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "67 days",
+      "citation": "calc:notes.latest_age_days"
     }
   },
   "issues": [
@@ -3052,13 +3214,57 @@
         "ticket:T-0261",
         "ticket:T-0271"
       ]
+    },
+    "meeting_notes": {
+      "tool": "meeting_notes",
+      "client_id": "C002",
+      "ok": true,
+      "error": null,
+      "data": {
+        "notes": [
+          {
+            "cite": "note:N-005",
+            "date": "2026-08-26",
+            "age_days": 67,
+            "dated": false,
+            "title": "Product planning session",
+            "author": "Jonas Weber",
+            "body": "# Product planning session: Corvane\n\nDate: 2026-08-26\nAuthor: Jonas Weber\n\nAttendees: Corvane head of digital, Corvane product manager, Jonas Weber.\n\n- Corvane plans to launch a second-screen companion app in spring 2027.\n- They asked whether we have embeddable live match visualisations they could use instead of building their own.\n- Previous analytics proposal was declined last year for budget reasons; not a priority now.\n\nActions: Jonas to follow up with information on embeddable options.\n"
+          },
+          {
+            "cite": "note:N-004",
+            "date": "2026-03-04",
+            "age_days": 242,
+            "dated": true,
+            "title": "Account check-in",
+            "author": "Jonas Weber",
+            "body": "# Account check-in: Corvane Media\n\nDate: 2026-03-04\nAuthor: Jonas Weber\n\nAttendees: Corvane head of digital, Jonas Weber.\n\n- Streaming is a big success for them, audience growing every month.\n- They are worried about overage bills on streaming and want predictable costs.\n- Historical stats used heavily by their studio graphics team.\n\nActions: Jonas to look at options for a larger streaming allowance.\n"
+          }
+        ]
+      },
+      "rows_used": [
+        "note:N-005",
+        "note:N-004"
+      ]
     }
   },
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Lead with STREAM. Usage is at {{usage.STREAM.utilisation_recent}} of included volume, it was over the limit in {{usage.STREAM.months_over_included_12m}} months over the last year, and estimated overage reached {{usage.STREAM.est_overage_eur_12m}}. It is the clearest expansion lever.",
         "cites": []
+      },
+      {
+        "text": "Time any volume re-scope to the notice deadline of {{contract.notice_deadline}}, which is {{contract.days_to_notice_deadline}} away. The contract does not auto-renew and needs {{contract.notice_period_days}} notice.",
+        "cites": [
+          "contracts:K-0004"
+        ]
+      },
+      {
+        "text": "Position WIDGETS as the strongest new-product fit (score {{whitespace.WIDGETS.score}}), but acknowledge the STREAM outage first. The outage ticket is closed, recent ticket count moved {{support.tickets_change_pct}} against the window before, and no tickets are open.",
+        "cites": [
+          "ticket:T-0247"
+        ]
       }
     ],
     "sections": [
@@ -3066,16 +3272,22 @@
         "title": "Growth signals in usage",
         "bullets": [
           {
-            "text": "Figure: {{usage.LIVE_DATA.yoy_pct}}.",
+            "text": "STREAM is the only product paying overage: estimated overage was {{usage.STREAM.est_overage_eur_12m}} over the last year, at {{contract.line.STREAM.overage_rate_eur}} per streamed hour beyond the allowance.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.LIVE_DATA.utilisation_recent}}.",
+            "text": "STREAM growth is strong and sustained: usage is {{usage.STREAM.yoy_pct}} against the same months last year, reaching {{usage.STREAM.recent_units}} in the recent window.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.STATS_ARCHIVE.yoy_pct}}.",
+            "text": "LIVE_DATA and STATS_ARCHIVE are not paying overage. Their utilisation is {{usage.LIVE_DATA.utilisation_recent}} and {{usage.STATS_ARCHIVE.utilisation_recent}}, with year-on-year changes of {{usage.LIVE_DATA.yoy_pct}} and {{usage.STATS_ARCHIVE.yoy_pct}}. STATS_ARCHIVE has the least headroom of the three.",
             "cites": []
+          },
+          {
+            "text": "Notes say the customer worries about streaming overage bills, wants predictable costs, and asked about a larger streaming allowance. The data supports this concern. The note is dated.",
+            "cites": [
+              "note:N-004"
+            ]
           }
         ]
       },
@@ -3083,16 +3295,35 @@
         "title": "New products (white space)",
         "bullets": [
           {
-            "text": "Figure: {{whitespace.ODDS_PRE.score}}.",
-            "cites": []
+            "text": "WIDGETS ranks first: it is typically sold to Broadcasters, is held by {{whitespace.WIDGETS.peer_count}} of {{whitespace.WIDGETS.segment_peers}} peer Broadcasters, and has an entry price from {{whitespace.WIDGETS.list_price_from_eur}} per year.",
+            "cites": [
+              "product:WIDGETS"
+            ]
           },
           {
-            "text": "Figure: {{whitespace.ODDS_LIVE.score}}.",
-            "cites": []
+            "text": "There is a direct demand signal. A support ticket asked whether they offer embeddable live match trackers for a second-screen app. A meeting note, now {{notes.latest_age_days}} old, says the head of digital asked about embeddable live match visualisations for a planned companion app.",
+            "cites": [
+              "ticket:T-0261",
+              "note:N-005"
+            ]
           },
           {
-            "text": "Figure: {{whitespace.WIDGETS.score}}.",
-            "cites": []
+            "text": "WIDGETS relates to all three products they already hold, so it extends their current stack rather than requiring a new platform.",
+            "cites": [
+              "product:WIDGETS"
+            ]
+          },
+          {
+            "text": "ODDS_LIVE is a weaker second option, with score {{whitespace.ODDS_LIVE.score}}, no Broadcaster fit and no peer adoption. Its prerequisite is already held, and the entry price is from {{whitespace.ODDS_LIVE.list_price_from_eur}} per year.",
+            "cites": [
+              "product:ODDS_LIVE"
+            ]
+          },
+          {
+            "text": "FAN_INSIGHTS is secondary and not live pipeline. It was lost with the reason 'no budget this year', against an expected {{opp.O-0002.amount_eur}} and an expected close of {{opp.O-0002.expected_close_date}}. Only {{whitespace.FAN_INSIGHTS.peer_count}} of {{whitespace.FAN_INSIGHTS.segment_peers}} peers hold it.",
+            "cites": [
+              "opp:O-0002"
+            ]
           }
         ]
       },
@@ -3100,8 +3331,24 @@
         "title": "Pipeline & blockers",
         "bullets": [
           {
-            "text": "Figure: {{opp.open_count}}.",
+            "text": "There are {{opp.open_count}} open upsell or cross-sell opportunities, so any expansion needs a fresh proposal.",
             "cites": []
+          },
+          {
+            "text": "The STREAM outage is the main blocker. The top-priority ticket count in the recent window was {{support.p1_recent}}, with {{support.category.outage_recent}} outage ticket in the same window. Acknowledge this before any STREAM volume pitch.",
+            "cites": [
+              "ticket:T-0247"
+            ]
+          },
+          {
+            "text": "Support is otherwise in reasonable shape: average time to close recent tickets was {{support.avg_resolution_days_recent}}, and CSAT is {{support.csat_avg_recent}} across {{support.csat_n_recent}} recent responses. That is a small sample, and the tickets rose from {{support.tickets_previous}} to {{support.tickets_recent}}.",
+            "cites": []
+          },
+          {
+            "text": "The current contract is worth {{contract.arr_eur}}, and the change at last renewal was {{contract.arr_change_pct_last_renewal}}.",
+            "cites": [
+              "contracts:K-0004"
+            ]
           }
         ]
       }
@@ -3109,16 +3356,66 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Before the meeting, confirm with the head of digital how the STREAM outage was resolved and what reliability assurance they need before discussing more volume.",
+        "cites": [
+          "ticket:T-0247"
+        ]
+      },
+      {
+        "text": "Prepare a streaming volume option that addresses overage costs, aiming for a decision before the notice deadline of {{contract.notice_deadline}}, which is {{contract.days_to_notice_deadline}} away.",
+        "cites": [
+          "contracts:K-0004"
+        ]
+      },
+      {
+        "text": "Bring the embeddable live match tracker answer to the head of digital. Jonas owes a follow-up on embeddable options from the planning session.",
+        "cites": [
+          "note:N-005",
+          "ticket:T-0261"
+        ]
+      },
+      {
+        "text": "Do not present FAN_INSIGHTS as live pipeline. If it comes up, ask whether budget has changed since the lost decision.",
+        "cites": [
+          "opp:O-0002"
+        ]
+      },
+      {
+        "text": "Check whether LIVE_DATA and STATS_ARCHIVE need bundled volume, since STATS_ARCHIVE utilisation is {{usage.STATS_ARCHIVE.utilisation_recent}}.",
         "cites": []
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+    "summary": "21 statements checked, 21 passed, 0 removed, 4 flagged",
     "removed": [],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s6",
+        "where": "Growth signals in usage",
+        "text": "LIVE_DATA and STATS_ARCHIVE are not paying overage. Their utilisation is {{usage.LIVE_DATA.utilisation_recent}} and {{usage.STATS_ARCHIVE.utilisation_recent}}, with year-on-year changes of {{usage.LIVE_DATA.yoy_pct}} and {{usage.STATS_ARCHIVE.yoy_pct}}. STATS_ARCHIVE has the least headroom of the three.",
+        "problem": "Calling STATS_ARCHIVE the least headroom 'of the three' conflicts with STREAM's 133% utilisation, which leaves negative headroom; the cited figures only compare it against LIVE_DATA."
+      },
+      {
+        "id": "s7",
+        "where": "Growth signals in usage",
+        "text": "Notes say the customer worries about streaming overage bills, wants predictable costs, and asked about a larger streaming allowance. The data supports this concern. The note is dated.",
+        "problem": "The note records Jonas's action to look at a larger allowance; it does not say the customer asked about one."
+      },
+      {
+        "id": "s10",
+        "where": "New products (white space)",
+        "text": "WIDGETS relates to all three products they already hold, so it extends their current stack rather than requiring a new platform.",
+        "problem": "The cited product record only names WIDGETS and gives no evidence that it relates to the three products the customer already holds."
+      },
+      {
+        "id": "s11",
+        "where": "New products (white space)",
+        "text": "ODDS_LIVE is a weaker second option, with score {{whitespace.ODDS_LIVE.score}}, no Broadcaster fit and no peer adoption. Its prerequisite is already held, and the entry price is from {{whitespace.ODDS_LIVE.list_price_from_eur}} per year.",
+        "problem": "The cited evidence gives only the score and price, so the claims of no Broadcaster fit, no peer adoption and an already-held prerequisite are unsupported."
+      }
+    ]
   }
 }

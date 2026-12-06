@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pydantic import ValidationError
 
-from .config import load_yaml, prompt, triggers
+from .config import AS_OF, load_yaml, prompt, triggers
 from .facts import FactTable
 from .llm import LLM, complete_json
 from .models import Claim, Plan
@@ -45,6 +45,7 @@ def llm_plan(
     llm: LLM, sp: dict, facts: FactTable, rep_context: str, n_note_claims: int
 ) -> tuple[Plan, list, list[str]]:
     payload = {
+        "as_of": AS_OF.isoformat(),
         "trigger": sp["trigger"],
         "question": sp["question"],
         "rep_context": rep_context or "",

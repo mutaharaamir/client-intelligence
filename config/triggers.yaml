@@ -34,8 +34,8 @@ triggers:
 
   upsell:
     question: "Where can we grow this account (more volume or new products)?"
-    required_tools: [usage_trend, whitespace, opportunities, support_summary]
-    optional_tools: [meeting_notes]
+    required_tools: [usage_trend, whitespace, opportunities, support_summary, meeting_notes]
+    optional_tools: []
     sections:
       - {title: "Growth signals in usage", covers: "products near or above included volume (more volume / higher tier), year-on-year growth by product, overage spend"}
       - {title: "New products (white space)", covers: "best-fit products they do not hold, with evidence: segment fit, peer adoption, related products, prerequisites, demand signals, past lost opportunities"}

@@ -11,8 +11,9 @@ uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been
 ```
 
 Sample outputs from the evaluation runs are in [`out/`](out/), and results are in [`eval/results.md`](eval/results.md).
-**These were produced with the offline `fake` model, not a real LLM** (no API key was available while
-building). See [Evaluation](#evaluation) for what that does and doesn't show.
+**These were produced by Claude Haiku via the Claude Code CLI**, using a temporary test provider (since
+removed) because no API key was available while building. They didn't go through the API adapters. See
+[Evaluation](#evaluation).
 
 ## How to run it (clean checkout)
 
@@ -183,36 +184,67 @@ Tests assert each of these.
 | **must_cite** | Per case, in the eval file only: did the writer surface the key signals? Checked via citations, e.g. R3 must cite both `usage.STREAM.yoy_pct` and the note that contradicts it |
 | **headline / gaps** | Per case: headline verdict word; data gaps section discloses the planted problem |
 
-### Results so far: offline model only
+### Results: Claude Haiku via the Claude Code CLI
 
-**The real-model evaluation has not been run.** No LLM API key was available while building, so every run
-below uses the deterministic `fake` provider ([`llm/fake.py`](src/client_intel/llm/fake.py)). It produces
-structurally valid but deliberately dumb output: it picks facts by section keyword and writes
-"Figure: {{fact}}". The sample briefings in `out/` therefore show the **structure, citations, snapshot, data
-gaps and verification sections**, but not real writing quality. Each briefing's header names the model that
-produced it.
+No API key was available, so the real-model runs used a temporary provider that sent each call to
+`claude -p --model haiku` (the Claude Code CLI). Our runtime prompt replaced Claude Code's system prompt, and
+tools, settings and MCP were off. It was removed after the eval so the submission keeps only the API adapters.
+It tested the real prompts, real JSON parsing, the verifier on real writing and the semantic
+check. It does **not** test the `anthropic`/`openai` SDK adapters in [`llm/client.py`](src/client_intel/llm/client.py).
+Those are written against the SDK docs but have not run against a live API.
 
-**Case matrix (11 runs)** — [`eval/results.md`](eval/results.md):
+**Case matrix (11 runs)**, [`eval/results.md`](eval/results.md). There were three rounds, with fixes in between:
 
-| Check | Result | What it shows |
-|---|---|---|
-| numbers | 11/11 pass | No number in any briefing is missing from its evidence file (independent scan) |
-| citations | 11/11 pass | Every bullet cited; every citation resolves in evidence |
-| sections | 11/11 pass | Skeleton and trigger sections render for every trigger |
-| gaps | 3/3 pass | C007's lapsed contract, C005's missing 2026-03 month and C004's short history are all disclosed, by code |
-| must_cite / headline | 5/11 pass | **Expected to fail with the fake writer.** It doesn't choose what matters, so it misses e.g. R3's streaming contradiction and R1's renewal gap. This shows the per-case checks discriminate between useful and useless briefings |
+| | Run 1 | Run 2 | Run 3 (final) | Fake model, for comparison |
+|---|---|---|---|---|
+| numbers (independent scan) | 11/11 | 11/11 | 11/11 | 11/11 |
+| citations | 11/11 | 11/11 | 11/11 | 11/11 |
+| sections | 11/11 | 11/11 | 11/11 | 11/11 |
+| must_cite / headline (did it surface the key signals?) | 11/11 | 11/11 | 11/11 | 5/11 |
+| gaps | 3/3 | 3/3 | 3/3 | 3/3 |
+| bullets removed by the verifier | 11 | 6 | 6 | – |
+| semantic flags | ~35 | 31 | 24 | – |
 
-**Sweep (all 25 clients × 4 triggers = 100 runs)** — [`eval/sweep_results.md`](eval/sweep_results.md):
-100/100 complete with no errors, and all pass the numbers, citations and sections checks. This is the evidence
-that the pipeline makes no client-specific assumptions.
+Run 3 changed only the semantic check (it now gets `as_of`), so its other calls came from the cache. A full
+uncached run takes about 13 minutes and uses about 325k input and 184k output tokens, roughly $0.10 at API
+list prices (an estimate, since the calls were billed to a Claude plan).
 
-**Not yet covered, and what a real run would add:**
-- Writer quality and the must_cite checks: does a real model lead with the right signals?
-- The verifier's removal rate on real output.
-- The semantic check's flags.
-- The note extractor on real notes. Offline it returns no claims, so the end-to-end "Check before you go" path
-  with real claims is untested; the claim checker itself is unit-tested on the planted contradictions (C003
-  streaming, C003 +10% renewal, C009 "growing fast").
+**What the first real runs broke.** Each item below was fixed and got a regression test; details are in
+[`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).
+- The writer cited bare fact ids, and the verifier removed 6 of 23 bullets in the Brenmoor briefing,
+  including the streaming contradiction.
+- The code fallback for contradictions ran before verification, so the briefing said "No conflicts found".
+- Note rows weren't evidence on upsell runs, so correct note citations were rejected.
+- The planner, and later the semantic check, treated day counts as stale because their payloads didn't include
+  `as_of`. The model knows today's real date (December 2026), so it "corrected" the briefing; three flags said
+  a deadline 31 days away had already passed.
+
+**Failure analysis of the final run:**
+- **6 removals.** Five are bullets with no citation at all, usually a reasoning sentence ("without a signed
+  renewal the contract simply ends"). One typed "90" for the support window. In each case the verifier
+  applied its rule correctly; the cost is a lost sentence, never a wrong number.
+- **24 flags**, all advisory. They fall into three groups:
+  - **Real writer errors caught.** R2 says STATS_ARCHIVE has the least headroom "of the three", but STREAM is
+    at 133%. R3 says INTEGRITY's +3.0% "does not show growth". R5 claims overage on two lines that are under
+    their allowance. These are exactly what the check is for.
+  - **Cross-product comparisons** ("the only line over its volume", "growth across every product", "unknown
+    on all four products"), where the writer cited one product's fact but not the others.
+  - **White-space reasons not visible to the checker.** The writer correctly says WIDGETS is "often bought
+    with" a held product, or that a prerequisite is held. That comes from the whitespace tool, but the writer
+    cites `product:X`, whose row text is only the name, so the checker can't see the reasoning. This is an
+    evidence-presentation gap, not a writer error (see limitations).
+  - A few are pedantic or wrong. For example, R5's "no CSAT responses in the recent window" is true (the count
+    is 0), but the writer didn't cite that count.
+- **What a reader should take from it:** the numbers are safe by construction. The residual risk is in
+  qualitative framing, which the flags make visible rather than prevent.
+
+**Sweep (all 25 clients × 4 triggers = 100 runs)**, [`eval/sweep_results.md`](eval/sweep_results.md): run with
+the offline fake model only. 100/100 complete with no errors and pass the numbers, citations and sections
+checks, which shows the pipeline makes no client-specific assumptions. A real-model sweep would take about two
+hours via the CLI and wasn't run.
+
+**Not covered:** variance across runs (each case ran once and reruns hit the cache), other providers and
+models, and a human review of usefulness beyond my own reading of the briefings.
 
 To run it:
 
@@ -236,7 +268,15 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
 - **Thresholds are judgement calls** (±5% flat band, 90-day support window, 3-month usage window). They are
   global and in config, not tuned per segment.
 - **Prices in `providers.yaml` are approximate**, so the cost figures in traces are estimates.
-- **No real-model evaluation yet.** All committed results use the offline fake model (see Evaluation).
+- **Real-model results come from Haiku via the Claude Code CLI**, not the raw API. The SDK adapters haven't
+  run against a live API, and the 100-run sweep used the fake model.
+- **Cross-product comparisons aren't grounded.** "Largest line" or "fastest growing" can be stated while only
+  one product's fact is cited. The semantic check flags these. A fix would be ranking facts computed by code
+  (e.g. `usage.rank_by_yoy`), so the writer can cite the comparison itself.
+- **White-space reasoning isn't citable as one record.** Segment fit, "often bought with" and prerequisites are
+  computed, but they reach the semantic check only as separate facts, so citing `product:X` flags as
+  unsupported. Next fix: give each candidate a `whitespace:<product>` citation whose text is its scored
+  reasons.
 - **Single-run evaluation.** Writer output varies between models and runs, and the cache makes reruns
   identical. Measuring variance would need repeated `--no-cache` runs.
 
@@ -286,5 +326,11 @@ I built this with Claude Code. The steering, in order:
      their evidence. Not used yet, because it needs real-model briefings to review.
 5. **Test loop.** The `fake` provider made the whole pipeline testable without a key from the start. The
    end-to-end tests, verifier unit tests and an independent number scan run in about 3 seconds.
+6. **First real model, then fix what breaks.** With no API key, I had Claude add a temporary provider
+   (Haiku through `claude -p`, removed afterwards) so the real prompts could run. The first briefing exposed four bugs the fake
+   model couldn't: bare fact-id citations, the contradiction fallback running before verification, note rows
+   missing from upsell evidence, and the missing `as_of`. Each got a regression test, and I confirmed the
+   fallback test fails on the old code. Then I re-ran the eval. My first pass at the code had not been
+   iterated against real output, and this is where that showed.
 
 What I had to correct along the way is logged in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).

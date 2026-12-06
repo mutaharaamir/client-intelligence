@@ -18,11 +18,10 @@
         "usage_trend",
         "whitespace",
         "opportunities",
-        "support_summary"
-      ],
-      "allowed_extra_tools": [
+        "support_summary",
         "meeting_notes"
       ],
+      "allowed_extra_tools": [],
       "sections": [
         {
           "title": "Growth signals in usage",
@@ -58,8 +57,12 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Direct the writer to lead with the evidence-backed cross-sell into WIDGETS (segment peers hold it, strong fit), then STATS_ARCHIVE, and to state plainly that there is no overage or client demand signal for more volume on LIVE_DATA, and that this two-month-old account has too little history to judge satisfaction.",
+      "lead_findings": [
+        "Volume upsell is not supported: usage stays within the included monthly volume with no overage charged in the last 12 months, so do not pitch a higher LIVE_DATA tier on usage grounds (usage.LIVE_DATA.months_over_included_12m, usage.LIVE_DATA.est_overage_eur_12m, usage.LIVE_DATA.latest_units, contract.line.LIVE_DATA.included_units_monthly).",
+        "Pitch WIDGETS first: highest white-space fit score, typically sold to this segment, and both other Fantasy & Gaming clients hold it, though the client has raised no demand for it (whitespace.WIDGETS.score, whitespace.WIDGETS.segment_fit, whitespace.WIDGETS.peer_share_pct, whitespace.WIDGETS.demand_tickets, whitespace.WIDGETS.list_price_from_eur). STATS_ARCHIVE is the secondary pitch on the same peer evidence at a lower entry price (whitespace.STATS_ARCHIVE.score, whitespace.STATS_ARCHIVE.list_price_from_eur).",
+        "Blockers and gaps: no support tickets or CSAT responses on record, so satisfaction is unknown rather than healthy; only two months of LIVE_DATA usage and no year-on-year trend; no meeting notes (support.csat_n_12m, support.tickets_12m, usage.LIVE_DATA.months_of_data, notes.count). ODDS_LIVE and ODDS_PRE score too low on fit to lead with (whitespace.ODDS_LIVE.score, whitespace.ODDS_LIVE.segment_fit)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
@@ -1626,6 +1629,20 @@
       "note": null,
       "display": "unknown",
       "citation": "calc:support.avg_resolution_days_recent"
+    },
+    "notes.count": {
+      "fact_id": "notes.count",
+      "value": 0,
+      "unit": "count",
+      "label": "Meeting notes on record",
+      "source_rows": [
+        "client:C004"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:notes.count"
     }
   },
   "issues": [
@@ -1638,6 +1655,17 @@
       "severity": "warn",
       "affects": [
         "usage"
+      ]
+    },
+    {
+      "client_id": "C004",
+      "kind": "no_notes",
+      "table": "notes",
+      "detail": "no meeting notes on record; relationship context unknown",
+      "row_ids": [],
+      "severity": "info",
+      "affects": [
+        "relationship"
       ]
     }
   ],
@@ -1906,12 +1934,32 @@
         "recent_by_category": {}
       },
       "rows_used": []
+    },
+    "meeting_notes": {
+      "tool": "meeting_notes",
+      "client_id": "C004",
+      "ok": true,
+      "error": null,
+      "data": {
+        "notes": []
+      },
+      "rows_used": []
     }
   },
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Lead with a cross-sell into WIDGETS. It has the top fit score of the candidates ({{whitespace.WIDGETS.score}}), and {{whitespace.WIDGETS.peer_count}} of {{whitespace.WIDGETS.segment_peers}} other Fantasy & Gaming clients already hold it.",
+        "cites": [
+          "product:WIDGETS"
+        ]
+      },
+      {
+        "text": "Do not pitch a higher LIVE_DATA tier on usage grounds: usage has stayed within included volume, with {{usage.LIVE_DATA.months_over_included_12m}} months above the limit and {{usage.LIVE_DATA.est_overage_eur_12m}} in estimated overage over the last year.",
+        "cites": []
+      },
+      {
+        "text": "Satisfaction is unknown, not healthy. The account has no support tickets and no CSAT responses on record in the last year ({{support.csat_n_12m}} responses), and it has only {{usage.LIVE_DATA.months_of_data}} months of usage history.",
         "cites": []
       }
     ],
@@ -1920,7 +1968,21 @@
         "title": "Growth signals in usage",
         "bullets": [
           {
-            "text": "Figure: {{profile.client_name}}.",
+            "text": "There is no volume upsell case yet. Usage has not exceeded the included volume in any month of the last year.",
+            "cites": []
+          },
+          {
+            "text": "Overage is not a lever. The overage rate is {{contract.line.LIVE_DATA.overage_rate_eur}} per unit, but nothing has been billed.",
+            "cites": [
+              "line:L-00019"
+            ]
+          },
+          {
+            "text": "Year-on-year growth cannot be measured. The change against the same months last year is {{usage.LIVE_DATA.yoy_pct}}, and there are only {{usage.LIVE_DATA.months_of_data}} months of data.",
+            "cites": []
+          },
+          {
+            "text": "Utilisation for the recent window is {{usage.LIVE_DATA.utilisation_recent}}, because included volume is not known for every month.",
             "cites": []
           }
         ]
@@ -1929,16 +1991,39 @@
         "title": "New products (white space)",
         "bullets": [
           {
-            "text": "Figure: {{whitespace.ODDS_PRE.score}}.",
+            "text": "WIDGETS is the lead pitch. It scores {{whitespace.WIDGETS.score}}, the highest of the candidates, and is typically sold to this segment.",
+            "cites": [
+              "product:WIDGETS"
+            ]
+          },
+          {
+            "text": "Peer evidence is strong. {{whitespace.WIDGETS.peer_count}} of {{whitespace.WIDGETS.segment_peers}} segment peers hold it, and it is often bought alongside LIVE_DATA, which this client already holds.",
+            "cites": [
+              "product:WIDGETS"
+            ]
+          },
+          {
+            "text": "The entry price is {{whitespace.WIDGETS.list_price_from_eur}} a year. The client has raised no demand for it ({{whitespace.WIDGETS.demand_tickets}} tickets), so the pitch rests on peer adoption rather than a stated need.",
             "cites": []
           },
           {
-            "text": "Figure: {{whitespace.ODDS_LIVE.score}}.",
-            "cites": []
+            "text": "STATS_ARCHIVE is the secondary pitch. It scores {{whitespace.STATS_ARCHIVE.score}}, with the same peer evidence ({{whitespace.STATS_ARCHIVE.peer_count}} of {{whitespace.STATS_ARCHIVE.segment_peers}} peers) and a lower entry price of {{whitespace.STATS_ARCHIVE.list_price_from_eur}} a year. It has no link to a held product.",
+            "cites": [
+              "product:STATS_ARCHIVE"
+            ]
           },
           {
-            "text": "Figure: {{whitespace.STREAM.score}}.",
-            "cites": []
+            "text": "ODDS_LIVE is not a lead. It scores {{whitespace.ODDS_LIVE.score}} and is not typically sold to this segment, even though its prerequisite, LIVE_DATA, is already held.",
+            "cites": [
+              "product:ODDS_LIVE"
+            ]
+          },
+          {
+            "text": "No candidate has a lost deal or a missing prerequisite that would block it.",
+            "cites": [
+              "product:WIDGETS",
+              "product:STATS_ARCHIVE"
+            ]
           }
         ]
       },
@@ -1946,8 +2031,28 @@
         "title": "Pipeline & blockers",
         "bullets": [
           {
-            "text": "Figure: {{opp.open_count}}.",
+            "text": "There are {{opp.open_count}} open opportunities on record.",
             "cites": []
+          },
+          {
+            "text": "The only recent deal is the LIVE_DATA new-business deal, won at {{opp.O-0004.amount_eur}} a year.",
+            "cites": [
+              "opp:O-0004"
+            ]
+          },
+          {
+            "text": "No support issue is blocking expansion: there were {{support.tickets_12m}} tickets in the last year and {{support.open_count}} are open.",
+            "cites": []
+          },
+          {
+            "text": "Satisfaction is unknown. The average CSAT over the last year is {{support.csat_avg_12m}}, and there are {{notes.count}} meeting notes on record.",
+            "cites": []
+          },
+          {
+            "text": "Timing matters. The contract auto-renews at {{contract.end_date}}, and the notice deadline is {{contract.notice_deadline}}, {{contract.days_to_notice_deadline}} away. Any cross-sell should be sequenced around that date.",
+            "cites": [
+              "contracts:K-0006"
+            ]
           }
         ]
       }
@@ -1955,16 +2060,71 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Open the conversation with WIDGETS, citing peer adoption rather than a stated need, since the client has raised no demand for it ({{whitespace.WIDGETS.demand_tickets}} tickets).",
+        "cites": [
+          "product:WIDGETS"
+        ]
+      },
+      {
+        "text": "Book the cross-sell conversation before the notice deadline ({{contract.notice_deadline}}), since the auto-renewal is the natural point to revisit scope.",
+        "cites": [
+          "contracts:K-0006"
+        ]
+      },
+      {
+        "text": "Do not lead with a higher LIVE_DATA tier. Instead, ask whether usage is expected to grow, since there are only {{usage.LIVE_DATA.months_of_data}} months of data and no year-on-year trend yet.",
+        "cites": []
+      },
+      {
+        "text": "Hold STATS_ARCHIVE as the second option at {{whitespace.STATS_ARCHIVE.list_price_from_eur}} a year if WIDGETS does not land.",
+        "cites": [
+          "product:STATS_ARCHIVE"
+        ]
+      },
+      {
+        "text": "Check satisfaction in the first conversation, since there are {{support.csat_n_12m}} CSAT responses and {{notes.count}} meeting notes on record.",
         "cites": []
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "7 statements checked, 7 passed, 0 removed, 0 flagged",
-    "removed": [],
+    "summary": "23 statements checked, 22 passed, 1 removed, 4 flagged",
+    "removed": [
+      {
+        "where": "Growth signals in usage",
+        "text": "There is no volume upsell case yet. Usage has not exceeded the included volume in any month of the last year.",
+        "reasons": [
+          "no citation"
+        ]
+      }
+    ],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s2",
+        "where": "Headline",
+        "text": "Do not pitch a higher LIVE_DATA tier on usage grounds: usage has stayed within included volume, with {{usage.LIVE_DATA.months_over_included_12m}} months above the limit and {{usage.LIVE_DATA.est_overage_eur_12m}} in estimated overage over the last year.",
+        "problem": "The evidence shows 0 months over included volume, but included volume is unknown for some months and only 2 months of usage data exist, so 'stayed within included volume over the last year' is overstated."
+      },
+      {
+        "id": "s4",
+        "where": "Growth signals in usage",
+        "text": "Overage is not a lever. The overage rate is {{contract.line.LIVE_DATA.overage_rate_eur}} per unit, but nothing has been billed.",
+        "problem": "The evidence shows an estimated overage of €0 and a rate, not billing records, so 'nothing has been billed' is not supported."
+      },
+      {
+        "id": "s8",
+        "where": "New products (white space)",
+        "text": "Peer evidence is strong. {{whitespace.WIDGETS.peer_count}} of {{whitespace.WIDGETS.segment_peers}} segment peers hold it, and it is often bought alongside LIVE_DATA, which this client already holds.",
+        "problem": "The cited evidence gives only peer counts and a product name; the claim that WIDGETS is often bought alongside LIVE_DATA is not in the evidence."
+      },
+      {
+        "id": "s11",
+        "where": "New products (white space)",
+        "text": "ODDS_LIVE is not a lead. It scores {{whitespace.ODDS_LIVE.score}} and is not typically sold to this segment, even though its prerequisite, LIVE_DATA, is already held.",
+        "problem": "The cited evidence contains no prerequisite information, so the statement that LIVE_DATA is ODDS_LIVE's prerequisite is unsupported."
+      }
+    ]
   }
 }

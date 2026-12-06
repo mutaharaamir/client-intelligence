@@ -58,13 +58,137 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "The notice deadline has already passed and the contract does not auto-renew, so the priority is getting a signed renewal before the end date. Then test whether the proposed uplift is supported line by line, since usage is mixed and the largest line is declining.",
+      "lead_findings": [
+        "The notice deadline has passed and there is no auto-renewal, so the contract lapses at the end date unless a renewal is signed. Close the renewal before the end date (contract.days_to_notice_deadline, contract.auto_renew, contract.end_date, contract.days_to_end).",
+        "The open renewal is at Proposal stage for a 10% uplift on current ARR, with expected close about two weeks before the end date. There is little slack if the close slips (contract.renewal_opp.stage, contract.renewal_opp.vs_current_arr_pct, opp.O-0003.expected_close_date, contract.end_date).",
+        "Usage does not support the uplift across the board. STREAM, the largest line, is down year on year and is the only line with overage, so its uplift needs a different argument than the others (usage.STREAM.yoy_pct, usage.STREAM.est_overage_eur_12m, usage.STREAM.utilisation_recent). FAN_INSIGHTS and STATS_ARCHIVE are around 72–79% utilised with no overage, and INTEGRITY shows modest growth at 87% utilisation (usage.FAN_INSIGHTS.utilisation_recent, usage.STATS_ARCHIVE.utilisation_recent, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.utilisation_recent).",
+        "Relationship health is not a blocker: no open tickets, no P1 or P2 tickets in the last 90 days, and CSAT is good over 12 months. The most recent meeting note is 44 days old, and contract history before 2024 is missing, so tenure cannot be verified (support.open_count, support.csat_avg_12m, notes.latest_age_days, data_issues history_truncated)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "streaming usage is \"up massively\""
+      },
+      "fact_ids": [
+        "usage.STREAM.yoy_pct"
+      ],
+      "verdict": "contradicted",
+      "explanation": "claim says up; year-on-year: STREAM -22.6%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "moved all second-division matches onto our streams this season"
+      },
+      "fact_ids": [
+        "usage.STREAM.yoy_pct"
+      ],
+      "verdict": "contradicted",
+      "explanation": "claim says up; year-on-year: STREAM -22.6%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "relationship",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "they are delighted"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "contract",
+        "product_id": null,
+        "direction": "up",
+        "stated_magnitude_pct": 10.0,
+        "quote": "Renewal \"basically agreed\" at around +10%"
+      },
+      "fact_ids": [
+        "contract.renewal_opp.vs_current_arr_pct"
+      ],
+      "verdict": "supported",
+      "explanation": "claim says +10%; CRM renewal opportunity is +10.0% vs current ARR",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "relationship",
+        "product_id": "INTEGRITY",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Integrity alerts continue to be valued by the league."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-006",
+        "topic": "other",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Tomas to send renewal paperwork."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-007",
+        "topic": "other",
+        "product_id": "INTEGRITY",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "two cases escalated to the league disciplinary panel"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-007",
+        "topic": "relationship",
+        "product_id": "INTEGRITY",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "League happy with reporting format."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": true
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2815,8 +2939,19 @@
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Risk of lapse is high. The notice deadline {{contract.notice_deadline}} has passed and the contract does not auto-renew, so it ends {{contract.end_date}} unless a renewal is signed first.",
         "cites": []
+      },
+      {
+        "text": "Propose the uplift line by line. INTEGRITY and FAN_INSIGHTS have steady growth and high utilisation, so they can carry a price increase. STREAM usage is down {{usage.STREAM.yoy_pct}}, so its share of the proposed {{contract.renewal_opp.amount_eur}} needs restructuring rather than a standard uplift.",
+        "cites": []
+      },
+      {
+        "text": "The renewal is described in notes as basically agreed, but it is still awaiting client board approval, so it is not signed. Relationship health is not the blocker; closing on time is.",
+        "cites": [
+          "note:N-006",
+          "opp:O-0003"
+        ]
       }
     ],
     "sections": [
@@ -2824,16 +2959,24 @@
         "title": "Renewal position",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
+            "text": "The contract is {{contract.id}}, with current ARR of {{contract.arr_eur}}, running from {{contract.start_date}} to {{contract.end_date}}. {{contract.days_to_end}} remain.",
             "cites": []
           },
           {
-            "text": "Figure: {{contract.end_date}}.",
+            "text": "The notice deadline has passed and the contract does not auto-renew, so a signed renewal is the only way to continue beyond the end date.",
             "cites": []
           },
           {
-            "text": "Figure: {{contract.days_to_notice_deadline}}.",
-            "cites": []
+            "text": "The open renewal is at {{contract.renewal_opp.stage}} stage and proposes {{contract.renewal_opp.amount_eur}}, which is {{contract.renewal_opp.vs_current_arr_eur}} above current ARR.",
+            "cites": [
+              "opp:O-0003"
+            ]
+          },
+          {
+            "text": "Expected close is {{opp.O-0003.expected_close_date}}, {{opp.O-0003.days_to_expected_close}} away. That leaves little margin before the end date, and the next step is client board approval.",
+            "cites": [
+              "opp:O-0003"
+            ]
           }
         ]
       },
@@ -2841,15 +2984,19 @@
         "title": "Usage vs contract",
         "bullets": [
           {
-            "text": "Figure: {{usage.FAN_INSIGHTS.yoy_pct}}.",
+            "text": "Live Streaming is down {{usage.STREAM.yoy_pct}} year on year and is {{usage.STREAM.utilisation_recent}} utilised. It is the only line with overage, but estimated overage over the last year is just {{usage.STREAM.est_overage_eur_12m}} against an annual fee of {{contract.line.STREAM.annual_fee_eur}}, so overage alone does not justify an uplift.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.FAN_INSIGHTS.utilisation_recent}}.",
+            "text": "Integrity Monitoring is up {{usage.INTEGRITY.yoy_pct}} year on year at {{usage.INTEGRITY.utilisation_recent}} utilisation with no overage. This is the clearest case for a modest increase.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.INTEGRITY.yoy_pct}}.",
+            "text": "Fan Engagement Analytics is up {{usage.FAN_INSIGHTS.yoy_pct}} year on year at {{usage.FAN_INSIGHTS.utilisation_recent}} utilisation with no overage. Growth supports holding the line, but not a large uplift.",
+            "cites": []
+          },
+          {
+            "text": "Historical Stats Archive is up {{usage.STATS_ARCHIVE.yoy_pct}} year on year at {{usage.STATS_ARCHIVE.utilisation_recent}} utilisation with no overage, so it can take a modest uplift.",
             "cites": []
           }
         ]
@@ -2858,32 +3005,91 @@
         "title": "Relationship & support",
         "bullets": [
           {
-            "text": "Figure: {{support.tickets_recent}}.",
+            "text": "Support volume has fallen, with {{support.tickets_recent}} ticket in the recent window against {{support.tickets_previous}} in the window before. Top-priority tickets in the recent window: {{support.p1_recent}}. Open tickets: {{support.open_count}}.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.open_count}}.",
+            "text": "Earlier outage and latency problems on STREAM and STATS_ARCHIVE were high-priority, the most recent being a feed outage on STATS_ARCHIVE this summer. They are closed, but they are the main service history to acknowledge.",
+            "cites": [
+              "ticket:T-0146",
+              "ticket:T-0222",
+              "ticket:T-0243"
+            ]
+          },
+          {
+            "text": "CSAT averages {{support.csat_avg_12m}} over the last year across {{support.csat_n_12m}} responses. The recent average rests on only {{support.csat_n_recent}} response, so it is not reliable.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.csat_avg_12m}}.",
-            "cites": []
+            "text": "Notes say the commercial director considers streaming a success and the renewal basically agreed. The most recent note is {{notes.latest_age_days}} old. The older integrity review note is dated and says the league is happy with reporting.",
+            "cites": [
+              "note:N-006",
+              "note:N-007"
+            ]
           }
         ]
       }
     ],
-    "check_before_you_go": [],
+    "check_before_you_go": [
+      {
+        "text": "The commercial director said streaming usage is up massively, but STREAM usage is down {{usage.STREAM.yoy_pct}} year on year. Ask which measure they meant before you use that point in the call.",
+        "cites": [
+          "note:N-006"
+        ]
+      },
+      {
+        "text": "The note says all second-division matches moved onto our streams this season, yet STREAM usage is down {{usage.STREAM.yoy_pct}}. Confirm whether the move happened and whether it shows in the usage data before you rely on it.",
+        "cites": [
+          "note:N-006"
+        ]
+      }
+    ],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Push for a signed renewal before the expected close of {{opp.O-0003.expected_close_date}}. The end date is {{contract.end_date}}, so there is little margin if board approval slips.",
+        "cites": [
+          "opp:O-0003"
+        ]
+      },
+      {
+        "text": "Find out what the client board needs and when it meets, since approval is the only open step on the renewal opportunity.",
+        "cites": [
+          "opp:O-0003"
+        ]
+      },
+      {
+        "text": "Before you present the full {{contract.renewal_opp.amount_eur}}, rework the STREAM line. Usage is down {{usage.STREAM.yoy_pct}} and estimated overage is only {{usage.STREAM.est_overage_eur_12m}}, so the uplift there needs a different argument.",
+        "cites": []
+      },
+      {
+        "text": "Anchor the uplift on INTEGRITY and FAN_INSIGHTS, where usage is growing and utilisation is high, and frame the increase around that growth.",
+        "cites": []
+      },
+      {
+        "text": "Check the contract history before {{contract.start_date}}. The account has been a customer since {{profile.customer_since}}, but the earlier history is not on file, so the tenure claim cannot be verified.",
         "cites": []
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "11 statements checked, 11 passed, 0 removed, 0 flagged",
-    "removed": [],
+    "summary": "22 statements checked, 20 passed, 2 removed, 0 flagged",
+    "removed": [
+      {
+        "where": "Recommended next steps",
+        "text": "Anchor the uplift on INTEGRITY and FAN_INSIGHTS, where usage is growing and utilisation is high, and frame the increase around that growth.",
+        "reasons": [
+          "no citation"
+        ]
+      },
+      {
+        "where": "Renewal position",
+        "text": "The notice deadline has passed and the contract does not auto-renew, so a signed renewal is the only way to continue beyond the end date.",
+        "reasons": [
+          "no citation"
+        ]
+      }
+    ],
     "missing_sections": [],
     "semantic_flags": []
   }

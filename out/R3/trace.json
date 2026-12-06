@@ -1,28 +1,28 @@
 {
   "totals": {
-    "seconds": 0.03,
+    "seconds": 17.33,
     "llm_calls": 4,
-    "llm_calls_cached": 0,
-    "input_tokens": 8458,
-    "output_tokens": 257,
-    "cost_usd": null
+    "llm_calls_cached": 3,
+    "input_tokens": 30425,
+    "output_tokens": 18078,
+    "cost_usd": 0.00198
   },
   "stages": [
     {
       "name": "preflight",
       "start_s": 0.0,
-      "duration_s": 0.0,
+      "duration_s": 3.999,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "provider": "fake (fake-deterministic)"
+        "provider": "claude_cli (haiku)"
       },
       "error": null
     },
     {
       "name": "resolve_client",
-      "start_s": 0.0,
-      "duration_s": 0.002,
+      "start_s": 3.999,
+      "duration_s": 0.005,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -54,7 +54,7 @@
     },
     {
       "name": "trigger_config",
-      "start_s": 0.002,
+      "start_s": 4.005,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -74,8 +74,8 @@
     },
     {
       "name": "parallel_tools_and_extractor",
-      "start_s": 0.002,
-      "duration_s": 0.022,
+      "start_s": 4.005,
+      "duration_s": 0.045,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -93,8 +93,8 @@
     },
     {
       "name": "tool:client_profile",
-      "start_s": 0.002,
-      "duration_s": 0.0,
+      "start_s": 4.005,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-2_0",
       "llm_calls": [],
       "info": {
@@ -107,8 +107,8 @@
     },
     {
       "name": "tool:data_quality",
-      "start_s": 0.002,
-      "duration_s": 0.009,
+      "start_s": 4.006,
+      "duration_s": 0.025,
       "thread": "ThreadPoolExecutor-2_1",
       "llm_calls": [],
       "info": {
@@ -121,9 +121,9 @@
     },
     {
       "name": "tool:contract_status",
-      "start_s": 0.004,
-      "duration_s": 0.003,
-      "thread": "ThreadPoolExecutor-2_0",
+      "start_s": 4.012,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-2_2",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -135,8 +135,8 @@
     },
     {
       "name": "tool:usage_trend",
-      "start_s": 0.007,
-      "duration_s": 0.014,
+      "start_s": 4.018,
+      "duration_s": 0.03,
       "thread": "ThreadPoolExecutor-2_2",
       "llm_calls": [],
       "info": {
@@ -149,9 +149,9 @@
     },
     {
       "name": "tool:support_summary",
-      "start_s": 0.007,
-      "duration_s": 0.016,
-      "thread": "ThreadPoolExecutor-2_0",
+      "start_s": 4.018,
+      "duration_s": 0.01,
+      "thread": "ThreadPoolExecutor-2_3",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -163,9 +163,9 @@
     },
     {
       "name": "tool:opportunities",
-      "start_s": 0.02,
+      "start_s": 4.029,
       "duration_s": 0.001,
-      "thread": "ThreadPoolExecutor-2_2",
+      "thread": "ThreadPoolExecutor-2_4",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -177,9 +177,9 @@
     },
     {
       "name": "tool:meeting_notes",
-      "start_s": 0.021,
-      "duration_s": 0.0,
-      "thread": "ThreadPoolExecutor-2_2",
+      "start_s": 4.03,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_4",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -191,45 +191,59 @@
     },
     {
       "name": "llm:extractor",
-      "start_s": 0.022,
-      "duration_s": 0.001,
-      "thread": "ThreadPoolExecutor-2_0",
+      "start_s": 4.031,
+      "duration_s": 0.018,
+      "thread": "ThreadPoolExecutor-2_1",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 439,
-          "output_tokens": 3,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2380,
+          "output_tokens": 1265,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
-        "claims": 0,
+        "claims": 8,
         "warnings": []
       },
       "error": null
     },
     {
       "name": "llm:planner",
-      "start_s": 0.024,
-      "duration_s": 0.0,
+      "start_s": 4.05,
+      "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 3251,
-          "output_tokens": 24,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 7687,
+          "output_tokens": 3014,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
         "plan": {
-          "focus": "deterministic offline plan",
-          "lead_findings": [],
-          "rep_claims": [],
+          "focus": "Direct the writer to lead with the renewal timing and the commercial gap: the contract lapses at term end with no auto-renew and the notice window has already closed, so an unsigned renewal means a lapse. The proposed uplift over current ARR is the likely point of pushback, and the main usage counterargument is the drop in the largest product line year on year. The rep should not assume the lunch closes the deal, since the opportunity is still at Proposal stage with a close date ahead of contract end.",
+          "lead_findings": [
+            "Contract K-0005 ends with no auto-renew and the 90-day notice deadline has already passed, so the renewal must be signed before term end or the contract lapses. The expected close date sits only about two weeks before term end (contract.days_to_end, contract.auto_renew, contract.notice_deadline, contract.days_to_notice_deadline, opp.O-0003.expected_close_date).",
+            "The proposed renewal ARR is a double-digit uplift on current ARR, while STREAM, the largest line, is down sharply year on year. Expect the client to challenge the uplift on this basis (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, usage.STREAM.yoy_pct, usage.STREAM.utilisation_recent).",
+            "STREAM is the only line with overage in the last 12 months, which the client may raise as a cost concern or query (usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m).",
+            "Service health is good: tickets are down, none are open, and satisfaction is stable, so service issues are unlikely to derail the discussion. The commercial terms are the main issue (support.tickets_change_pct, support.open_count, support.csat_avg_12m, support.csat_avg_previous)."
+          ],
+          "rep_claims": [
+            {
+              "source": "rep_context",
+              "topic": "intent",
+              "product_id": null,
+              "direction": null,
+              "stated_magnitude_pct": null,
+              "quote": "close the renewal"
+            }
+          ],
           "extra_tools": []
         },
         "warnings": []
@@ -238,7 +252,7 @@
     },
     {
       "name": "fact_table",
-      "start_s": 0.024,
+      "start_s": 4.051,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -251,70 +265,115 @@
     },
     {
       "name": "claim_checks",
-      "start_s": 0.024,
+      "start_s": 4.051,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "verdicts": []
+        "verdicts": [
+          {
+            "source": "note:N-006",
+            "quote": "streaming usage is \"up massively\"",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "moved all second-division matches onto our streams this season",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "they are delighted",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Renewal \"basically agreed\" at around +10%",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Integrity alerts continue to be valued by the league.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Tomas to send renewal paperwork.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-007",
+            "quote": "two cases escalated to the league disciplinary panel",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-007",
+            "quote": "League happy with reporting format.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "rep_context",
+            "quote": "close the renewal",
+            "verdict": "uncheckable"
+          }
+        ]
       },
       "error": null
     },
     {
       "name": "llm:writer",
-      "start_s": 0.024,
+      "start_s": 4.051,
       "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 4166,
-          "output_tokens": 227,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 11457,
+          "output_tokens": 11626,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 4.052,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
       "info": {
+        "summary": "25 statements checked, 23 passed, 2 removed, semantic check not run",
         "conflict_bullets_added_by_code": 0
       },
       "error": null
     },
     {
-      "name": "verify:deterministic",
-      "start_s": 0.025,
-      "duration_s": 0.0,
-      "thread": "MainThread",
-      "llm_calls": [],
-      "info": {
-        "summary": "10 statements checked, 10 passed, 0 removed, semantic check not run"
-      },
-      "error": null
-    },
-    {
       "name": "llm:semantic_verifier",
-      "start_s": 0.025,
-      "duration_s": 0.0,
+      "start_s": 4.053,
+      "duration_s": 13.274,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 602,
-          "output_tokens": 3,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 8901,
+          "output_tokens": 2173,
           "cached": false,
-          "seconds": 0.0,
-          "cost_usd": null
+          "seconds": 13.27,
+          "cost_usd": 0.0019766
         }
       ],
       "info": {
-        "flags": 0
+        "flags": 5
       },
       "error": null
     },
     {
       "name": "render",
-      "start_s": 0.025,
-      "duration_s": 0.002,
+      "start_s": 17.327,
+      "duration_s": 0.007,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {},

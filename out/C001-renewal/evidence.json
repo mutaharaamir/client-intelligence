@@ -58,13 +58,218 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Lead with the notice deadline, which falls before the expected close of the renewal, and explain that the contract auto-renews at current terms if notice is not given. Then frame the proposed reduction against which lines usage actually supports, and treat the recent support escalation as the main risk to closing.",
+      "lead_findings": [
+        "The notice deadline comes before the expected close, and the contract auto-renews unless notice is given, so without action the current contract rolls over while the proposed renewal is still open (contract.notice_deadline, contract.days_to_notice_deadline, opp.O-0001.expected_close_date, contract.auto_renew).",
+        "The proposed renewal is a large cut from current ARR, and usage only supports reducing some lines: ODDS_LIVE and LIVE_DATA are down sharply year on year and under-used, but ODDS_PRE is well utilised and STREAM is under-used. ODDS_LIVE also carries recent overage, so its volume is uneven (contract.renewal_opp.vs_current_arr_pct, usage.ODDS_LIVE.yoy_pct, usage.LIVE_DATA.yoy_pct, usage.ODDS_PRE.utilisation_recent, usage.ODDS_LIVE.est_overage_eur_12m).",
+        "Support escalation is the main risk to closing: ticket volume has risen sharply, P1 incidents are concentrated in the recent window, CSAT is very low, and tickets remain open (support.tickets_change_pct, support.p1_recent, support.csat_avg_recent, support.open_count)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-003",
+        "topic": "competitor",
+        "product_id": "ODDS_LIVE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "trialling another in-play odds supplier \"for two leagues\" since the summer"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "competitor claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-003",
+        "topic": "intent",
+        "product_id": "ODDS_LIVE",
+        "direction": "down",
+        "stated_magnitude_pct": null,
+        "quote": "Procurement wants pricing for a reduced in-play scope at renewal"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-003",
+        "topic": "contract",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Budget pressure from their finance team."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-003",
+        "topic": "relationship",
+        "product_id": "LIVE_DATA",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Still positive about the live data feed and pre-match odds."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-003",
+        "topic": "relationship",
+        "product_id": "ODDS_PRE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Still positive about the live data feed and pre-match odds."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-002",
+        "topic": "support",
+        "product_id": "ODDS_LIVE",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "Complaints about in-play price delays during the busy June fixtures"
+      },
+      "fact_ids": [
+        "support.tickets_change_pct",
+        "support.tickets_recent",
+        "support.tickets_previous"
+      ],
+      "verdict": "supported",
+      "explanation": "claim says up; ticket count change +250.0%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-002",
+        "topic": "support",
+        "product_id": "ODDS_LIVE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "traders suspended markets manually several times"
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "support claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-002",
+        "topic": "support",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Asked for a written explanation and service credits."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "support claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-002",
+        "topic": "relationship",
+        "product_id": null,
+        "direction": "down",
+        "stated_magnitude_pct": null,
+        "quote": "Tone noticeably cooler than last quarter."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-001",
+        "topic": "relationship",
+        "product_id": "LIVE_DATA",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Trading team happy with in-play coverage and pre-match pricing."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-001",
+        "topic": "relationship",
+        "product_id": "ODDS_PRE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Trading team happy with in-play coverage and pre-match pricing."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-001",
+        "topic": "relationship",
+        "product_id": "ODDS_LIVE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Trading team happy with in-play coverage and pre-match pricing."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-001",
+        "topic": "contract",
+        "product_id": null,
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "They raised the price increase at the last renewal again but accepted it \"for now\"."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": true
+    },
+    {
+      "claim": {
+        "source": "note:N-001",
+        "topic": "intent",
+        "product_id": "STREAM",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Interest in more streaming for lower leagues next year, nothing concrete."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": true
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -3015,8 +3220,24 @@
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
-        "cites": []
+        "text": "Risk is high. The notice deadline is {{contract.notice_deadline}}, {{contract.days_to_notice_deadline}} away, and it falls before the renewal's expected close on {{opp.O-0001.expected_close_date}}. Without notice, the current contract rolls over at {{contract.arr_eur}}.",
+        "cites": [
+          "contracts:K-0002",
+          "opp:O-0001"
+        ]
+      },
+      {
+        "text": "The proposed {{contract.renewal_opp.amount_eur}} ({{contract.renewal_opp.vs_current_arr_pct}}) is only partly supported by usage. Hold the pre-match feed and resize the two in-play lines to recent volume, rather than cutting across the board.",
+        "cites": [
+          "opp:O-0001"
+        ]
+      },
+      {
+        "text": "The main risk to closing is support. Tickets are up {{support.tickets_change_pct}}, there were {{support.p1_recent}} priority-one tickets in the last window, and average CSAT is {{support.csat_avg_recent}}. Notes also flag a competitor trial.",
+        "cites": [
+          "ticket:T-0284",
+          "note:N-003"
+        ]
       }
     ],
     "sections": [
@@ -3024,16 +3245,34 @@
         "title": "Renewal position",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
-            "cites": []
+            "text": "The current contract runs to {{contract.end_date}}, {{contract.days_to_end}} away, at {{contract.arr_eur}} ARR.",
+            "cites": [
+              "contracts:K-0002"
+            ]
           },
           {
-            "text": "Figure: {{contract.end_date}}.",
-            "cites": []
+            "text": "The notice period is {{contract.notice_period_days}}, so the deadline is {{contract.notice_deadline}}. The contract auto-renews unless notice is given.",
+            "cites": [
+              "contracts:K-0002"
+            ]
           },
           {
-            "text": "Figure: {{contract.days_to_notice_deadline}}.",
-            "cites": []
+            "text": "The renewal opportunity is at the {{contract.renewal_opp.stage}} stage for {{contract.renewal_opp.amount_eur}}, which is {{contract.renewal_opp.vs_current_arr_eur}} against current ARR. Expected close is {{opp.O-0001.days_to_expected_close}} away.",
+            "cites": [
+              "opp:O-0001"
+            ]
+          },
+          {
+            "text": "The client has asked for pricing on a reduced in-play scope.",
+            "cites": [
+              "opp:O-0001"
+            ]
+          },
+          {
+            "text": "The last renewal raised ARR by {{contract.arr_change_pct_last_renewal}}. A dated quarterly review note says the client accepted that increase 'for now'.",
+            "cites": [
+              "note:N-001"
+            ]
           }
         ]
       },
@@ -3041,15 +3280,19 @@
         "title": "Usage vs contract",
         "bullets": [
           {
-            "text": "Figure: {{usage.LIVE_DATA.yoy_pct}}.",
+            "text": "Pre-match odds is the healthy line: {{usage.ODDS_PRE.utilisation_recent}} used and {{usage.ODDS_PRE.yoy_pct}} against last year. Hold it at its {{contract.line.ODDS_PRE.annual_fee_eur}} fee.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.LIVE_DATA.utilisation_recent}}.",
+            "text": "The live data feed is under-used at {{usage.LIVE_DATA.utilisation_recent}} of included volume, {{usage.LIVE_DATA.yoy_pct}} against last year, with only {{usage.LIVE_DATA.est_overage_eur_12m}} of overage over the last year. Its {{contract.line.LIVE_DATA.annual_fee_eur}} fee is a clear downsell candidate.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.ODDS_LIVE.yoy_pct}}.",
+            "text": "In-play odds has fallen the most, at {{usage.ODDS_LIVE.yoy_pct}} against last year, and averages {{usage.ODDS_LIVE.utilisation_recent}} of included volume. It still went over included volume in {{usage.ODDS_LIVE.months_over_included_12m}} months over the last year, with {{usage.ODDS_LIVE.est_overage_eur_12m}} of overage. Size it to cover peaks, not to the full {{contract.line.ODDS_LIVE.annual_fee_eur}} fee.",
+            "cites": []
+          },
+          {
+            "text": "Live streaming is under-used at {{usage.STREAM.utilisation_recent}} and {{usage.STREAM.yoy_pct}} against last year, with no overage, so it is also a downsell option.",
             "cites": []
           }
         ]
@@ -3058,16 +3301,31 @@
         "title": "Relationship & support",
         "bullets": [
           {
-            "text": "Figure: {{support.tickets_recent}}.",
+            "text": "Tickets rose {{support.tickets_change_pct}}, from {{support.tickets_previous}} in the earlier window to {{support.tickets_recent}} in the last window. Latency is the dominant category with {{support.category.latency_recent}} tickets.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.open_count}}.",
+            "text": "Two tickets are open: a priority-one latency issue on the in-play odds feed, and a priority-two data accuracy issue on the live data feed.",
+            "cites": [
+              "ticket:T-0284",
+              "ticket:T-0279"
+            ]
+          },
+          {
+            "text": "Average CSAT is {{support.csat_avg_recent}} across {{support.csat_n_recent}} responses in the last window, against {{support.csat_avg_12m}} over the last year.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.csat_avg_12m}}.",
-            "cites": []
+            "text": "The latest meeting note says the head of trading is trialling another in-play supplier for two leagues since the summer. Procurement wants a reduced in-play scope, and the note cites budget pressure. The same note says they remain positive about the live feed and pre-match odds.",
+            "cites": [
+              "note:N-003"
+            ]
+          },
+          {
+            "text": "A June service call note records complaints about in-play price delays and a request for a written explanation and service credits.",
+            "cites": [
+              "note:N-002"
+            ]
           }
         ]
       }
@@ -3075,16 +3333,50 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
-        "cites": []
+        "text": "Before {{contract.notice_deadline}} ({{contract.days_to_notice_deadline}} away), agree with the client in writing how notice and renewal terms will be handled, so the current {{contract.arr_eur}} does not roll over by default.",
+        "cites": [
+          "contracts:K-0002"
+        ]
+      },
+      {
+        "text": "Get a fix plan or resolution for the open priority-one in-play latency ticket and the priority-two live data accuracy ticket before presenting any reduced scope.",
+        "cites": [
+          "ticket:T-0284",
+          "ticket:T-0279"
+        ]
+      },
+      {
+        "text": "Prepare a counter that holds pre-match odds, resizes live data and in-play odds to recent volume, and settles how in-play peaks are handled, given {{usage.ODDS_LIVE.est_overage_eur_12m}} of overage over the last year.",
+        "cites": [
+          "opp:O-0001"
+        ]
+      },
+      {
+        "text": "Ask the head of trading directly whether the supplier trial covers only in-play, and what would need to change for them to keep the full in-play scope.",
+        "cites": [
+          "note:N-003"
+        ]
+      },
+      {
+        "text": "Confirm whether the service credits requested in June were settled, and check the SLA credit terms before the renewal call.",
+        "cites": [
+          "note:N-002"
+        ]
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+    "summary": "22 statements checked, 22 passed, 0 removed, 1 flagged",
     "removed": [],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s12",
+        "where": "Usage vs contract",
+        "text": "Live streaming is under-used at {{usage.STREAM.utilisation_recent}} and {{usage.STREAM.yoy_pct}} against last year, with no overage, so it is also a downsell option.",
+        "problem": "The statement says live streaming has no overage, but the cited facts cover only utilisation and year-on-year change, with no overage figure."
+      }
+    ]
   }
 }

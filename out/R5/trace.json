@@ -1,28 +1,28 @@
 {
   "totals": {
-    "seconds": 0.06,
+    "seconds": 23.22,
     "llm_calls": 4,
-    "llm_calls_cached": 0,
-    "input_tokens": 10414,
-    "output_tokens": 250,
-    "cost_usd": null
+    "llm_calls_cached": 3,
+    "input_tokens": 34690,
+    "output_tokens": 20959,
+    "cost_usd": 0.00271
   },
   "stages": [
     {
       "name": "preflight",
       "start_s": 0.0,
-      "duration_s": 0.0,
+      "duration_s": 3.65,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "provider": "fake (fake-deterministic)"
+        "provider": "claude_cli (haiku)"
       },
       "error": null
     },
     {
       "name": "resolve_client",
-      "start_s": 0.0,
-      "duration_s": 0.0,
+      "start_s": 3.65,
+      "duration_s": 0.003,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -38,7 +38,7 @@
     },
     {
       "name": "trigger_config",
-      "start_s": 0.0,
+      "start_s": 3.653,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -51,15 +51,16 @@
           "usage_trend",
           "whitespace",
           "opportunities",
-          "support_summary"
+          "support_summary",
+          "meeting_notes"
         ]
       },
       "error": null
     },
     {
       "name": "parallel_tools_and_extractor",
-      "start_s": 0.0,
-      "duration_s": 0.055,
+      "start_s": 3.653,
+      "duration_s": 0.085,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -70,15 +71,16 @@
           "usage_trend",
           "whitespace",
           "opportunities",
-          "support_summary"
+          "support_summary",
+          "meeting_notes"
         ]
       },
       "error": null
     },
     {
       "name": "tool:client_profile",
-      "start_s": 0.0,
-      "duration_s": 0.0,
+      "start_s": 3.653,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-10_0",
       "llm_calls": [],
       "info": {
@@ -91,8 +93,8 @@
     },
     {
       "name": "tool:data_quality",
-      "start_s": 0.001,
-      "duration_s": 0.002,
+      "start_s": 3.654,
+      "duration_s": 0.007,
       "thread": "ThreadPoolExecutor-10_1",
       "llm_calls": [],
       "info": {
@@ -105,8 +107,8 @@
     },
     {
       "name": "tool:contract_status",
-      "start_s": 0.003,
-      "duration_s": 0.003,
+      "start_s": 3.662,
+      "duration_s": 0.007,
       "thread": "ThreadPoolExecutor-10_1",
       "llm_calls": [],
       "info": {
@@ -119,8 +121,8 @@
     },
     {
       "name": "tool:usage_trend",
-      "start_s": 0.006,
-      "duration_s": 0.024,
+      "start_s": 3.668,
+      "duration_s": 0.059,
       "thread": "ThreadPoolExecutor-10_2",
       "llm_calls": [],
       "info": {
@@ -133,9 +135,9 @@
     },
     {
       "name": "tool:whitespace",
-      "start_s": 0.03,
-      "duration_s": 0.025,
-      "thread": "ThreadPoolExecutor-10_2",
+      "start_s": 3.703,
+      "duration_s": 0.032,
+      "thread": "ThreadPoolExecutor-10_3",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -147,9 +149,9 @@
     },
     {
       "name": "tool:opportunities",
-      "start_s": 0.042,
+      "start_s": 3.715,
       "duration_s": 0.001,
-      "thread": "ThreadPoolExecutor-10_3",
+      "thread": "ThreadPoolExecutor-10_4",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -161,8 +163,8 @@
     },
     {
       "name": "tool:support_summary",
-      "start_s": 0.043,
-      "duration_s": 0.005,
+      "start_s": 3.716,
+      "duration_s": 0.006,
       "thread": "ThreadPoolExecutor-10_4",
       "llm_calls": [],
       "info": {
@@ -174,46 +176,74 @@
       "error": null
     },
     {
+      "name": "tool:meeting_notes",
+      "start_s": 3.735,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-10_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
       "name": "llm:extractor",
-      "start_s": 0.048,
-      "duration_s": 0.007,
-      "thread": "ThreadPoolExecutor-10_4",
+      "start_s": 3.736,
+      "duration_s": 0.002,
+      "thread": "ThreadPoolExecutor-10_1",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 285,
-          "output_tokens": 3,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2125,
+          "output_tokens": 616,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
-        "claims": 0,
+        "claims": 3,
         "warnings": []
       },
       "error": null
     },
     {
       "name": "llm:planner",
-      "start_s": 0.056,
-      "duration_s": 0.0,
+      "start_s": 3.738,
+      "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 4217,
-          "output_tokens": 24,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 9703,
+          "output_tokens": 2563,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
         "plan": {
-          "focus": "deterministic offline plan",
-          "lead_findings": [],
-          "rep_claims": [],
+          "focus": "Lead with the volume case: several included-volume allowances are already exceeded and overage is being billed, led by ODDS_LIVE. Position a right-sized volume uplift as the first pitch, and present STREAM as a secondary, less-evidenced new-product option whose open opportunity value and list price need reconciling.",
+          "lead_findings": [
+            "ODDS_LIVE is the clearest expansion case: usage is above included volume, growing strongly year on year, and generating most of the estimated overage over the last 12 months (usage.ODDS_LIVE.utilisation_recent, usage.ODDS_LIVE.yoy_pct, usage.ODDS_LIVE.est_overage_eur_12m, usage.ODDS_LIVE.months_over_included_12m).",
+            "Overage is spread across several products, so a volume uplift can be sized per product: WIDGETS is over included volume in most recent months at a high overage rate, and ODDS_PRE and INTEGRITY are also running above allowance (usage.WIDGETS.utilisation_recent, usage.WIDGETS.est_overage_eur_12m, usage.ODDS_PRE.utilisation_recent, usage.ODDS_PRE.est_overage_eur_12m, usage.INTEGRITY.utilisation_recent, usage.INTEGRITY.est_overage_eur_12m).",
+            "STREAM is the strongest new-product candidate on fit and peer adoption, but the client has raised no demand tickets for it, and the open cross-sell value (\u20ac120k) is roughly double the indicative entry list price, so the pitch needs a sized scope before it is presented (whitespace.STREAM.score, whitespace.STREAM.peer_share_pct, whitespace.STREAM.demand_tickets, whitespace.STREAM.list_price_from_eur, opp.O-0007.amount_eur, opp.O-0007.expected_close_date).",
+            "Timing and blockers: the LIVE_DATA upsell (O-0008) expected close date is long past and should not be presented as a live deal. There are no open tickets or P1/P2 issues and no unsigned contracts, but the CSAT sample is small. The auto-renewal notice deadline is still far off, which makes it a natural point to bundle expansion into the renewal (opp.O-0008.expected_close_date, support.open_count, support.csat_n_12m, contract.notice_deadline, contract.days_to_notice_deadline)."
+          ],
+          "rep_claims": [
+            {
+              "source": "rep_context",
+              "topic": "usage",
+              "product_id": null,
+              "direction": "up",
+              "stated_magnitude_pct": null,
+              "quote": "They are growing fast."
+            }
+          ],
           "extra_tools": []
         },
         "warnings": []
@@ -222,12 +252,12 @@
     },
     {
       "name": "fact_table",
-      "start_s": 0.056,
+      "start_s": 3.739,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "facts": 142,
+        "facts": 145,
         "issues": 1,
         "tool_errors": {}
       },
@@ -235,70 +265,90 @@
     },
     {
       "name": "claim_checks",
-      "start_s": 0.056,
+      "start_s": 3.739,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "verdicts": []
+        "verdicts": [
+          {
+            "source": "note:N-011",
+            "quote": "Growth across all markets",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-011",
+            "quote": "they want to add live streaming for in-play customers next year",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-011",
+            "quote": "Grace to scope streaming territories.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "rep_context",
+            "quote": "They are growing fast.",
+            "verdict": "supported"
+          }
+        ]
       },
       "error": null
     },
     {
       "name": "llm:writer",
-      "start_s": 0.056,
+      "start_s": 3.739,
       "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 5355,
-          "output_tokens": 220,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 14126,
+          "output_tokens": 14100,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 3.74,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
       "info": {
+        "summary": "22 statements checked, 22 passed, 0 removed, semantic check not run",
         "conflict_bullets_added_by_code": 0
       },
       "error": null
     },
     {
-      "name": "verify:deterministic",
-      "start_s": 0.057,
-      "duration_s": 0.0,
-      "thread": "MainThread",
-      "llm_calls": [],
-      "info": {
-        "summary": "9 statements checked, 9 passed, 0 removed, semantic check not run"
-      },
-      "error": null
-    },
-    {
       "name": "llm:semantic_verifier",
-      "start_s": 0.057,
-      "duration_s": 0.0,
+      "start_s": 3.74,
+      "duration_s": 19.475,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 557,
-          "output_tokens": 3,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 8736,
+          "output_tokens": 3680,
           "cached": false,
-          "seconds": 0.0,
-          "cost_usd": null
+          "seconds": 19.47,
+          "cost_usd": 0.0027136
         }
       ],
       "info": {
-        "flags": 0
+        "flags": 5
       },
       "error": null
     },
     {
       "name": "render",
-      "start_s": 0.057,
-      "duration_s": 0.003,
+      "start_s": 23.215,
+      "duration_s": 0.007,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {},

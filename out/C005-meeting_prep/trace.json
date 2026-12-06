@@ -1,28 +1,28 @@
 {
   "totals": {
-    "seconds": 0.03,
+    "seconds": 20.12,
     "llm_calls": 4,
-    "llm_calls_cached": 0,
-    "input_tokens": 8109,
-    "output_tokens": 256,
-    "cost_usd": null
+    "llm_calls_cached": 3,
+    "input_tokens": 30464,
+    "output_tokens": 17502,
+    "cost_usd": 0.00232
   },
   "stages": [
     {
       "name": "preflight",
       "start_s": 0.0,
-      "duration_s": 0.0,
+      "duration_s": 4.125,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "provider": "fake (fake-deterministic)"
+        "provider": "claude_cli (haiku)"
       },
       "error": null
     },
     {
       "name": "resolve_client",
-      "start_s": 0.0,
-      "duration_s": 0.001,
+      "start_s": 4.125,
+      "duration_s": 0.003,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -38,7 +38,7 @@
     },
     {
       "name": "trigger_config",
-      "start_s": 0.001,
+      "start_s": 4.127,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
@@ -58,8 +58,8 @@
     },
     {
       "name": "parallel_tools_and_extractor",
-      "start_s": 0.001,
-      "duration_s": 0.022,
+      "start_s": 4.127,
+      "duration_s": 0.041,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
@@ -77,8 +77,8 @@
     },
     {
       "name": "tool:client_profile",
-      "start_s": 0.001,
-      "duration_s": 0.0,
+      "start_s": 4.128,
+      "duration_s": 0.001,
       "thread": "ThreadPoolExecutor-7_0",
       "llm_calls": [],
       "info": {
@@ -91,8 +91,8 @@
     },
     {
       "name": "tool:data_quality",
-      "start_s": 0.001,
-      "duration_s": 0.005,
+      "start_s": 4.129,
+      "duration_s": 0.006,
       "thread": "ThreadPoolExecutor-7_0",
       "llm_calls": [],
       "info": {
@@ -105,9 +105,9 @@
     },
     {
       "name": "tool:contract_status",
-      "start_s": 0.003,
-      "duration_s": 0.003,
-      "thread": "ThreadPoolExecutor-7_1",
+      "start_s": 4.135,
+      "duration_s": 0.006,
+      "thread": "ThreadPoolExecutor-7_0",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -119,9 +119,9 @@
     },
     {
       "name": "tool:usage_trend",
-      "start_s": 0.006,
-      "duration_s": 0.01,
-      "thread": "ThreadPoolExecutor-7_2",
+      "start_s": 4.14,
+      "duration_s": 0.026,
+      "thread": "ThreadPoolExecutor-7_0",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -133,9 +133,9 @@
     },
     {
       "name": "tool:support_summary",
-      "start_s": 0.017,
-      "duration_s": 0.005,
-      "thread": "ThreadPoolExecutor-7_2",
+      "start_s": 4.146,
+      "duration_s": 0.009,
+      "thread": "ThreadPoolExecutor-7_1",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -147,9 +147,9 @@
     },
     {
       "name": "tool:opportunities",
-      "start_s": 0.021,
-      "duration_s": 0.0,
-      "thread": "ThreadPoolExecutor-7_2",
+      "start_s": 4.155,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-7_1",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -161,9 +161,9 @@
     },
     {
       "name": "tool:meeting_notes",
-      "start_s": 0.022,
-      "duration_s": 0.0,
-      "thread": "ThreadPoolExecutor-7_3",
+      "start_s": 4.166,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-7_0",
       "llm_calls": [],
       "info": {
         "ok": true,
@@ -175,59 +175,93 @@
     },
     {
       "name": "llm:extractor",
-      "start_s": 0.022,
-      "duration_s": 0.001,
-      "thread": "ThreadPoolExecutor-7_3",
+      "start_s": 4.167,
+      "duration_s": 0.002,
+      "thread": "ThreadPoolExecutor-7_0",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 297,
-          "output_tokens": 3,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2130,
+          "output_tokens": 165,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
-        "claims": 0,
+        "claims": 2,
         "warnings": []
       },
       "error": null
     },
     {
       "name": "llm:planner",
-      "start_s": 0.023,
-      "duration_s": 0.0,
+      "start_s": 4.169,
+      "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 3285,
-          "output_tokens": 24,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 7720,
+          "output_tokens": 2090,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
       "info": {
         "plan": {
-          "focus": "deterministic offline plan",
-          "lead_findings": [],
+          "focus": "Frame the briefing around a renewal that is effectively locked in: the notice deadline has passed, so the contract auto-renews on 30 Nov, and the client's main commercial pressure point is WIDGETS running near its included volume. Flag that the only meeting note is 165 days old, so anything it says should be treated as unverified.",
+          "lead_findings": [
+            "The notice deadline passed 31 days ago, and the contract auto-renews at its 30 Nov end date unless notice was already given. No opportunity or pending contract is on file, so the renewal is effectively locked in at the current \u20ac363,000 ARR basis (contract.notice_deadline, contract.days_to_notice_deadline, contract.auto_renew, contract.end_date, contract.arr_eur).",
+            "WIDGETS is near its cap: 97% utilisation in the recent window, above included volume in 2 of the last 12 months, with about \u20ac510 in estimated overage. Expect questions on capacity or overage, and position this as an upsell or true-up conversation rather than a surprise invoice (usage.WIDGETS.utilisation_recent, usage.WIDGETS.months_over_included_12m, usage.WIDGETS.est_overage_eur_12m).",
+            "Core usage is stable to growing: LIVE_DATA is up 6.8% year on year at 70% utilisation, and STREAM is up 3.9% at 79%. STATS_ARCHIVE is down 5.9% year on year, so it is the one product to watch (usage.LIVE_DATA.yoy_pct, usage.LIVE_DATA.utilisation_recent, usage.STREAM.yoy_pct, usage.STATS_ARCHIVE.yoy_pct).",
+            "Our record of the relationship is thin: there is one meeting note from 165 days ago, so it cannot be checked against current data. Usage is missing for 2026-03 across all four products, and support is quiet with no open tickets and average CSAT of 4.17 over 6 responses (notes.count, notes.latest_age_days, usage.LIVE_DATA.missing_months, support.open_count, support.csat_avg_12m)."
+          ],
           "rep_claims": [],
-          "extra_tools": []
+          "extra_tools": [
+            "whitespace"
+          ]
         },
         "warnings": []
       },
       "error": null
     },
     {
+      "name": "extra_tools",
+      "start_s": 4.17,
+      "duration_s": 0.022,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "whitespace"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 4.17,
+      "duration_s": 0.022,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 28,
+        "rows_used": 4,
+        "error": null
+      },
+      "error": null
+    },
+    {
       "name": "fact_table",
-      "start_s": 0.024,
+      "start_s": 4.192,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "facts": 109,
+        "facts": 137,
         "issues": 5,
         "tool_errors": {}
       },
@@ -235,70 +269,80 @@
     },
     {
       "name": "claim_checks",
-      "start_s": 0.024,
+      "start_s": 4.192,
       "duration_s": 0.0,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {
-        "verdicts": []
+        "verdicts": [
+          {
+            "source": "note:N-010",
+            "quote": "They could not find their March usage statement in the portal; support ticket raised.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-010",
+            "quote": "Widgets performing well on their website.",
+            "verdict": "uncheckable"
+          }
+        ]
       },
       "error": null
     },
     {
       "name": "llm:writer",
-      "start_s": 0.024,
+      "start_s": 4.192,
       "duration_s": 0.001,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 3931,
-          "output_tokens": 226,
-          "cached": false,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 12972,
+          "output_tokens": 12144,
+          "cached": true,
           "seconds": 0.0,
-          "cost_usd": null
+          "cost_usd": 0.0
         }
       ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 4.193,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
       "info": {
+        "summary": "21 statements checked, 21 passed, 0 removed, semantic check not run",
         "conflict_bullets_added_by_code": 0
       },
       "error": null
     },
     {
-      "name": "verify:deterministic",
-      "start_s": 0.024,
-      "duration_s": 0.0,
-      "thread": "MainThread",
-      "llm_calls": [],
-      "info": {
-        "summary": "10 statements checked, 10 passed, 0 removed, semantic check not run"
-      },
-      "error": null
-    },
-    {
       "name": "llm:semantic_verifier",
-      "start_s": 0.024,
-      "duration_s": 0.0,
+      "start_s": 4.193,
+      "duration_s": 15.921,
       "thread": "MainThread",
       "llm_calls": [
         {
-          "model": "fake-deterministic",
-          "input_tokens": 596,
-          "output_tokens": 3,
+          "model": "claude-haiku-5-5",
+          "input_tokens": 7642,
+          "output_tokens": 3103,
           "cached": false,
-          "seconds": 0.0,
-          "cost_usd": null
+          "seconds": 15.92,
+          "cost_usd": 0.0023157
         }
       ],
       "info": {
-        "flags": 0
+        "flags": 1
       },
       "error": null
     },
     {
       "name": "render",
-      "start_s": 0.024,
-      "duration_s": 0.002,
+      "start_s": 20.114,
+      "duration_s": 0.007,
       "thread": "MainThread",
       "llm_calls": [],
       "info": {},

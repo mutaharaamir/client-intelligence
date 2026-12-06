@@ -58,13 +58,49 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Frame the briefing around a renewal that is effectively locked in: the notice deadline has passed, so the contract auto-renews on 30 Nov, and the client's main commercial pressure point is WIDGETS running near its included volume. Flag that the only meeting note is 165 days old, so anything it says should be treated as unverified.",
+      "lead_findings": [
+        "The notice deadline passed 31 days ago, and the contract auto-renews at its 30 Nov end date unless notice was already given. No opportunity or pending contract is on file, so the renewal is effectively locked in at the current €363,000 ARR basis (contract.notice_deadline, contract.days_to_notice_deadline, contract.auto_renew, contract.end_date, contract.arr_eur).",
+        "WIDGETS is near its cap: 97% utilisation in the recent window, above included volume in 2 of the last 12 months, with about €510 in estimated overage. Expect questions on capacity or overage, and position this as an upsell or true-up conversation rather than a surprise invoice (usage.WIDGETS.utilisation_recent, usage.WIDGETS.months_over_included_12m, usage.WIDGETS.est_overage_eur_12m).",
+        "Core usage is stable to growing: LIVE_DATA is up 6.8% year on year at 70% utilisation, and STREAM is up 3.9% at 79%. STATS_ARCHIVE is down 5.9% year on year, so it is the one product to watch (usage.LIVE_DATA.yoy_pct, usage.LIVE_DATA.utilisation_recent, usage.STREAM.yoy_pct, usage.STATS_ARCHIVE.yoy_pct).",
+        "Our record of the relationship is thin: there is one meeting note from 165 days ago, so it cannot be checked against current data. Usage is missing for 2026-03 across all four products, and support is quiet with no open tickets and average CSAT of 4.17 over 6 responses (notes.count, notes.latest_age_days, usage.LIVE_DATA.missing_months, support.open_count, support.csat_avg_12m)."
+      ],
       "rep_claims": [],
-      "extra_tools": []
+      "extra_tools": [
+        "whitespace"
+      ]
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-010",
+        "topic": "support",
+        "product_id": "STATS_ARCHIVE",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "They could not find their March usage statement in the portal; support ticket raised."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "support claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-010",
+        "topic": "relationship",
+        "product_id": "WIDGETS",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Widgets performing well on their website."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "relationship claim; not checkable against data",
+      "dated": false
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -1827,6 +1863,458 @@
       "note": null,
       "display": "165 days",
       "citation": "calc:notes.latest_age_days"
+    },
+    "whitespace.ODDS_PRE.score": {
+      "fact_id": "whitespace.ODDS_PRE.score",
+      "value": 0,
+      "unit": "score",
+      "label": "ODDS_PRE: white-space fit score (see method)",
+      "source_rows": [
+        "product:ODDS_PRE"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.ODDS_PRE.score"
+    },
+    "whitespace.ODDS_PRE.segment_fit": {
+      "fact_id": "whitespace.ODDS_PRE.segment_fit",
+      "value": false,
+      "unit": "bool",
+      "label": "ODDS_PRE: typically sold to the Broadcaster segment",
+      "source_rows": [
+        "product:ODDS_PRE"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "no",
+      "citation": "product:ODDS_PRE"
+    },
+    "whitespace.ODDS_PRE.peer_share_pct": {
+      "fact_id": "whitespace.ODDS_PRE.peer_share_pct",
+      "value": 0,
+      "unit": "pct",
+      "label": "ODDS_PRE: share of other Broadcaster clients holding it",
+      "source_rows": [
+        "product:ODDS_PRE",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+0.0%",
+      "citation": "calc:whitespace.ODDS_PRE.peer_share_pct"
+    },
+    "whitespace.ODDS_PRE.peer_count": {
+      "fact_id": "whitespace.ODDS_PRE.peer_count",
+      "value": 0,
+      "unit": "count",
+      "label": "ODDS_PRE: other Broadcaster clients holding it",
+      "source_rows": [
+        "product:ODDS_PRE",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.ODDS_PRE.peer_count"
+    },
+    "whitespace.ODDS_PRE.segment_peers": {
+      "fact_id": "whitespace.ODDS_PRE.segment_peers",
+      "value": 5,
+      "unit": "count",
+      "label": "Other clients in the Broadcaster segment",
+      "source_rows": [
+        "product:ODDS_PRE",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "5",
+      "citation": "calc:whitespace.ODDS_PRE.segment_peers"
+    },
+    "whitespace.ODDS_PRE.list_price_from_eur": {
+      "fact_id": "whitespace.ODDS_PRE.list_price_from_eur",
+      "value": 45000,
+      "unit": "eur",
+      "label": "ODDS_PRE: indicative entry price per year",
+      "source_rows": [
+        "product:ODDS_PRE"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€45,000",
+      "citation": "product:ODDS_PRE"
+    },
+    "whitespace.ODDS_PRE.demand_tickets": {
+      "fact_id": "whitespace.ODDS_PRE.demand_tickets",
+      "value": 0,
+      "unit": "count",
+      "label": "ODDS_PRE: support tickets about it from this client",
+      "source_rows": [
+        "client:C005"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.ODDS_PRE.demand_tickets"
+    },
+    "whitespace.ODDS_LIVE.score": {
+      "fact_id": "whitespace.ODDS_LIVE.score",
+      "value": 2,
+      "unit": "score",
+      "label": "ODDS_LIVE: white-space fit score (see method)",
+      "source_rows": [
+        "product:ODDS_LIVE"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2",
+      "citation": "calc:whitespace.ODDS_LIVE.score"
+    },
+    "whitespace.ODDS_LIVE.segment_fit": {
+      "fact_id": "whitespace.ODDS_LIVE.segment_fit",
+      "value": false,
+      "unit": "bool",
+      "label": "ODDS_LIVE: typically sold to the Broadcaster segment",
+      "source_rows": [
+        "product:ODDS_LIVE"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "no",
+      "citation": "product:ODDS_LIVE"
+    },
+    "whitespace.ODDS_LIVE.peer_share_pct": {
+      "fact_id": "whitespace.ODDS_LIVE.peer_share_pct",
+      "value": 0,
+      "unit": "pct",
+      "label": "ODDS_LIVE: share of other Broadcaster clients holding it",
+      "source_rows": [
+        "product:ODDS_LIVE",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+0.0%",
+      "citation": "calc:whitespace.ODDS_LIVE.peer_share_pct"
+    },
+    "whitespace.ODDS_LIVE.peer_count": {
+      "fact_id": "whitespace.ODDS_LIVE.peer_count",
+      "value": 0,
+      "unit": "count",
+      "label": "ODDS_LIVE: other Broadcaster clients holding it",
+      "source_rows": [
+        "product:ODDS_LIVE",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.ODDS_LIVE.peer_count"
+    },
+    "whitespace.ODDS_LIVE.segment_peers": {
+      "fact_id": "whitespace.ODDS_LIVE.segment_peers",
+      "value": 5,
+      "unit": "count",
+      "label": "Other clients in the Broadcaster segment",
+      "source_rows": [
+        "product:ODDS_LIVE",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "5",
+      "citation": "calc:whitespace.ODDS_LIVE.segment_peers"
+    },
+    "whitespace.ODDS_LIVE.list_price_from_eur": {
+      "fact_id": "whitespace.ODDS_LIVE.list_price_from_eur",
+      "value": 75000,
+      "unit": "eur",
+      "label": "ODDS_LIVE: indicative entry price per year",
+      "source_rows": [
+        "product:ODDS_LIVE"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€75,000",
+      "citation": "product:ODDS_LIVE"
+    },
+    "whitespace.ODDS_LIVE.demand_tickets": {
+      "fact_id": "whitespace.ODDS_LIVE.demand_tickets",
+      "value": 0,
+      "unit": "count",
+      "label": "ODDS_LIVE: support tickets about it from this client",
+      "source_rows": [
+        "client:C005"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.ODDS_LIVE.demand_tickets"
+    },
+    "whitespace.FAN_INSIGHTS.score": {
+      "fact_id": "whitespace.FAN_INSIGHTS.score",
+      "value": 4.8,
+      "unit": "score",
+      "label": "FAN_INSIGHTS: white-space fit score (see method)",
+      "source_rows": [
+        "product:FAN_INSIGHTS"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "4.8",
+      "citation": "calc:whitespace.FAN_INSIGHTS.score"
+    },
+    "whitespace.FAN_INSIGHTS.segment_fit": {
+      "fact_id": "whitespace.FAN_INSIGHTS.segment_fit",
+      "value": true,
+      "unit": "bool",
+      "label": "FAN_INSIGHTS: typically sold to the Broadcaster segment",
+      "source_rows": [
+        "product:FAN_INSIGHTS"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "yes",
+      "citation": "product:FAN_INSIGHTS"
+    },
+    "whitespace.FAN_INSIGHTS.peer_share_pct": {
+      "fact_id": "whitespace.FAN_INSIGHTS.peer_share_pct",
+      "value": 40,
+      "unit": "pct",
+      "label": "FAN_INSIGHTS: share of other Broadcaster clients holding it",
+      "source_rows": [
+        "product:FAN_INSIGHTS",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+40.0%",
+      "citation": "calc:whitespace.FAN_INSIGHTS.peer_share_pct"
+    },
+    "whitespace.FAN_INSIGHTS.peer_count": {
+      "fact_id": "whitespace.FAN_INSIGHTS.peer_count",
+      "value": 2,
+      "unit": "count",
+      "label": "FAN_INSIGHTS: other Broadcaster clients holding it",
+      "source_rows": [
+        "product:FAN_INSIGHTS",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2",
+      "citation": "calc:whitespace.FAN_INSIGHTS.peer_count"
+    },
+    "whitespace.FAN_INSIGHTS.segment_peers": {
+      "fact_id": "whitespace.FAN_INSIGHTS.segment_peers",
+      "value": 5,
+      "unit": "count",
+      "label": "Other clients in the Broadcaster segment",
+      "source_rows": [
+        "product:FAN_INSIGHTS",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "5",
+      "citation": "calc:whitespace.FAN_INSIGHTS.segment_peers"
+    },
+    "whitespace.FAN_INSIGHTS.list_price_from_eur": {
+      "fact_id": "whitespace.FAN_INSIGHTS.list_price_from_eur",
+      "value": 17500,
+      "unit": "eur",
+      "label": "FAN_INSIGHTS: indicative entry price per year",
+      "source_rows": [
+        "product:FAN_INSIGHTS"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€17,500",
+      "citation": "product:FAN_INSIGHTS"
+    },
+    "whitespace.FAN_INSIGHTS.demand_tickets": {
+      "fact_id": "whitespace.FAN_INSIGHTS.demand_tickets",
+      "value": 0,
+      "unit": "count",
+      "label": "FAN_INSIGHTS: support tickets about it from this client",
+      "source_rows": [
+        "client:C005"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.FAN_INSIGHTS.demand_tickets"
+    },
+    "whitespace.INTEGRITY.score": {
+      "fact_id": "whitespace.INTEGRITY.score",
+      "value": 0,
+      "unit": "score",
+      "label": "INTEGRITY: white-space fit score (see method)",
+      "source_rows": [
+        "product:INTEGRITY"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.INTEGRITY.score"
+    },
+    "whitespace.INTEGRITY.segment_fit": {
+      "fact_id": "whitespace.INTEGRITY.segment_fit",
+      "value": false,
+      "unit": "bool",
+      "label": "INTEGRITY: typically sold to the Broadcaster segment",
+      "source_rows": [
+        "product:INTEGRITY"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "no",
+      "citation": "product:INTEGRITY"
+    },
+    "whitespace.INTEGRITY.peer_share_pct": {
+      "fact_id": "whitespace.INTEGRITY.peer_share_pct",
+      "value": 0,
+      "unit": "pct",
+      "label": "INTEGRITY: share of other Broadcaster clients holding it",
+      "source_rows": [
+        "product:INTEGRITY",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+0.0%",
+      "citation": "calc:whitespace.INTEGRITY.peer_share_pct"
+    },
+    "whitespace.INTEGRITY.peer_count": {
+      "fact_id": "whitespace.INTEGRITY.peer_count",
+      "value": 0,
+      "unit": "count",
+      "label": "INTEGRITY: other Broadcaster clients holding it",
+      "source_rows": [
+        "product:INTEGRITY",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.INTEGRITY.peer_count"
+    },
+    "whitespace.INTEGRITY.segment_peers": {
+      "fact_id": "whitespace.INTEGRITY.segment_peers",
+      "value": 5,
+      "unit": "count",
+      "label": "Other clients in the Broadcaster segment",
+      "source_rows": [
+        "product:INTEGRITY",
+        "client:C002",
+        "client:C008",
+        "client:C013",
+        "client:C020",
+        "client:C021"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "5",
+      "citation": "calc:whitespace.INTEGRITY.segment_peers"
+    },
+    "whitespace.INTEGRITY.list_price_from_eur": {
+      "fact_id": "whitespace.INTEGRITY.list_price_from_eur",
+      "value": 25000,
+      "unit": "eur",
+      "label": "INTEGRITY: indicative entry price per year",
+      "source_rows": [
+        "product:INTEGRITY"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€25,000",
+      "citation": "product:INTEGRITY"
+    },
+    "whitespace.INTEGRITY.demand_tickets": {
+      "fact_id": "whitespace.INTEGRITY.demand_tickets",
+      "value": 0,
+      "unit": "count",
+      "label": "INTEGRITY: support tickets about it from this client",
+      "source_rows": [
+        "client:C005"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:whitespace.INTEGRITY.demand_tickets"
     }
   },
   "issues": [
@@ -2754,13 +3242,113 @@
       "rows_used": [
         "note:N-010"
       ]
+    },
+    "whitespace": {
+      "tool": "whitespace",
+      "client_id": "C005",
+      "ok": true,
+      "error": null,
+      "data": {
+        "segment": "Broadcaster",
+        "held_products": [
+          "LIVE_DATA",
+          "STATS_ARCHIVE",
+          "STREAM",
+          "WIDGETS"
+        ],
+        "candidates": [
+          {
+            "product_id": "FAN_INSIGHTS",
+            "product_name": "Fan Engagement Analytics",
+            "score": 4.8,
+            "segment_fit": true,
+            "peer_share_pct": 40,
+            "related_held_products": [
+              "STREAM",
+              "WIDGETS"
+            ],
+            "prerequisites": [],
+            "prerequisites_missing": [],
+            "demand_tickets": [],
+            "open_opps": [],
+            "lost_opps": [],
+            "cite": "product:FAN_INSIGHTS"
+          },
+          {
+            "product_id": "ODDS_LIVE",
+            "product_name": "In-play Odds Feed",
+            "score": 2,
+            "segment_fit": false,
+            "peer_share_pct": 0,
+            "related_held_products": [
+              "LIVE_DATA",
+              "STREAM"
+            ],
+            "prerequisites": [
+              "LIVE_DATA"
+            ],
+            "prerequisites_missing": [],
+            "demand_tickets": [],
+            "open_opps": [],
+            "lost_opps": [],
+            "cite": "product:ODDS_LIVE"
+          },
+          {
+            "product_id": "ODDS_PRE",
+            "product_name": "Pre-match Odds Feed",
+            "score": 0,
+            "segment_fit": false,
+            "peer_share_pct": 0,
+            "related_held_products": [],
+            "prerequisites": [],
+            "prerequisites_missing": [],
+            "demand_tickets": [],
+            "open_opps": [],
+            "lost_opps": [],
+            "cite": "product:ODDS_PRE"
+          },
+          {
+            "product_id": "INTEGRITY",
+            "product_name": "Integrity Monitoring",
+            "score": 0,
+            "segment_fit": false,
+            "peer_share_pct": 0,
+            "related_held_products": [],
+            "prerequisites": [],
+            "prerequisites_missing": [],
+            "demand_tickets": [],
+            "open_opps": [],
+            "lost_opps": [],
+            "cite": "product:INTEGRITY"
+          }
+        ],
+        "method": "(transparent, additive; documented so a rep can see why something ranks high):\n  +2   product is typically sold to the client's segment\n  +2 x share of segment peers that hold it (0..1)\n  +1   per held product it is \"often bought with\" (either direction)\n  +2   per demand signal (support ticket about it, open opportunity for it)\n  -2   prerequisite product not held\n  -1   an opportunity for it was lost in the last 12 months"
+      },
+      "rows_used": [
+        "product:FAN_INSIGHTS",
+        "product:ODDS_LIVE",
+        "product:ODDS_PRE",
+        "product:INTEGRITY"
+      ]
     }
   },
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Renewal risk is low. The notice deadline ({{contract.notice_deadline}}) has passed, the contract ({{contract.id}}) auto-renews at its {{contract.end_date}} end date at {{contract.arr_eur}} ARR, and we hold no record of notice being given.",
+        "cites": [
+          "contracts:K-0008"
+        ]
+      },
+      {
+        "text": "The main commercial pressure is WIDGETS. It is at {{usage.WIDGETS.utilisation_recent}} of included volume and went above it in {{usage.WIDGETS.months_over_included_12m}} months over the last year, with about {{usage.WIDGETS.est_overage_eur_12m}} of estimated overage. Expect capacity questions and go in with an upsell or true-up offer, not a surprise invoice.",
         "cites": []
+      },
+      {
+        "text": "Nothing in the notes is contradicted by the data, but the only meeting note is {{notes.latest_age_days}} old and its claims cannot be checked, so treat them as unverified.",
+        "cites": [
+          "note:N-010"
+        ]
       }
     ],
     "sections": [
@@ -2768,15 +3356,25 @@
         "title": "Where things stand",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
-            "cites": []
+            "text": "The current contract runs to {{contract.end_date}} at {{contract.arr_eur}} ARR, and ARR moved {{contract.arr_change_pct_last_renewal}} at the last renewal.",
+            "cites": [
+              "contracts:K-0008"
+            ]
           },
           {
-            "text": "Figure: {{contract.end_date}}.",
-            "cites": []
+            "text": "The notice deadline was {{contract.notice_deadline}}, with a notice period of {{contract.notice_period_days}}. It has passed, so the contract renews unless notice was already given outside our records.",
+            "cites": [
+              "contracts:K-0008"
+            ]
           },
           {
-            "text": "Figure: {{contract.days_to_notice_deadline}}.",
+            "text": "Auto-renewal applies: {{contract.auto_renew}}. The contract ends in {{contract.days_to_end}}.",
+            "cites": [
+              "contracts:K-0008"
+            ]
+          },
+          {
+            "text": "Drafted but unsigned contracts: {{contract.pending_count}}. Open opportunities: {{opp.open_count}}. No renewal paperwork or upsell is in flight on file.",
             "cites": []
           }
         ]
@@ -2785,16 +3383,28 @@
         "title": "Usage and support",
         "bullets": [
           {
-            "text": "Figure: {{usage.LIVE_DATA.yoy_pct}}.",
+            "text": "Core lines are growing. The live data feed is up {{usage.LIVE_DATA.yoy_pct}} year on year at {{usage.LIVE_DATA.utilisation_recent}} of included volume, and streaming is up {{usage.STREAM.yoy_pct}} at {{usage.STREAM.utilisation_recent}}.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.LIVE_DATA.utilisation_recent}}.",
+            "text": "WIDGETS is up {{usage.WIDGETS.yoy_pct}} year on year but sits at {{usage.WIDGETS.utilisation_recent}} of included volume, and it is the line most likely to raise questions. Estimated overage over the last year is {{usage.WIDGETS.est_overage_eur_12m}} at {{contract.line.WIDGETS.overage_rate_eur}} per unit.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.STATS_ARCHIVE.yoy_pct}}.",
+            "text": "Stats Archive is the one product falling, down {{usage.STATS_ARCHIVE.yoy_pct}} year on year, though it sits at {{usage.STATS_ARCHIVE.utilisation_recent}} utilisation. Ask what is behind the drop.",
             "cites": []
+          },
+          {
+            "text": "Usage is unknown, not zero, for {{usage.LIVE_DATA.missing_months}} across all four products. That lines up with the March usage statement the client could not find.",
+            "cites": [
+              "note:N-010"
+            ]
+          },
+          {
+            "text": "No tickets are open ({{support.open_count}}). The highest-priority ticket in the last year was a March live-feed outage, now closed and rated at the top of the scale. Average CSAT is {{support.csat_avg_12m}} across {{support.csat_n_12m}} responses.",
+            "cites": [
+              "ticket:T-0194"
+            ]
           }
         ]
       },
@@ -2802,11 +3412,25 @@
         "title": "What they told us",
         "bullets": [
           {
-            "text": "Figure: {{opp.open_count}}.",
-            "cites": []
+            "text": "The only meeting note is from {{notes.latest_date}}, {{notes.latest_age_days}} ago. Treat everything in it as unverified and possibly out of date.",
+            "cites": [
+              "note:N-010"
+            ]
           },
           {
-            "text": "Figure: {{notes.count}}.",
+            "text": "Notes say the client could not find their March usage statement in the portal and a support ticket was raised. Grace was to chase it. Confirm it was resolved, since March usage is missing from our data.",
+            "cites": [
+              "note:N-010"
+            ]
+          },
+          {
+            "text": "Notes say WIDGETS is performing well on their website. That fits the usage pressure above, but it cannot be checked against the data.",
+            "cites": [
+              "note:N-010"
+            ]
+          },
+          {
+            "text": "Feature requests raised recently: {{support.category.feature_request_recent}}. The request itself is not on file, so ask what the client wanted.",
             "cites": []
           }
         ]
@@ -2815,16 +3439,45 @@
     "check_before_you_go": [],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Confirm internally whether any notice was given on the contract, since the deadline ({{contract.notice_deadline}}) has passed and nothing is on file.",
+        "cites": [
+          "contracts:K-0008"
+        ]
+      },
+      {
+        "text": "Prepare a WIDGETS capacity offer before the {{contract.end_date}} end date. Show {{usage.WIDGETS.utilisation_recent}} utilisation and {{usage.WIDGETS.est_overage_eur_12m}} of overage, and price an uplift against the {{contract.line.WIDGETS.overage_rate_eur}} per-unit rate.",
         "cites": []
+      },
+      {
+        "text": "Ask whether the March usage statement was resolved, since March usage is unknown across all products.",
+        "cites": [
+          "note:N-010"
+        ]
+      },
+      {
+        "text": "Ask what is behind the Stats Archive decline of {{usage.STATS_ARCHIVE.yoy_pct}} year on year.",
+        "cites": []
+      },
+      {
+        "text": "Raise Fan Engagement Analytics as a growth topic. It scores {{whitespace.FAN_INSIGHTS.score}}, is held by {{whitespace.FAN_INSIGHTS.peer_count}} of {{whitespace.FAN_INSIGHTS.segment_peers}} other Broadcaster clients, and starts at {{whitespace.FAN_INSIGHTS.list_price_from_eur}} a year.",
+        "cites": [
+          "product:FAN_INSIGHTS"
+        ]
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+    "summary": "21 statements checked, 21 passed, 0 removed, 1 flagged",
     "removed": [],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s11",
+        "where": "Usage and support",
+        "text": "Usage is unknown, not zero, for {{usage.LIVE_DATA.missing_months}} across all four products. That lines up with the March usage statement the client could not find.",
+        "problem": "The cited missing-months fact covers only LIVE_DATA, so the claim that March is unknown across all four products is not supported by that evidence."
+      }
+    ]
   }
 }

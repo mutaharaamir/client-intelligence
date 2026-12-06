@@ -1,5 +1,5 @@
 {
-  "provider": "fake (fake-deterministic)",
+  "provider": "claude_cli (haiku)",
   "rows": [
     {
       "id": "R1",
@@ -20,28 +20,24 @@
           "detail": []
         },
         "must_cite": {
-          "pass": false,
-          "detail": [
-            "none of ['calc:contract.renewal_opp.vs_current_arr_pct', 'calc:contract.renewal_opp.vs_current_arr_eur', 'opp:O-0001']"
-          ]
+          "pass": true,
+          "detail": []
         },
         "headline": {
-          "pass": false,
-          "detail": [
-            "headline lacks any of ['high']"
-          ]
+          "pass": true,
+          "detail": []
         }
       },
-      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "verification": "23 statements checked, 23 passed, 0 removed, 0 flagged",
       "removed": [],
       "flags": [],
       "totals": {
-        "seconds": 0.08,
+        "seconds": 18.67,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 9567,
-        "output_tokens": 273,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 33818,
+        "output_tokens": 20035,
+        "cost_usd": 0.00232
       },
       "out_dir": "out/R1"
     },
@@ -64,23 +60,27 @@
           "detail": []
         },
         "must_cite": {
-          "pass": false,
-          "detail": [
-            "none of ['calc:contract.renewal_opp.vs_current_arr_pct', 'calc:contract.renewal_opp.vs_current_arr_eur', 'opp:O-0001']",
-            "none of ['note:N-003']"
-          ]
+          "pass": true,
+          "detail": []
         }
       },
-      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "verification": "22 statements checked, 22 passed, 0 removed, 1 flagged",
       "removed": [],
-      "flags": [],
+      "flags": [
+        {
+          "id": "s12",
+          "where": "Usage vs contract",
+          "text": "Live streaming is under-used at {{usage.STREAM.utilisation_recent}} and {{usage.STREAM.yoy_pct}} against last year, with no overage, so it is also a downsell option.",
+          "problem": "The statement says live streaming has no overage, but the cited facts cover only utilisation and year-on-year change, with no overage figure."
+        }
+      ],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 18.12,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 9569,
-        "output_tokens": 275,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 32367,
+        "output_tokens": 16035,
+        "cost_usd": 0.00211
       },
       "out_dir": "out/C001-renewal"
     },
@@ -103,24 +103,66 @@
           "detail": []
         },
         "must_cite": {
-          "pass": false,
-          "detail": [
-            "none of ['calc:usage.STREAM.yoy_pct']",
-            "none of ['note:N-006']",
-            "none of ['calc:contract.renewal_opp.amount_eur', 'calc:contract.renewal_opp.vs_current_arr_pct', 'opp:O-0003']"
-          ]
+          "pass": true,
+          "detail": []
         }
       },
-      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
-      "removed": [],
-      "flags": [],
+      "verification": "25 statements checked, 23 passed, 2 removed, 5 flagged",
+      "removed": [
+        {
+          "where": "Where things stand",
+          "text": "Without a signed renewal the contract simply ends at term end, since there is no auto-renewal and the notice window has closed.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Usage and support",
+          "text": "Service is healthy. Tickets are {{support.tickets_change_pct}} on the window before, {{support.open_count}} tickets are open, and average satisfaction over the last year is {{support.csat_avg_12m}}, against {{support.csat_avg_previous}} in the previous 90 days.",
+          "reasons": [
+            "number(s) not from a fact: 90"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s8",
+          "where": "Usage and support",
+          "text": "STREAM is the only line that went over its included volume in the last year ({{usage.STREAM.months_over_included_12m}} month, estimated overage {{usage.STREAM.est_overage_eur_12m}}), so expect a cost question.",
+          "problem": "The evidence covers only STREAM's overage; it shows nothing about the other lines, so calling STREAM the only line over included volume is unsupported."
+        },
+        {
+          "id": "s10",
+          "where": "Usage and support",
+          "text": "Two closed incidents could come up: streaming buffering on second-division matches, which scored lower on satisfaction, and a feed outage on the stats archive.",
+          "problem": "The cited ticket records describe the buffering and outage incidents but contain no satisfaction data, so the claim that buffering scored lower on satisfaction is unsupported."
+        },
+        {
+          "id": "s13",
+          "where": "What they told us",
+          "text": "The notes say the league values integrity alerts. Integrity usage is {{usage.INTEGRITY.yoy_pct}} year on year at {{usage.INTEGRITY.utilisation_recent}} utilisation, which is steady but does not show growth.",
+          "problem": "INTEGRITY's +3.0% year-on-year change is positive growth, so saying it does not show growth misstates the cited figure."
+        },
+        {
+          "id": "s15",
+          "where": "What they told us",
+          "text": "Our commitment from the lunch is for Tomas to send the renewal paperwork. Nothing is drafted yet, with {{contract.pending_count}} contracts drafted but unsigned.",
+          "problem": "The cited count is only contracts drafted but not signed (0), which does not establish that nothing has been drafted at all."
+        },
+        {
+          "id": "s20",
+          "where": "Recommended next steps",
+          "text": "Get the renewal paperwork moving now. The lunch note assigns it to Tomas, and nothing is drafted yet ({{contract.pending_count}} pending).",
+          "problem": "The cited count is only contracts drafted but not signed (0), which does not establish that nothing has been drafted at all."
+        }
+      ],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 17.33,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 8458,
-        "output_tokens": 257,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 30425,
+        "output_tokens": 18078,
+        "cost_usd": 0.00198
       },
       "out_dir": "out/R3"
     },
@@ -143,22 +185,35 @@
           "detail": []
         },
         "must_cite": {
-          "pass": false,
-          "detail": [
-            "none of ['calc:contract.renewal_opp.vs_current_arr_pct', 'calc:contract.renewal_opp.amount_eur', 'opp:O-0003']"
-          ]
+          "pass": true,
+          "detail": []
         }
       },
-      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
-      "removed": [],
+      "verification": "22 statements checked, 20 passed, 2 removed, 0 flagged",
+      "removed": [
+        {
+          "where": "Recommended next steps",
+          "text": "Anchor the uplift on INTEGRITY and FAN_INSIGHTS, where usage is growing and utilisation is high, and frame the increase around that growth.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Renewal position",
+          "text": "The notice deadline has passed and the contract does not auto-renew, so a signed renewal is the only way to continue beyond the end date.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
       "flags": [],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 17.37,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 8559,
-        "output_tokens": 276,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 29010,
+        "output_tokens": 14327,
+        "cost_usd": 0.00197
       },
       "out_dir": "out/C003-renewal"
     },
@@ -189,16 +244,23 @@
           "detail": []
         }
       },
-      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "verification": "19 statements checked, 19 passed, 0 removed, 1 flagged",
       "removed": [],
-      "flags": [],
+      "flags": [
+        {
+          "id": "s8",
+          "where": "Usage vs contract",
+          "text": "Utilisation of included volume is {{usage.LIVE_DATA.utilisation_recent}} for LIVE_DATA, and the same on the other two lines, because no signed contract line covers these months. The uplift is therefore justified by growth, not by a measured share of entitlement.",
+          "problem": "The evidence shows utilisation as unknown only for LIVE_DATA and only for some months, so the claim that it is unknown on the other two lines and for these months generally is not supported."
+        }
+      ],
       "totals": {
-        "seconds": 0.02,
+        "seconds": 14.36,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 6735,
-        "output_tokens": 260,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 25402,
+        "output_tokens": 14615,
+        "cost_usd": 0.00152
       },
       "out_dir": "out/C007-renewal"
     },
@@ -225,16 +287,31 @@
           "detail": []
         }
       },
-      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
-      "removed": [],
-      "flags": [],
+      "verification": "22 statements checked, 21 passed, 1 removed, 1 flagged",
+      "removed": [
+        {
+          "where": "Risk assessment",
+          "text": "No competitor mentions or open tickets appear in the record, so there is no evidence of a competing move. The risk rests on the commercial timeline.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s16",
+          "where": "Support & relationship",
+          "text": "The one recent ticket closed in {{support.avg_resolution_days_recent}}, so service issues are not the source of the lapse.",
+          "problem": "The claim that service issues are not the source of the lapse rests on a single recent ticket's resolution time, which does not establish that service was not a factor."
+        }
+      ],
       "totals": {
-        "seconds": 0.02,
+        "seconds": 15.75,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 6696,
-        "output_tokens": 259,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 24353,
+        "output_tokens": 11759,
+        "cost_usd": 0.00163
       },
       "out_dir": "out/C007-at_risk"
     },
@@ -257,22 +334,33 @@
           "detail": []
         },
         "must_cite": {
-          "pass": false,
-          "detail": [
-            "none of ['calc:contract.renewal_opp.amount_eur', 'calc:contract.renewal_opp.vs_current_arr_pct', 'opp:O-0010']"
-          ]
+          "pass": true,
+          "detail": []
         }
       },
-      "verification": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+      "verification": "24 statements checked, 24 passed, 0 removed, 2 flagged",
       "removed": [],
-      "flags": [],
+      "flags": [
+        {
+          "id": "s14",
+          "where": "Relationship & support",
+          "text": "The STREAM ticket on a score correction not propagating is closed, with an average close of {{support.avg_resolution_days_recent}}. Confirm the fix has held before the proposal goes out.",
+          "problem": "The 6-day figure is the average close time across all tickets opened in the last 90 days, not the close time of the STREAM ticket T-0262, but the sentence attributes it to that ticket."
+        },
+        {
+          "id": "s17",
+          "where": "Relationship & support",
+          "text": "Notes say the client wants the women's competition added to the renewal scope. This is the only meeting note on record, and it is {{notes.latest_age_days}} old.",
+          "problem": "The evidence gives only the age of the most recent note and does not show that it is the only meeting note on record."
+        }
+      ],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 18.36,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 8353,
-        "output_tokens": 276,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 29176,
+        "output_tokens": 15867,
+        "cost_usd": 0.00201
       },
       "out_dir": "out/R4"
     },
@@ -303,16 +391,23 @@
           "detail": []
         }
       },
-      "verification": "10 statements checked, 10 passed, 0 removed, 0 flagged",
+      "verification": "21 statements checked, 21 passed, 0 removed, 1 flagged",
       "removed": [],
-      "flags": [],
+      "flags": [
+        {
+          "id": "s11",
+          "where": "Usage and support",
+          "text": "Usage is unknown, not zero, for {{usage.LIVE_DATA.missing_months}} across all four products. That lines up with the March usage statement the client could not find.",
+          "problem": "The cited missing-months fact covers only LIVE_DATA, so the claim that March is unknown across all four products is not supported by that evidence."
+        }
+      ],
       "totals": {
-        "seconds": 0.03,
+        "seconds": 20.12,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 8109,
-        "output_tokens": 256,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 30464,
+        "output_tokens": 17502,
+        "cost_usd": 0.00232
       },
       "out_dir": "out/C005-meeting_prep"
     },
@@ -339,16 +434,49 @@
           "detail": []
         }
       },
-      "verification": "7 statements checked, 7 passed, 0 removed, 0 flagged",
-      "removed": [],
-      "flags": [],
+      "verification": "23 statements checked, 22 passed, 1 removed, 4 flagged",
+      "removed": [
+        {
+          "where": "Growth signals in usage",
+          "text": "There is no volume upsell case yet. Usage has not exceeded the included volume in any month of the last year.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s2",
+          "where": "Headline",
+          "text": "Do not pitch a higher LIVE_DATA tier on usage grounds: usage has stayed within included volume, with {{usage.LIVE_DATA.months_over_included_12m}} months above the limit and {{usage.LIVE_DATA.est_overage_eur_12m}} in estimated overage over the last year.",
+          "problem": "The evidence shows 0 months over included volume, but included volume is unknown for some months and only 2 months of usage data exist, so 'stayed within included volume over the last year' is overstated."
+        },
+        {
+          "id": "s4",
+          "where": "Growth signals in usage",
+          "text": "Overage is not a lever. The overage rate is {{contract.line.LIVE_DATA.overage_rate_eur}} per unit, but nothing has been billed.",
+          "problem": "The evidence shows an estimated overage of \u20ac0 and a rate, not billing records, so 'nothing has been billed' is not supported."
+        },
+        {
+          "id": "s8",
+          "where": "New products (white space)",
+          "text": "Peer evidence is strong. {{whitespace.WIDGETS.peer_count}} of {{whitespace.WIDGETS.segment_peers}} segment peers hold it, and it is often bought alongside LIVE_DATA, which this client already holds.",
+          "problem": "The cited evidence gives only peer counts and a product name; the claim that WIDGETS is often bought alongside LIVE_DATA is not in the evidence."
+        },
+        {
+          "id": "s11",
+          "where": "New products (white space)",
+          "text": "ODDS_LIVE is not a lead. It scores {{whitespace.ODDS_LIVE.score}} and is not typically sold to this segment, even though its prerequisite, LIVE_DATA, is already held.",
+          "problem": "The cited evidence contains no prerequisite information, so the statement that LIVE_DATA is ODDS_LIVE's prerequisite is unsupported."
+        }
+      ],
       "totals": {
-        "seconds": 0.04,
+        "seconds": 19.02,
         "llm_calls": 3,
-        "llm_calls_cached": 0,
-        "input_tokens": 7433,
-        "output_tokens": 210,
-        "cost_usd": null
+        "llm_calls_cached": 2,
+        "input_tokens": 24044,
+        "output_tokens": 13220,
+        "cost_usd": 0.00196
       },
       "out_dir": "out/C004-upsell"
     },
@@ -371,22 +499,45 @@
           "detail": []
         },
         "must_cite": {
-          "pass": false,
-          "detail": [
-            "none of ['calc:usage.STREAM.utilisation_recent', 'calc:usage.STREAM.est_overage_eur_12m', 'calc:usage.STREAM.months_over_included_12m']"
-          ]
+          "pass": true,
+          "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "21 statements checked, 21 passed, 0 removed, 4 flagged",
       "removed": [],
-      "flags": [],
+      "flags": [
+        {
+          "id": "s6",
+          "where": "Growth signals in usage",
+          "text": "LIVE_DATA and STATS_ARCHIVE are not paying overage. Their utilisation is {{usage.LIVE_DATA.utilisation_recent}} and {{usage.STATS_ARCHIVE.utilisation_recent}}, with year-on-year changes of {{usage.LIVE_DATA.yoy_pct}} and {{usage.STATS_ARCHIVE.yoy_pct}}. STATS_ARCHIVE has the least headroom of the three.",
+          "problem": "Calling STATS_ARCHIVE the least headroom 'of the three' conflicts with STREAM's 133% utilisation, which leaves negative headroom; the cited figures only compare it against LIVE_DATA."
+        },
+        {
+          "id": "s7",
+          "where": "Growth signals in usage",
+          "text": "Notes say the customer worries about streaming overage bills, wants predictable costs, and asked about a larger streaming allowance. The data supports this concern. The note is dated.",
+          "problem": "The note records Jonas's action to look at a larger allowance; it does not say the customer asked about one."
+        },
+        {
+          "id": "s10",
+          "where": "New products (white space)",
+          "text": "WIDGETS relates to all three products they already hold, so it extends their current stack rather than requiring a new platform.",
+          "problem": "The cited product record only names WIDGETS and gives no evidence that it relates to the three products the customer already holds."
+        },
+        {
+          "id": "s11",
+          "where": "New products (white space)",
+          "text": "ODDS_LIVE is a weaker second option, with score {{whitespace.ODDS_LIVE.score}}, no Broadcaster fit and no peer adoption. Its prerequisite is already held, and the entry price is from {{whitespace.ODDS_LIVE.list_price_from_eur}} per year.",
+          "problem": "The cited evidence gives only the score and price, so the claims of no Broadcaster fit, no peer adoption and an already-held prerequisite are unsupported."
+        }
+      ],
       "totals": {
-        "seconds": 0.05,
+        "seconds": 22.96,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 9942,
-        "output_tokens": 250,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 32554,
+        "output_tokens": 20286,
+        "cost_usd": 0.00259
       },
       "out_dir": "out/R2"
     },
@@ -413,16 +564,47 @@
           "detail": []
         }
       },
-      "verification": "9 statements checked, 9 passed, 0 removed, 0 flagged",
+      "verification": "22 statements checked, 22 passed, 0 removed, 5 flagged",
       "removed": [],
-      "flags": [],
+      "flags": [
+        {
+          "id": "s6",
+          "where": "Growth signals in usage",
+          "text": "ODDS_PRE is at {{usage.ODDS_PRE.utilisation_recent}} of allowance, growing {{usage.ODDS_PRE.yoy_pct}}, with about {{usage.ODDS_PRE.est_overage_eur_12m}} of overage. Integrity Monitoring ({{usage.INTEGRITY.utilisation_recent}}) and Live Match Data Feed ({{usage.LIVE_DATA.utilisation_recent}}) are near allowance with small overage, so they are secondary.",
+          "problem": "Says Live Match Data Feed and Integrity Monitoring have small overage, but the cited evidence gives no overage figure for either, and LIVE_DATA is at 94%, under allowance."
+        },
+        {
+          "id": "s7",
+          "where": "Growth signals in usage",
+          "text": "Growth is positive across every held product, from {{usage.WIDGETS.yoy_pct}} to {{usage.ODDS_LIVE.yoy_pct}} year on year. The meeting note's claim of growth across all markets matches the data.",
+          "problem": "Claims growth across every held product, but only WIDGETS and ODDS_LIVE are shown; it also presents the meeting note's market-level claim as matching product-level growth data."
+        },
+        {
+          "id": "s9",
+          "where": "New products (white space)",
+          "text": "It pairs with products already held: it is often bought alongside ODDS_LIVE and WIDGETS, no prerequisite is missing, and no sale of it has been lost in the last year.",
+          "problem": "States pairing with ODDS_LIVE and WIDGETS, no missing prerequisite, and no lost sale as data, but the cited product record contains only the product name and no facts back these claims."
+        },
+        {
+          "id": "s12",
+          "where": "New products (white space)",
+          "text": "Other candidates are weak. Historical Stats Archive and Fan Engagement Analytics score {{whitespace.STATS_ARCHIVE.score}} and {{whitespace.FAN_INSIGHTS.score}}, are not typically sold to Sportsbook clients, and no peer holds either.",
+          "problem": "Says no peer holds either product, but the cited evidence has no peer-holding data for STATS_ARCHIVE or FAN_INSIGHTS."
+        },
+        {
+          "id": "s16",
+          "where": "Pipeline & blockers",
+          "text": "Satisfaction evidence is thin. Average satisfaction is {{support.csat_avg_12m}} from {{support.csat_n_12m}} responses over the last year, with no responses in the recent window.",
+          "problem": "Says there are no responses in the recent window, but the cited evidence only covers the 12-month CSAT figures and says nothing about the recent window."
+        }
+      ],
       "totals": {
-        "seconds": 0.06,
+        "seconds": 23.22,
         "llm_calls": 4,
-        "llm_calls_cached": 0,
-        "input_tokens": 10414,
-        "output_tokens": 250,
-        "cost_usd": null
+        "llm_calls_cached": 3,
+        "input_tokens": 34690,
+        "output_tokens": 20959,
+        "cost_usd": 0.00271
       },
       "out_dir": "out/R5"
     }

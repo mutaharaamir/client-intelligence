@@ -21,7 +21,7 @@ from .extractor import extract_claims
 from .facts import FactTable
 from .llm import LLM
 from .loader import load
-from .models import ToolResult
+from .models import Draft, ToolResult
 from .planner import llm_plan, static_plan
 from .render import build_row_text, conflict_bullets, render_markdown, render_value
 from .tools import resolve_client, run_tool
@@ -98,7 +98,7 @@ def run(
             claims, responses, warnings = extract_claims(llm, notes, data)
             tr.llm(st, responses)
             st.info.update({"claims": len(claims), "warnings": warnings})
-            return claims
+            return claims, notes
 
     with tr.stage("parallel_tools_and_extractor") as s, ThreadPoolExecutor(max_workers=8) as pool:
         futs = [pool.submit(tool_job, n) for n in sp["required_tools"]]
@@ -106,7 +106,10 @@ def run(
         for f in futs:
             name, r = f.result()
             results[name] = r
-        note_claims = fx.result()
+        note_claims, notes_result = fx.result()
+        # The extractor always reads the notes, so their rows must always be citable evidence, even for
+        # triggers where meeting_notes is not a required tool (found on the first real-model run: upsell).
+        results.setdefault("meeting_notes", notes_result)
         s.info["tools"] = list(results)
 
     facts = FactTable.build(list(results.values()))
@@ -143,14 +146,19 @@ def run(
     with tr.stage("llm:writer") as s:
         draft, responses = write_draft(llm, sp, plan, facts, results, checks, rep_context)
         tr.llm(s, responses)
-        added = conflict_bullets(draft, checks)
-        draft.check_before_you_go += added
-        s.info["conflict_bullets_added_by_code"] = len(added)
 
     row_text = build_row_text(results, rep_context)
     with tr.stage("verify:deterministic") as s:
         clean, report = verify(draft, facts, row_text, sp["trigger_sections"])
-        s.info.update({"summary": report.summary()})
+        # Fallback AFTER verification: any contradiction the writer did not raise, or raised in a bullet the
+        # verifier removed, gets a templated bullet. These go through the same checks.
+        added = conflict_bullets(clean, checks)
+        if added:
+            extra, extra_rep = verify(Draft(check_before_you_go=added), facts, row_text, [])
+            clean.check_before_you_go += extra.check_before_you_go
+            report.checked += extra_rep.checked
+            report.removed += extra_rep.removed
+        s.info.update({"summary": report.summary(), "conflict_bullets_added_by_code": len(added)})
 
     if semantic:
         with tr.stage("llm:semantic_verifier") as s:

@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .config import prompt
+from .config import AS_OF, prompt
 from .facts import FactTable
 from .llm import LLM, complete_json
 from .models import Bullet, Draft
@@ -61,6 +61,18 @@ class VerificationReport:
 def bullet_citations(b: Bullet, facts: FactTable) -> list[str]:
     cites = [facts.facts[p].citation for p in PLACEHOLDER.findall(b.text) if p in facts.facts]
     return list(dict.fromkeys(cites + b.cites))
+
+
+def normalise_cites(b: Bullet, facts: FactTable) -> Bullet:
+    """Format repair only: models sometimes cite a fact as `usage.X.yoy_pct`, `{{usage.X.yoy_pct}}` or
+    `[calc:usage.X.yoy_pct]`. If the id is a real fact, rewrite it to that fact's citation. Anything else is
+    left as written, so a made-up citation still fails the check."""
+    out = []
+    for c in b.cites:
+        c2 = c.strip().strip("[]{} ")
+        fid = c2.removeprefix("calc:")
+        out.append(facts.facts[fid].citation if fid in facts.facts else c2)
+    return b.model_copy(update={"cites": list(dict.fromkeys(out))})
 
 
 def check_bullet(
@@ -110,6 +122,7 @@ def verify(
     def filt(where: str, bullets: list[Bullet]) -> list[Bullet]:
         kept = []
         for b in bullets:
+            b = normalise_cites(b, facts)
             rep.checked += 1
             reasons = check_bullet(b, facts, row_text, evidence_dates)
             if reasons:
@@ -162,7 +175,11 @@ def semantic_check(
         rep.semantic_ran = True
         return []
     obj, responses = complete_json(
-        llm, "semantic_verifier", prompt("semantic_verifier"), {"statements": statements}, max_tokens=4000
+        llm,
+        "semantic_verifier",
+        prompt("semantic_verifier"),
+        {"as_of": AS_OF.isoformat(), "statements": statements},
+        max_tokens=4000,
     )
     for f in obj.get("flags", []) if isinstance(obj, dict) else []:
         sid = f.get("id")

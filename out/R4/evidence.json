@@ -58,13 +58,65 @@
       ]
     },
     "llm": {
-      "focus": "deterministic offline plan",
-      "lead_findings": [],
+      "focus": "Lead with the notice deadline, which is close and falls before the expected close date, then state that usage does not support an uplift on this renewal: most lines are under-used and falling, with no overage. The briefing should steer toward holding at or near current ARR, or restructuring the lines, and should address the recent data-accuracy and latency tickets before the proposal goes out.",
+      "lead_findings": [
+        "The notice deadline is close and comes before the expected close date, and the contract does not auto-renew, so the rep must confirm what action is needed by the deadline and secure a signed renewal before the contract end date (contract.notice_deadline, contract.days_to_notice_deadline, contract.auto_renew, contract.end_date, opp.O-0010.expected_close_date).",
+        "The proposed uplift is not supported by usage: no line has any overage, and utilisation is well below included volume on INTEGRITY, STATS_ARCHIVE and STREAM, with year-on-year declines on INTEGRITY and STATS_ARCHIVE (contract.renewal_opp.vs_current_arr_pct, usage.INTEGRITY.utilisation_recent, usage.STATS_ARCHIVE.utilisation_recent, usage.STREAM.utilisation_recent, usage.INTEGRITY.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, usage.FAN_INSIGHTS.est_overage_eur_12m).",
+        "INTEGRITY is the main downsell risk: its usage has dropped sharply against the previous window, although that comparison is seasonal and the writer should say so (usage.INTEGRITY.vs_prev_pct, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.utilisation_recent).",
+        "Support activity has risen from zero to several tickets in the last 90 days, including data-accuracy issues, and CSAT is too thin to rely on, so it could derail the renewal if unresolved (support.tickets_recent, support.tickets_previous, support.category.data_accuracy_recent, support.csat_n_12m)."
+      ],
       "rep_claims": [],
       "extra_tools": []
     }
   },
-  "claim_checks": [],
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-012",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "Record summer season for streaming"
+      },
+      "fact_ids": [
+        "usage.STREAM.yoy_pct"
+      ],
+      "verdict": "contradicted",
+      "explanation": "claim says up; year-on-year: STREAM -1.0%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-012",
+        "topic": "usage",
+        "product_id": "FAN_INSIGHTS",
+        "direction": "up",
+        "stated_magnitude_pct": null,
+        "quote": "Record summer season for streaming and fan dashboards"
+      },
+      "fact_ids": [
+        "usage.FAN_INSIGHTS.yoy_pct"
+      ],
+      "verdict": "contradicted",
+      "explanation": "claim says up; year-on-year: FAN_INSIGHTS +2.1%",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-012",
+        "topic": "intent",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Keen to add the new women's competition to the renewal scope."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    }
+  ],
   "facts": {
     "profile.client_name": {
       "fact_id": "profile.client_name",
@@ -2803,7 +2855,17 @@
   "draft_before_verification": {
     "headline": [
       {
-        "text": "Offline run: segment {{profile.segment}}, tier {{profile.tier}}.",
+        "text": "Timing is the immediate risk: there is no auto-renewal, the notice deadline is {{contract.notice_deadline}}, {{contract.days_to_notice_deadline}} away, and the expected close of {{opp.O-0010.expected_close_date}} falls after it.",
+        "cites": [
+          "contracts:K-0019"
+        ]
+      },
+      {
+        "text": "Usage does not support the proposed {{contract.renewal_opp.vs_current_arr_pct}} uplift. No line has any overage, and most lines are under-used. Hold at or near current ARR of {{contract.arr_eur}}, or restructure the included volumes.",
+        "cites": []
+      },
+      {
+        "text": "Before the proposal goes out, resolve the {{support.category.data_accuracy_recent}} data accuracy tickets and {{support.category.latency_recent}} latency ticket from the recent window, and decide how the women's competition add is priced.",
         "cites": []
       }
     ],
@@ -2812,15 +2874,21 @@
         "title": "Renewal position",
         "bullets": [
           {
-            "text": "Figure: {{contract.in_force}}.",
+            "text": "Contract {{contract.id}} is in force at {{contract.arr_eur}} ARR and ends {{contract.end_date}}, {{contract.days_to_end}} away.",
             "cites": []
           },
           {
-            "text": "Figure: {{contract.end_date}}.",
+            "text": "It does not auto-renew and needs {{contract.notice_period_days}} notice, so the notice deadline is {{contract.notice_deadline}}, {{contract.days_to_notice_deadline}} away.",
             "cites": []
           },
           {
-            "text": "Figure: {{contract.days_to_notice_deadline}}.",
+            "text": "The open renewal opportunity is at {{opp.O-0010.amount_eur}} ARR, {{contract.renewal_opp.vs_current_arr_eur}} above current, at {{contract.renewal_opp.stage}} stage. Its expected close is {{opp.O-0010.expected_close_date}}, after the notice deadline.",
+            "cites": [
+              "opp:O-0010"
+            ]
+          },
+          {
+            "text": "The last renewal lifted ARR {{contract.arr_change_pct_last_renewal}}, so a modest step-up has precedent, but usage does not support one now.",
             "cites": []
           }
         ]
@@ -2829,15 +2897,23 @@
         "title": "Usage vs contract",
         "bullets": [
           {
-            "text": "Figure: {{usage.FAN_INSIGHTS.yoy_pct}}.",
+            "text": "No line has any overage. Estimated overage over the last year is {{usage.FAN_INSIGHTS.est_overage_eur_12m}} on FAN_INSIGHTS, {{usage.INTEGRITY.est_overage_eur_12m}} on INTEGRITY, {{usage.STATS_ARCHIVE.est_overage_eur_12m}} on STATS_ARCHIVE and {{usage.STREAM.est_overage_eur_12m}} on STREAM.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.FAN_INSIGHTS.utilisation_recent}}.",
+            "text": "Utilisation of included volume in the recent window is {{usage.INTEGRITY.utilisation_recent}} on INTEGRITY, {{usage.STATS_ARCHIVE.utilisation_recent}} on STATS_ARCHIVE and {{usage.STREAM.utilisation_recent}} on STREAM, against {{usage.FAN_INSIGHTS.utilisation_recent}} on FAN_INSIGHTS.",
             "cites": []
           },
           {
-            "text": "Figure: {{usage.INTEGRITY.yoy_pct}}.",
+            "text": "Year on year, INTEGRITY is {{usage.INTEGRITY.yoy_pct}} and STATS_ARCHIVE {{usage.STATS_ARCHIVE.yoy_pct}}, STREAM is {{usage.STREAM.yoy_pct}}, and FAN_INSIGHTS, the only line up, is {{usage.FAN_INSIGHTS.yoy_pct}}.",
+            "cites": []
+          },
+          {
+            "text": "INTEGRITY is the main downsell risk. Against the previous window it is {{usage.INTEGRITY.vs_prev_pct}}, but that comparison is seasonal, so the year-on-year figure is the firmer guide.",
+            "cites": []
+          },
+          {
+            "text": "Restructuring is more defensible than an uplift. INTEGRITY includes {{contract.line.INTEGRITY.included_units_monthly}} units a month for a fee of {{contract.line.INTEGRITY.annual_fee_eur}}, and its utilisation supports resizing that volume.",
             "cites": []
           }
         ]
@@ -2846,33 +2922,97 @@
         "title": "Relationship & support",
         "bullets": [
           {
-            "text": "Figure: {{support.tickets_recent}}.",
+            "text": "Support volume is {{support.tickets_recent}} tickets in the recent window against {{support.tickets_previous}} in the window before, including {{support.category.data_accuracy_recent}} data accuracy and {{support.category.latency_recent}} latency tickets.",
             "cites": []
           },
           {
-            "text": "Figure: {{support.open_count}}.",
+            "text": "The STREAM ticket on a score correction not propagating is closed, with an average close of {{support.avg_resolution_days_recent}}. Confirm the fix has held before the proposal goes out.",
+            "cites": [
+              "ticket:T-0262"
+            ]
+          },
+          {
+            "text": "No tickets are open ({{support.open_count}}), and none were top-priority in the recent window ({{support.p1_recent}}).",
             "cites": []
           },
           {
-            "text": "Figure: {{support.csat_avg_12m}}.",
+            "text": "Satisfaction data is too thin to rely on: {{support.csat_n_12m}} responses in the last year, averaging {{support.csat_avg_12m}}, and none in the recent window ({{support.csat_n_recent}}).",
             "cites": []
+          },
+          {
+            "text": "Notes say the client wants the women's competition added to the renewal scope. This is the only meeting note on record, and it is {{notes.latest_age_days}} old.",
+            "cites": [
+              "note:N-012"
+            ]
           }
         ]
       }
     ],
-    "check_before_you_go": [],
+    "check_before_you_go": [
+      {
+        "text": "The season review note says the summer was a record for streaming. Year on year, streaming usage is {{usage.STREAM.yoy_pct}}. Is the client referring to a different measure or period?",
+        "cites": [
+          "note:N-012"
+        ]
+      },
+      {
+        "text": "The same note says a record for fan dashboards. Year on year, active dashboard users are {{usage.FAN_INSIGHTS.yoy_pct}}. Confirm this before using it in the proposal.",
+        "cites": [
+          "note:N-012"
+        ]
+      }
+    ],
     "next_steps": [
       {
-        "text": "Confirm the account owner {{profile.account_owner}} has reviewed this.",
+        "text": "Before {{contract.notice_deadline}}, {{contract.days_to_notice_deadline}} away, confirm the client's renewal intent and secure either a signed renewal or an agreed notice position. The expected close of {{opp.O-0010.expected_close_date}} is too late for the deadline.",
+        "cites": [
+          "contracts:K-0019",
+          "opp:O-0010"
+        ]
+      },
+      {
+        "text": "Revise the proposal from {{opp.O-0010.amount_eur}} toward current ARR of {{contract.arr_eur}}, or restructure included volumes on the under-used lines, since no overage supports an uplift.",
+        "cites": [
+          "opp:O-0010"
+        ]
+      },
+      {
+        "text": "Confirm the STREAM data accuracy fix has held and that the recent latency issue is resolved before the proposal goes out.",
+        "cites": [
+          "ticket:T-0262"
+        ]
+      },
+      {
+        "text": "Decide how to handle the women's competition scope. It is in the proposal but has no usage history, so price it as a separate line rather than folding it into the uplift.",
+        "cites": [
+          "opp:O-0010",
+          "note:N-012"
+        ]
+      },
+      {
+        "text": "Ask the client about INTEGRITY's drop before proposing a volume cut, since the previous-window comparison of {{usage.INTEGRITY.vs_prev_pct}} is seasonal and not conclusive.",
         "cites": []
       }
     ],
     "appendix": []
   },
   "verification": {
-    "summary": "11 statements checked, 11 passed, 0 removed, 0 flagged",
+    "summary": "24 statements checked, 24 passed, 0 removed, 2 flagged",
     "removed": [],
     "missing_sections": [],
-    "semantic_flags": []
+    "semantic_flags": [
+      {
+        "id": "s14",
+        "where": "Relationship & support",
+        "text": "The STREAM ticket on a score correction not propagating is closed, with an average close of {{support.avg_resolution_days_recent}}. Confirm the fix has held before the proposal goes out.",
+        "problem": "The 6-day figure is the average close time across all tickets opened in the last 90 days, not the close time of the STREAM ticket T-0262, but the sentence attributes it to that ticket."
+      },
+      {
+        "id": "s17",
+        "where": "Relationship & support",
+        "text": "Notes say the client wants the women's competition added to the renewal scope. This is the only meeting note on record, and it is {{notes.latest_age_days}} old.",
+        "problem": "The evidence gives only the age of the most recent note and does not show that it is the only meeting note on record."
+      }
+    ]
   }
 }
