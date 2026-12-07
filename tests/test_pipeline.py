@@ -83,11 +83,11 @@ def test_contradiction_restored_when_writer_bullet_removed(fake_llm, tmp_path, m
     real_write = orch.write_draft
 
     def broken_writer(*a, **k):
-        draft, resp = real_write(*a, **k)
+        draft, resp, dropped = real_write(*a, **k)
         draft.check_before_you_go = [
             Bullet(text="Streaming is up 99% per the note {{usage.STREAM.yoy_pct}}.", cites=["note:N-006"])
         ]
-        return draft, resp
+        return draft, resp, dropped
 
     claim = Claim(
         source="note:N-006", topic="usage", product_id="STREAM", direction="up", quote="up massively"
@@ -120,6 +120,19 @@ def test_verifier_allows_numbers_quoted_from_cited_note(c001):
         facts, [Bullet(text='Notes say renewal is "around +10%".', cites=[note["cite"]])], row_text
     )
     assert clean.sections[0].bullets, rep.removed
+
+
+def test_verifier_rejects_digits_taken_from_dates_and_ids_in_cited_text(c001):
+    """Regression: a substring match let '3' and '2' through because they occur inside a cited record's
+    dates and ID. Only whole numbers written in the record's text may be repeated."""
+    facts, results = c001
+    k = results["contract_status"].data["contracts"][0]["cite"]
+    row_text = {k: "renewal contract, status expired, 2023-02-01 to 2025-01-31, auto-renew Y, K-0001"}
+    clean, rep = _verify(
+        facts, [Bullet(text="Renewal is 3 months late and worth 2 million.", cites=[k])], row_text
+    )
+    assert not clean.sections[0].bullets
+    assert "3" in rep.removed[0].reasons[0] and "2" in rep.removed[0].reasons[0]
 
 
 def test_verifier_allows_evidence_dates_and_priorities(c001):
@@ -281,3 +294,54 @@ def test_briefing_markers_resolve_through_sources(fake_llm, tmp_path):
     assert not re.search(r"\[(calc|contracts|usage|note|ticket|opp):", body)  # no inline citation ids left
     for s in ev["sources"]:
         assert f"| {s['n']} | `{s['cite']}` |" in sources_md
+
+
+# ---------- writer salvage ----------
+def test_salvage_keeps_valid_bullets_when_one_is_malformed():
+    """Regression (DeepSeek run 3, C005): one malformed bullet used to drop the whole sections list."""
+    from client_intel.writer import salvage_draft
+
+    obj = {
+        "headline": [{"text": "ok {{contract.arr_eur}}"}],
+        "sections": [
+            {"title": "A", "bullets": [{"text": "kept {{contract.arr_eur}}"}, {"cites": ["x"]}]},
+            {"bullets": [{"text": "no title"}]},
+            {
+                "title": "B",
+                "bullets": ["bare string", {"text": "one cite", "cites": "calc:contract.arr_eur"}],
+            },
+        ],
+        "next_steps": [42],
+    }
+    d, dropped = salvage_draft(obj)
+    assert [s.title for s in d.sections] == ["A", "B"]
+    assert [b.text for b in d.sections[0].bullets] == ["kept {{contract.arr_eur}}"]
+    assert d.sections[1].bullets[0].text == "bare string" and d.sections[1].bullets[0].cites == []
+    assert d.sections[1].bullets[1].cites == ["calc:contract.arr_eur"]
+    assert d.headline and not d.next_steps
+    assert len(dropped) == 3  # the text-less bullet, the untitled section, the number in next_steps
+
+
+def test_salvage_passes_valid_reply_through_unchanged():
+    from client_intel.writer import salvage_draft
+
+    obj = {"headline": [{"text": "x", "cites": ["a"]}], "sections": [{"title": "S", "bullets": []}]}
+    d, dropped = salvage_draft(obj)
+    assert d == Draft(**obj) and dropped == []
+
+
+def test_malformed_writer_items_reported_and_raw_reply_traced(fake_llm, tmp_path, monkeypatch):
+    import client_intel.orchestrator as orch
+
+    real_write = orch.write_draft
+
+    def sloppy_writer(*a, **k):
+        draft, resp, _ = real_write(*a, **k)
+        return draft, resp, ["sections, item 2: section without a title {}"]
+
+    monkeypatch.setattr(orch, "write_draft", sloppy_writer)
+    r = run("C001", "renewal", "", llm=fake_llm, out_dir=tmp_path, semantic=False, log=lambda *_: None)
+    assert "malformed writer output" in (r.out_dir / "verification.md").read_text()
+    trace = json.loads((r.out_dir / "trace.json").read_text())
+    writer = next(s for s in trace["stages"] if s["name"] == "llm:writer")
+    assert writer["llm_calls"][0]["reply"]

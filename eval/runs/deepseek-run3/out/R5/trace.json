@@ -1,0 +1,353 @@
+{
+  "totals": {
+    "seconds": 12.63,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 21469,
+    "output_tokens": 2693,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.275,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.275,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "C009",
+        "status": "resolved",
+        "client_id": "C009",
+        "client_name": "Pellucid Odds",
+        "score": 1.0,
+        "method": "id",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.277,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "upsell",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.277,
+      "duration_s": 0.922,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.277,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-10_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.278,
+      "duration_s": 0.014,
+      "thread": "ThreadPoolExecutor-10_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.279,
+      "duration_s": 0.015,
+      "thread": "ThreadPoolExecutor-10_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 31,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.295,
+      "duration_s": 0.05,
+      "thread": "ThreadPoolExecutor-10_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 58,
+        "rows_used": 120,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 0.344,
+      "duration_s": 0.034,
+      "thread": "ThreadPoolExecutor-10_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 21,
+        "rows_used": 3,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.351,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-10_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 6,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.352,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-10_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 13,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.353,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-10_4",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.359,
+      "duration_s": 0.839,
+      "thread": "ThreadPoolExecutor-10_3",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 816,
+          "output_tokens": 108,
+          "cached": false,
+          "seconds": 0.82,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 2,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.2,
+      "duration_s": 3.771,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6253,
+          "output_tokens": 725,
+          "cached": false,
+          "seconds": 3.77,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with ODDS_LIVE as the clearest volume-expansion play \u2014 sustained double-digit growth has pushed it well above included volume for a large recurring overage \u2014 and frame STREAM as the ranked cross-sell with existing pipeline, while noting support/CSAT health is clean enough not to block expansion.",
+          "lead_findings": [
+            "ODDS_LIVE is the strongest evidence of latent volume demand: usage up year on year and running above included volume, generating by far the largest overage of any product (usage.ODDS_LIVE.yoy_pct, usage.ODDS_LIVE.utilisation_recent, usage.ODDS_LIVE.months_over_included_12m, usage.ODDS_LIVE.est_overage_eur_12m, contract.line.ODDS_LIVE.overage_rate_eur, contract.line.ODDS_LIVE.included_units_monthly)",
+            "All five products are growing double digits year on year, and ODDS_PRE, WIDGETS and INTEGRITY also carry recurring overage \u2014 several products are near or above included volume, so a volume/uplift re-pack is supportable across lines (usage.ODDS_PRE.yoy_pct, usage.ODDS_PRE.utilisation_recent, usage.WIDGETS.yoy_pct, usage.WIDGETS.utilisation_recent, usage.WIDGETS.months_over_included_12m, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.utilisation_recent, usage.LIVE_DATA.yoy_pct)",
+            "STREAM is the clearest new-product (cross-sell) candidate: high white-space fit, commonly held by Sportsbook peers, with an existing open opportunity and expected close date still ahead; STATS_ARCHIVE and FAN_INSIGHTS fit poorly (whitespace.STREAM.score, whitespace.STREAM.segment_fit, whitespace.STREAM.peer_share_pct, whitespace.STREAM.list_price_from_eur, opp.O-0007.amount_eur, opp.O-0007.days_to_expected_close, whitespace.STATS_ARCHIVE.score, whitespace.FAN_INSIGHTS.score)",
+            "No expansion blockers on support: zero open tickets, no P1/P2, no CSAT responses in the last 90 days, and healthy 12-month CSAT \u2014 but the last 12-month average rests on a small sample, so treat it as directional (support.open_count, support.p1_12m, support.p2_12m, support.csat_n_recent, support.csat_n_12m, support.csat_avg_12m)"
+          ],
+          "rep_claims": [
+            {
+              "source": "rep_context",
+              "topic": "usage",
+              "product_id": null,
+              "direction": "up",
+              "stated_magnitude_pct": null,
+              "quote": "They are growing fast"
+            }
+          ],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 4.971,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 146,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 4.971,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-011",
+            "quote": "Growth across all markets",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-011",
+            "quote": "they want to add live streaming for in-play customers next year",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "rep_context",
+            "quote": "They are growing fast",
+            "verdict": "supported"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 4.972,
+      "duration_s": 6.219,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 9390,
+          "output_tokens": 1628,
+          "cached": false,
+          "seconds": 6.22,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 11.191,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "18 statements checked, 18 passed, 0 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 11.192,
+      "duration_s": 1.425,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5010,
+          "output_tokens": 232,
+          "cached": false,
+          "seconds": 1.42,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 6
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 12.618,
+      "duration_s": 0.012,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

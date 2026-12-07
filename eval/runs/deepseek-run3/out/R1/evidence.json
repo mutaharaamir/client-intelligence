@@ -4,7 +4,7 @@
     "client_id": "C001",
     "client_name": "Halden Bet",
     "trigger": "at_risk",
-    "rep_context": "Usage feels down and they have been complaining.",
+    "rep_context": "Usage feels down and they have been complaining. How worried should I be?",
     "as_of": "2026-11-01"
   },
   "plan": {
@@ -58,12 +58,12 @@
       ]
     },
     "llm": {
-      "focus": "Write the briefing as a high-risk account: the renewal is heading to a roughly 28% ARR cut against a 31-day notice deadline, and the rep needs a dated retention plan that separates hard data (steep LIVE/ODDS_LIVE usage decline, collapsing CSAT, a burst of P1 latency tickets) from what the notes and the rep's gut feel say.",
+      "focus": "Lead with a high risk level driven by the combination of a proposed renewal at a steep discount to current ARR, sharply falling usage in the two live-priced products, and a collapse in support experience — then lay out dated retention actions aimed at the notice deadline.",
       "lead_findings": [
-        "Renewal economics are the headline risk: the open negotiation is proposed at €541,500 versus €752,000 current ARR, a 28% / €210,500 drop, with the notice deadline only 31 days out and contract end 91 days away (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, contract.days_to_notice_deadline, contract.notice_deadline, contract.days_to_end, contract.auto_renew)",
-        "Support experience has deteriorated sharply and is likely driving the churn narrative: tickets up 250% in the last 90 days with 4 P1s (latency-dominated), and average CSAT of 1.25 in the last 90 days versus 2.22 over 12 months (support.tickets_change_pct, support.p1_recent, support.category.latency_recent, support.csat_avg_recent, support.csat_avg_12m, support.open_count)",
-        "Usage decline is real but concentrated in real-time products, not the whole book: ODDS_LIVE down 40% and LIVE_DATA down 36% year on year, while ODDS_PRE is flat (-1.2%) and actually up 24% on the prior quarter, and STREAM is only down modestly (usage.ODDS_LIVE.yoy_pct, usage.LIVE_DATA.yoy_pct, usage.ODDS_PRE.yoy_pct, usage.ODDS_PRE.vs_prev_pct, usage.STREAM.yoy_pct)",
-        "There is a stale-but-relevant relationship signal to mine before the renewal call: the most recent meeting note is 25 days old and carries 13 extracted claims, and the proposed renewal already sits far below current ARR, so the notes likely explain what the client is pushing back on (notes.latest_date, notes.latest_age_days, note_claims_count, contract.renewal_opp.stage)"
+        "renewal opportunity in Negotiation proposes ARR far below current contract, a material downgrade to defend (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, contract.renewal_opp.amount_eur, contract.arr_eur)",
+        "usage in the two live products is falling sharply year on year while pre-match odds is broadly flat and rising quarter on quarter, so the erosion is product-specific not account-wide (usage.ODDS_LIVE.yoy_pct, usage.LIVE_DATA.yoy_pct, usage.ODDS_PRE.yoy_pct, usage.ODDS_PRE.vs_prev_pct)",
+        "support experience has deteriorated hard: ticket volume up sharply, P1s concentrated in the last 90 days, latency the dominant category, and CSAT very low recently (support.tickets_change_pct, support.p1_recent, support.category.latency_recent, support.csat_avg_recent, support.csat_n_recent, support.open_count)",
+        "there is a hard, near-term date pressure: notice deadline falls within weeks of the briefing and the renewal opportunity is expected to close shortly after (contract.days_to_notice_deadline, contract.notice_deadline, opp.O-0001.days_to_expected_close, contract.auto_renew, contract.notice_period_days)"
       ],
       "rep_claims": [
         {
@@ -78,7 +78,7 @@
           "source": "rep_context",
           "topic": "relationship",
           "product_id": null,
-          "direction": "down",
+          "direction": null,
           "stated_magnitude_pct": null,
           "quote": "they have been complaining"
         }
@@ -118,6 +118,20 @@
     {
       "claim": {
         "source": "note:N-003",
+        "topic": "other",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Budget pressure from their finance team."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "other claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-003",
         "topic": "relationship",
         "product_id": "LIVE_DATA",
         "direction": null,
@@ -136,7 +150,7 @@
         "product_id": "ODDS_PRE",
         "direction": null,
         "stated_magnitude_pct": null,
-        "quote": "Still positive about the live data feed and pre-match odds"
+        "quote": "Still positive about the live data feed and pre-match odds."
       },
       "fact_ids": [],
       "verdict": "uncheckable",
@@ -207,38 +221,10 @@
       "claim": {
         "source": "note:N-001",
         "topic": "relationship",
-        "product_id": null,
-        "direction": null,
-        "stated_magnitude_pct": null,
-        "quote": "Good quarter overall."
-      },
-      "fact_ids": [],
-      "verdict": "uncheckable",
-      "explanation": "relationship claim; not checkable against data",
-      "dated": true
-    },
-    {
-      "claim": {
-        "source": "note:N-001",
-        "topic": "relationship",
         "product_id": "ODDS_LIVE",
         "direction": null,
         "stated_magnitude_pct": null,
-        "quote": "Trading team happy with in-play coverage"
-      },
-      "fact_ids": [],
-      "verdict": "uncheckable",
-      "explanation": "relationship claim; not checkable against data",
-      "dated": true
-    },
-    {
-      "claim": {
-        "source": "note:N-001",
-        "topic": "relationship",
-        "product_id": "ODDS_PRE",
-        "direction": null,
-        "stated_magnitude_pct": null,
-        "quote": "Trading team happy with in-play coverage and pre-match pricing"
+        "quote": "Trading team happy with in-play coverage and pre-match pricing."
       },
       "fact_ids": [],
       "verdict": "uncheckable",
@@ -250,7 +236,7 @@
         "source": "note:N-001",
         "topic": "contract",
         "product_id": null,
-        "direction": "up",
+        "direction": null,
         "stated_magnitude_pct": null,
         "quote": "They raised the price increase at the last renewal again but accepted it \"for now\"."
       },
@@ -264,7 +250,7 @@
         "source": "note:N-001",
         "topic": "intent",
         "product_id": "STREAM",
-        "direction": null,
+        "direction": "up",
         "stated_magnitude_pct": null,
         "quote": "Interest in more streaming for lower leagues next year, nothing concrete."
       },
@@ -297,7 +283,7 @@
         "source": "rep_context",
         "topic": "relationship",
         "product_id": null,
-        "direction": "down",
+        "direction": null,
         "stated_magnitude_pct": null,
         "quote": "they have been complaining"
       },
@@ -562,6 +548,20 @@
       "display": "2026-12-02",
       "citation": "calc:contract.notice_deadline"
     },
+    "contract.notice_deadline_passed": {
+      "fact_id": "contract.notice_deadline_passed",
+      "value": false,
+      "unit": "bool",
+      "label": "Notice deadline has already passed",
+      "source_rows": [
+        "contracts:K-0002"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "no",
+      "citation": "calc:contract.notice_deadline_passed"
+    },
     "contract.days_to_notice_deadline": {
       "fact_id": "contract.days_to_notice_deadline",
       "value": 31,
@@ -572,7 +572,7 @@
       ],
       "derived": true,
       "usage_unit": null,
-      "note": "negative = deadline already passed",
+      "note": null,
       "display": "31 days",
       "citation": "calc:contract.days_to_notice_deadline"
     },
@@ -2150,7 +2150,7 @@
       "fact_id": "opp.O-0001.days_to_expected_close",
       "value": 75,
       "unit": "days",
-      "label": "Days until expected close (negative = overdue)",
+      "label": "Days until expected close",
       "source_rows": [
         "opp:O-0001"
       ],
@@ -3254,21 +3254,416 @@
       ]
     }
   },
+  "sources": [
+    {
+      "n": 1,
+      "cite": "calc:contract.renewal_opp.vs_current_arr_pct",
+      "value": "-28.0%",
+      "description": "Proposed renewal ARR vs current ARR",
+      "input_rows": [
+        "opp:O-0001",
+        "contracts:K-0002"
+      ]
+    },
+    {
+      "n": 2,
+      "cite": "calc:contract.days_to_notice_deadline",
+      "value": "31 days",
+      "description": "Days until notice deadline",
+      "input_rows": [
+        "contracts:K-0002"
+      ]
+    },
+    {
+      "n": 3,
+      "cite": "calc:usage.ODDS_LIVE.yoy_pct",
+      "value": "-40.0%",
+      "description": "ODDS_LIVE: change vs same months last year",
+      "input_rows": [
+        "usage:U-00086",
+        "usage:U-00090",
+        "usage:U-00094",
+        "usage:U-00038",
+        "usage:U-00042",
+        "usage:U-00046"
+      ]
+    },
+    {
+      "n": 4,
+      "cite": "calc:usage.LIVE_DATA.yoy_pct",
+      "value": "-36.3%",
+      "description": "LIVE_DATA: change vs same months last year",
+      "input_rows": [
+        "usage:U-00085",
+        "usage:U-00089",
+        "usage:U-00093",
+        "usage:U-00037",
+        "usage:U-00041",
+        "usage:U-00045"
+      ]
+    },
+    {
+      "n": 5,
+      "cite": "calc:support.tickets_change_pct",
+      "value": "+250.0%",
+      "description": "Change in ticket count, last 90 days vs previous 90",
+      "input_rows": [
+        "ticket:T-0249",
+        "ticket:T-0255",
+        "ticket:T-0259",
+        "ticket:T-0269",
+        "ticket:T-0273",
+        "ticket:T-0279",
+        "ticket:T-0284",
+        "ticket:T-0237",
+        "ticket:T-0242"
+      ]
+    },
+    {
+      "n": 6,
+      "cite": "calc:support.window_days",
+      "value": "90 days",
+      "description": "Support comparison window (days)",
+      "input_rows": [
+        "client:C001"
+      ]
+    },
+    {
+      "n": 7,
+      "cite": "calc:support.p1_recent",
+      "value": "4",
+      "description": "P1 tickets in the last 90 days",
+      "input_rows": [
+        "ticket:T-0249",
+        "ticket:T-0255",
+        "ticket:T-0269",
+        "ticket:T-0284"
+      ]
+    },
+    {
+      "n": 8,
+      "cite": "calc:support.csat_avg_recent",
+      "value": "1.25",
+      "description": "Average CSAT (1-5), last 90 days",
+      "input_rows": [
+        "ticket:T-0249",
+        "ticket:T-0255",
+        "ticket:T-0259",
+        "ticket:T-0269"
+      ]
+    },
+    {
+      "n": 9,
+      "cite": "calc:usage.ODDS_PRE.utilisation_recent",
+      "value": "85%",
+      "description": "ODDS_PRE: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00087",
+        "usage:U-00091",
+        "usage:U-00095"
+      ]
+    },
+    {
+      "n": 10,
+      "cite": "note:N-003",
+      "value": null,
+      "description": "Meeting note: Renewal pre-discussion (2026-10-07)",
+      "input_rows": []
+    },
+    {
+      "n": 11,
+      "cite": "client:C001",
+      "value": null,
+      "description": "Client record",
+      "input_rows": []
+    },
+    {
+      "n": 12,
+      "cite": "contracts:K-0002",
+      "value": null,
+      "description": "renewal contract, status active, 2025-02-01 to 2027-01-31, auto-renew Y, signed 2025-01-07",
+      "input_rows": []
+    },
+    {
+      "n": 13,
+      "cite": "calc:contract.notice_deadline",
+      "value": "2026-12-02",
+      "description": "Notice deadline (end date minus notice period)",
+      "input_rows": [
+        "contracts:K-0002"
+      ]
+    },
+    {
+      "n": 14,
+      "cite": "calc:contract.products_held_count",
+      "value": "4",
+      "description": "Products on the contract in force",
+      "input_rows": [
+        "contracts:K-0002",
+        "line:L-00005",
+        "line:L-00006",
+        "line:L-00007",
+        "line:L-00008"
+      ]
+    },
+    {
+      "n": 15,
+      "cite": "opp:O-0001",
+      "value": null,
+      "description": "renewal opportunity stage Negotiation, expected close 2027-01-15: Client asked for pricing on reduced in-play scope",
+      "input_rows": []
+    },
+    {
+      "n": 16,
+      "cite": "calc:contract.renewal_opp.vs_current_arr_eur",
+      "value": "-€210,500",
+      "description": "Proposed renewal ARR minus current ARR",
+      "input_rows": [
+        "opp:O-0001",
+        "contracts:K-0002"
+      ]
+    },
+    {
+      "n": 17,
+      "cite": "ticket:T-0284",
+      "value": null,
+      "description": "P1 Latency ticket on ODDS_LIVE, opened 2026-10-21, open: In-play latency spike during evening fixtures",
+      "input_rows": []
+    },
+    {
+      "n": 18,
+      "cite": "ticket:T-0279",
+      "value": null,
+      "description": "P2 Data accuracy ticket on LIVE_DATA, opened 2026-10-12, open: Missing corner and card events in live feed",
+      "input_rows": []
+    },
+    {
+      "n": 19,
+      "cite": "calc:usage.ODDS_PRE.yoy_pct",
+      "value": "-1.2%",
+      "description": "ODDS_PRE: change vs same months last year",
+      "input_rows": [
+        "usage:U-00087",
+        "usage:U-00091",
+        "usage:U-00095",
+        "usage:U-00039",
+        "usage:U-00043",
+        "usage:U-00047"
+      ]
+    },
+    {
+      "n": 20,
+      "cite": "calc:usage.ODDS_LIVE.vs_prev_pct",
+      "value": "-8.8%",
+      "description": "ODDS_LIVE: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00086",
+        "usage:U-00090",
+        "usage:U-00094",
+        "usage:U-00074",
+        "usage:U-00078",
+        "usage:U-00082"
+      ]
+    },
+    {
+      "n": 21,
+      "cite": "calc:usage.ODDS_LIVE.utilisation_recent",
+      "value": "58%",
+      "description": "ODDS_LIVE: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00086",
+        "usage:U-00090",
+        "usage:U-00094"
+      ]
+    },
+    {
+      "n": 22,
+      "cite": "calc:usage.LIVE_DATA.vs_prev_pct",
+      "value": "-9.7%",
+      "description": "LIVE_DATA: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00085",
+        "usage:U-00089",
+        "usage:U-00093",
+        "usage:U-00073",
+        "usage:U-00077",
+        "usage:U-00081"
+      ]
+    },
+    {
+      "n": 23,
+      "cite": "calc:usage.LIVE_DATA.utilisation_recent",
+      "value": "59%",
+      "description": "LIVE_DATA: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00085",
+        "usage:U-00089",
+        "usage:U-00093"
+      ]
+    },
+    {
+      "n": 24,
+      "cite": "calc:usage.LIVE_DATA.est_overage_eur_12m",
+      "value": "€228",
+      "description": "LIVE_DATA: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "input_rows": [
+        "usage:U-00053"
+      ]
+    },
+    {
+      "n": 25,
+      "cite": "calc:usage.ODDS_PRE.vs_prev_pct",
+      "value": "+24.2%",
+      "description": "ODDS_PRE: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00087",
+        "usage:U-00091",
+        "usage:U-00095",
+        "usage:U-00075",
+        "usage:U-00079",
+        "usage:U-00083"
+      ]
+    },
+    {
+      "n": 26,
+      "cite": "calc:usage.STREAM.yoy_pct",
+      "value": "-9.7%",
+      "description": "STREAM: change vs same months last year",
+      "input_rows": [
+        "usage:U-00088",
+        "usage:U-00092",
+        "usage:U-00096",
+        "usage:U-00040",
+        "usage:U-00044",
+        "usage:U-00048"
+      ]
+    },
+    {
+      "n": 27,
+      "cite": "calc:usage.STREAM.vs_prev_pct",
+      "value": "+23.2%",
+      "description": "STREAM: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00088",
+        "usage:U-00092",
+        "usage:U-00096",
+        "usage:U-00076",
+        "usage:U-00080",
+        "usage:U-00084"
+      ]
+    },
+    {
+      "n": 28,
+      "cite": "calc:usage.STREAM.utilisation_recent",
+      "value": "56%",
+      "description": "STREAM: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00088",
+        "usage:U-00092",
+        "usage:U-00096"
+      ]
+    },
+    {
+      "n": 29,
+      "cite": "calc:support.tickets_recent",
+      "value": "7",
+      "description": "Tickets opened in the last 90 days",
+      "input_rows": [
+        "ticket:T-0249",
+        "ticket:T-0255",
+        "ticket:T-0259",
+        "ticket:T-0269",
+        "ticket:T-0273",
+        "ticket:T-0279",
+        "ticket:T-0284"
+      ]
+    },
+    {
+      "n": 30,
+      "cite": "calc:support.tickets_previous",
+      "value": "2",
+      "description": "Tickets opened in the 90 days before that",
+      "input_rows": [
+        "ticket:T-0237",
+        "ticket:T-0242"
+      ]
+    },
+    {
+      "n": 31,
+      "cite": "calc:support.csat_n_recent",
+      "value": "4",
+      "description": "CSAT responses, last 90 days",
+      "input_rows": [
+        "ticket:T-0249",
+        "ticket:T-0255",
+        "ticket:T-0259",
+        "ticket:T-0269"
+      ]
+    },
+    {
+      "n": 32,
+      "cite": "calc:support.csat_avg_12m",
+      "value": "2.22",
+      "description": "Average CSAT (1-5), last 12 months",
+      "input_rows": [
+        "ticket:T-0151",
+        "ticket:T-0169",
+        "ticket:T-0203",
+        "ticket:T-0237",
+        "ticket:T-0242",
+        "ticket:T-0249",
+        "ticket:T-0255",
+        "ticket:T-0259",
+        "ticket:T-0269"
+      ]
+    },
+    {
+      "n": 33,
+      "cite": "note:N-002",
+      "value": null,
+      "description": "Meeting note: Service call (2026-06-12)",
+      "input_rows": []
+    },
+    {
+      "n": 34,
+      "cite": "calc:contract.arr_change_pct_last_renewal",
+      "value": "+8.7%",
+      "description": "ARR change at last renewal (current vs previous contract)",
+      "input_rows": [
+        "contracts:K-0002",
+        "contracts:K-0001"
+      ]
+    },
+    {
+      "n": 35,
+      "cite": "note:N-001",
+      "value": null,
+      "description": "Meeting note: Quarterly review (2025-11-20)",
+      "input_rows": []
+    },
+    {
+      "n": 36,
+      "cite": "contracts:K-0001",
+      "value": null,
+      "description": "renewal contract, status expired, 2023-02-01 to 2025-01-31, auto-renew Y, signed 2023-01-12",
+      "input_rows": []
+    }
+  ],
   "draft_before_verification": {
     "headline": [
       {
-        "text": "High risk. The open renewal sits at {{contract.renewal_opp.vs_current_arr_pct}} against current ARR ({{contract.renewal_opp.vs_current_arr_eur}}), the notice deadline is {{contract.days_to_notice_deadline}} away on {{contract.notice_deadline}}, and the account auto-renews unless notice is given.",
+        "text": "Risk is high: the proposed renewal ARR is {{contract.renewal_opp.vs_current_arr_pct}} versus the current contract, there are {{contract.days_to_notice_deadline}} until the notice deadline, and the two in-play products are down {{usage.ODDS_LIVE.yoy_pct}} and {{usage.LIVE_DATA.yoy_pct}} year on year.",
+        "cites": []
+      },
+      {
+        "text": "Support experience has collapsed — tickets are up {{support.tickets_change_pct}} over the last {{support.window_days}}, with {{support.p1_recent}} P1s and average CSAT of {{support.csat_avg_recent}} in the recent window.",
+        "cites": []
+      },
+      {
+        "text": "The deal is still winnable at a defensible number: pre-match odds usage is broadly flat and {{usage.ODDS_PRE.utilisation_recent}} utilised, and the client says they remain positive on pre-match odds and the live data feed.",
         "cites": [
-          "opp:O-0001"
+          "note:N-003"
         ]
-      },
-      {
-        "text": "Hard data backs the churn story: ODDS_LIVE usage is {{usage.ODDS_LIVE.yoy_pct}} year on year, LIVE_DATA {{usage.LIVE_DATA.yoy_pct}}, and support has deteriorated — {{support.tickets_recent}} tickets in the recent window versus {{support.tickets_previous}} before, with {{support.p1_recent}} P1s and average CSAT of {{support.csat_avg_recent}}.",
-        "cites": []
-      },
-      {
-        "text": "Retention lever is scope, not the whole book: ODDS_PRE is essentially flat ({{usage.ODDS_PRE.yoy_pct}}) and up {{usage.ODDS_PRE.vs_prev_pct}} on the prior quarter at {{usage.ODDS_PRE.utilisation_recent}} utilisation, so fight to keep pre-match and live data while repricing the in-play odds line.",
-        "cites": []
       }
     ],
     "sections": [
@@ -3276,28 +3671,32 @@
         "title": "Risk assessment",
         "bullets": [
           {
-            "text": "Risk level: high. The renewal in Negotiation is proposed at {{contract.renewal_opp.amount_eur}}, below current ARR of {{contract.arr_eur}}, and the client's own next step is a request for reduced in-play scope.",
+            "text": "The renewal opportunity in Negotiation proposes {{contract.renewal_opp.amount_eur}}, which is {{contract.renewal_opp.vs_current_arr_eur}} below current ARR of {{contract.arr_eur}}. That is a material downgrade, not a routine renewal.",
             "cites": [
               "opp:O-0001"
             ]
           },
           {
-            "text": "Contract {{contract.id}} ends {{contract.end_date}} ({{contract.days_to_end}}) and auto-renews unless notice is given by {{contract.notice_deadline}} — the drop has to be arrested before that date, not at end of term.",
+            "text": "The commercial clock is tight: notice deadline is {{contract.notice_deadline}} ({{contract.days_to_notice_deadline}} away), the contract auto-renews with {{contract.notice_period_days}} notice, and the opp is expected to close {{opp.O-0001.expected_close_date}}.",
+            "cites": []
+          },
+          {
+            "text": "Notes say the head of trading has been trialling another in-play odds supplier since the summer and procurement wants pricing for reduced in-play scope — the proposed {{contract.renewal_opp.vs_current_arr_pct}} cut is consistent with that.",
             "cites": [
-              "contracts:K-0002"
+              "note:N-003",
+              "opp:O-0001"
             ]
           },
           {
-            "text": "Notes name a competitor: head of trading says they have been trialling another in-play odds supplier for two leagues since the summer. That is a note claim, not something the data can confirm.",
+            "text": "Two tickets are still open: a P1 in-play latency spike and a P2 missing live event data, both unresolved in the recent window.",
             "cites": [
-              "note:N-003"
+              "ticket:T-0284",
+              "ticket:T-0279"
             ]
           },
           {
-            "text": "The last renewal grew ARR ({{contract.arr_change_pct_last_renewal}} over the previous contract), so a cut back now would reverse the account's trajectory.",
-            "cites": [
-              "contracts:K-0001"
-            ]
+            "text": "This is product-specific, not account-wide: pre-match odds is holding ({{usage.ODDS_PRE.yoy_pct}}) while in-play odds and live data are the erosion.",
+            "cites": []
           }
         ]
       },
@@ -3305,19 +3704,19 @@
         "title": "Usage trend",
         "bullets": [
           {
-            "text": "Real-time products are where the decline is: ODDS_LIVE down {{usage.ODDS_LIVE.yoy_pct}} year on year and LIVE_DATA down {{usage.LIVE_DATA.yoy_pct}} against the same months last year.",
+            "text": "ODDS_LIVE is the deepest decline at {{usage.ODDS_LIVE.yoy_pct}} year on year and {{usage.ODDS_LIVE.vs_prev_pct}} versus the previous window, at {{usage.ODDS_LIVE.utilisation_recent}} utilisation — they are buying less in-play.",
             "cites": []
           },
           {
-            "text": "Both are well under their included volume — ODDS_LIVE at {{usage.ODDS_LIVE.utilisation_recent}} and LIVE_DATA at {{usage.LIVE_DATA.utilisation_recent}} — so the client is paying for headroom it isn't using, which is exactly the argument procurement will use to cut scope.",
+            "text": "LIVE_DATA is down {{usage.LIVE_DATA.yoy_pct}} year on year and {{usage.LIVE_DATA.vs_prev_pct}} versus the previous window, at {{usage.LIVE_DATA.utilisation_recent}} utilisation, with only {{usage.LIVE_DATA.est_overage_eur_12m}} in overage over the last year.",
             "cites": []
           },
           {
-            "text": "Pre-match is stable-to-growing: ODDS_PRE is {{usage.ODDS_PRE.yoy_pct}} year on year and {{usage.ODDS_PRE.vs_prev_pct}} versus the previous window, running at {{usage.ODDS_PRE.utilisation_recent}} utilisation with no months over included volume.",
+            "text": "ODDS_PRE is effectively flat at {{usage.ODDS_PRE.yoy_pct}} year on year, up {{usage.ODDS_PRE.vs_prev_pct}} versus the previous window, and is the one line running hot at {{usage.ODDS_PRE.utilisation_recent}} utilisation.",
             "cites": []
           },
           {
-            "text": "STREAM is only modestly down ({{usage.STREAM.yoy_pct}} year on year, {{usage.STREAM.vs_prev_pct}} sequentially) at {{usage.STREAM.utilisation_recent}} utilisation — low churn risk on its own.",
+            "text": "STREAM is down modestly at {{usage.STREAM.yoy_pct}} year on year but up {{usage.STREAM.vs_prev_pct}} versus the previous window, at {{usage.STREAM.utilisation_recent}} utilisation — not the source of the risk.",
             "cites": []
           }
         ]
@@ -3326,29 +3725,24 @@
         "title": "Support & relationship",
         "bullets": [
           {
-            "text": "Ticket volume exploded: {{support.tickets_recent}} opened in the recent window versus {{support.tickets_previous}} in the window before ({{support.tickets_change_pct}}), including {{support.p1_recent}} P1s, weighted to latency.",
+            "text": "Tickets opened in the last {{support.window_days}} rose to {{support.tickets_recent}} from {{support.tickets_previous}} in the window before ({{support.tickets_change_pct}}), and {{support.p1_recent}} of those were P1.",
             "cites": []
           },
           {
-            "text": "CSAT has collapsed: {{support.csat_avg_recent}} average across the recent window against {{support.csat_avg_12m}} over the last year — the low scores come from the in-play incidents.",
+            "text": "CSAT averaged {{support.csat_avg_recent}} over {{support.csat_n_recent}} responses in the recent window, against {{support.csat_avg_12m}} across the last year — the complaints are being scored as failures, not grumbles.",
+            "cites": []
+          },
+          {
+            "text": "Latency is the dominant theme: {{support.category.latency_recent}} latency tickets in the recent window, including a repeat P1 about in-play latency above the contractual threshold that scored {{ticket:T-0269.csat}}.",
             "cites": [
-              "ticket:T-0269",
-              "ticket:T-0255",
-              "ticket:T-0249"
+              "ticket:T-0269"
             ]
           },
           {
-            "text": "{{support.open_count}} tickets are still open, including a P1 in-play latency spike on ODDS_LIVE and a data accuracy issue on LIVE_DATA — these are live, unresolved proof points the client will raise.",
-            "cites": [
-              "ticket:T-0284",
-              "ticket:T-0279"
-            ]
-          },
-          {
-            "text": "Notes say the tone was noticeably cooler in the June service call and that the client asked for a written explanation and service credits. Notes also claim they remain positive on live data and pre-match — treat that as the 25-day-old view it is.",
+            "text": "Notes say the tone in the June service call was noticeably cooler and they asked for incident summaries and service credits; the client confirms this is unresolved by the open P1 latency ticket.",
             "cites": [
               "note:N-002",
-              "note:N-003"
+              "ticket:T-0284"
             ]
           }
         ]
@@ -3356,22 +3750,20 @@
     ],
     "check_before_you_go": [
       {
-        "text": "Your gut says usage feels down. It is down hard on real-time (ODDS_LIVE {{usage.ODDS_LIVE.yoy_pct}}, LIVE_DATA {{usage.LIVE_DATA.yoy_pct}}) but roughly flat on pre-match ({{usage.ODDS_PRE.yoy_pct}}) — don't concede the whole book on the strength of the in-play dip.",
-        "cites": [
-          "rep_context"
-        ]
+        "text": "Your read that \"usage feels down\" is only partly right — it is down hard in ODDS_LIVE ({{usage.ODDS_LIVE.yoy_pct}}) and LIVE_DATA ({{usage.LIVE_DATA.yoy_pct}}), but ODDS_PRE is essentially flat ({{usage.ODDS_PRE.yoy_pct}}) and STREAM only modestly down ({{usage.STREAM.yoy_pct}}). Pitch around in-play, not the whole account.",
+        "cites": []
       }
     ],
     "next_steps": [
       {
-        "text": "Before anything else, get sign-off on a retained-scope option that keeps ODDS_PRE and LIVE_DATA intact and reprices ODDS_LIVE to a realistic committed volume — the client is already asking for exactly that, so land our version of it ahead of {{contract.notice_deadline}}.",
+        "text": "Before {{contract.notice_deadline}}: confirm in writing with procurement that the auto-renewal will be superseded by the renewal deal and that they will not serve notice — protect the {{contract.arr_eur}} base.",
         "cites": [
-          "opp:O-0001",
-          "note:N-003"
+          "note:N-003",
+          "opp:O-0001"
         ]
       },
       {
-        "text": "Escalate the open P1 in-play latency ticket and the open LIVE_DATA data accuracy ticket to a named engineer with a written fix date, and send the client the incident summary they asked for in June.",
+        "text": "Get the open P1 in-play latency ticket and the P2 missing-events ticket to closure with a written incident summary and SLA credit position, since notes say they asked for both.",
         "cites": [
           "ticket:T-0284",
           "ticket:T-0279",
@@ -3379,44 +3771,59 @@
         ]
       },
       {
-        "text": "Re-run the service-credit conversation the client requested in June; nothing on record shows it was closed out, and it is cheap goodwill ahead of negotiation.",
+        "text": "Build a two-option renewal before the notice deadline: full scope at {{contract.arr_eur}}, and a reduced in-play scope priced defensibly against the {{contract.renewal_opp.amount_eur}} the client is pushing toward, using the ODDS_PRE strength ({{usage.ODDS_PRE.utilisation_recent}} utilisation) as the anchor.",
         "cites": [
-          "note:N-002"
+          "opp:O-0001",
+          "note:N-003"
         ]
       },
       {
-        "text": "Quantify the switching risk in the room: ask directly how far the rival supplier trial has gone, on which leagues, and what it would take to keep those leagues — the note only says two leagues, no commercial detail.",
+        "text": "Ask directly how far the competing in-play supplier trial has gone and which leagues it covers, and quantify what they would lose in coverage if they cut ODDS_LIVE — the decline ({{usage.ODDS_LIVE.yoy_pct}}) suggests they are already shifting volume.",
         "cites": [
           "note:N-003"
         ]
       },
       {
-        "text": "Target the renewal opportunity to close well before {{opp.O-0001.expected_close_date}} ({{opp.O-0001.days_to_expected_close}} out) so a signed order is in hand before the notice clock runs down.",
+        "text": "Do not counter-propose more than the discount implied by the {{contract.renewal_opp.vs_current_arr_pct}} gap without a firm signal: the {{contract.arr_change_pct_last_renewal}} uplift at last renewal is likely still a sore point with their finance team.",
         "cites": [
-          "opp:O-0001"
+          "note:N-001",
+          "note:N-003"
         ]
       }
     ],
-    "appendix": []
+    "appendix": [
+      {
+        "text": "Notes from the June service call say they asked for service credits; none appear to have been applied or recorded — worth confirming before the renewal conversation so it does not come up as a surprise.",
+        "cites": [
+          "note:N-002"
+        ]
+      }
+    ]
   },
   "verification": {
-    "summary": "21 statements checked, 20 passed, 1 removed, 1 flagged",
+    "summary": "23 statements checked, 22 passed, 1 removed, 2 flagged",
     "removed": [
       {
         "where": "Support & relationship",
-        "text": "Notes say the tone was noticeably cooler in the June service call and that the client asked for a written explanation and service credits. Notes also claim they remain positive on live data and pre-match — treat that as the 25-day-old view it is.",
+        "text": "Latency is the dominant theme: {{support.category.latency_recent}} latency tickets in the recent window, including a repeat P1 about in-play latency above the contractual threshold that scored {{ticket:T-0269.csat}}.",
         "reasons": [
-          "number(s) not from a fact: 25"
+          "unknown fact id(s): ticket:T-0269.csat"
         ]
       }
     ],
     "missing_sections": [],
     "semantic_flags": [
       {
-        "id": "s16",
-        "where": "Recommended next steps",
-        "text": "Before anything else, get sign-off on a retained-scope option that keeps ODDS_PRE and LIVE_DATA intact and reprices ODDS_LIVE to a realistic committed volume — the client is already asking for exactly that, so land our version of it ahead of {{contract.notice_deadline}}.",
-        "problem": "The cited records say the client is asking for reduced in-play scope, not a retained-scope option keeping ODDS_PRE and LIVE_DATA intact and repricing ODDS_LIVE."
+        "id": "s3",
+        "where": "Headline",
+        "text": "The deal is still winnable at a defensible number: pre-match odds usage is broadly flat and {{usage.ODDS_PRE.utilisation_recent}} utilised, and the client says they remain positive on pre-match odds and the live data feed.",
+        "problem": "85% utilisation is cited as evidence of 'broadly flat' pre-match usage, but 'broadly flat' is not supported by the cited fact, and the note's positivity is separate from the utilisation figure."
+      },
+      {
+        "id": "s15",
+        "where": "Support & relationship",
+        "text": "Notes say the tone in the June service call was noticeably cooler and they asked for incident summaries and service credits; the client confirms this is unresolved by the open P1 latency ticket.",
+        "problem": "The notes do not say the client confirms the issue is unresolved; that linkage to the open P1 ticket is not in the cited evidence."
       }
     ]
   }

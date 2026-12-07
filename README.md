@@ -12,14 +12,15 @@ uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been
 
 Eval runs are kept per model under [`eval/runs/`](eval/runs/), each with a write-up, results and all 11 sample
 briefings:
-- **[DeepSeek](eval/runs/deepseek/)** (`deepseek-chat` through the `openai` API adapter): the current run, with
-  numbered `[n]` citations and a Sources table.
+- **[DeepSeek](eval/runs/deepseek/)** (`deepseek-chat` through the `openai` API adapter): run 2, with
+  numbered `[n]` citations and a Sources table. **[Run 3](eval/runs/deepseek-run3/)** repeats it after the
+  verifier and day-count fixes: 9/11, with both failures from writer variance (write-up in the folder).
+  **[Run 4](eval/runs/deepseek-run4/)** re-ran those two cases after hardening the writer: both pass.
 - **[Haiku](eval/runs/haiku/)**, via the Claude Code CLI, using a temporary test provider (since removed)
   because no API key was available while building. These briefings predate numbered citations, so they show
   the older inline style (`**-22.6%** [calc:usage.STREAM.yoy_pct]`).
 
-[`out/C001_at_risk/`](out/C001_at_risk/) is the adapter's first live run, a single DeepSeek briefing. See
-[Evaluation](#evaluation).
+`out/` is a scratch folder for your own runs and is gitignored. See [Evaluation](#evaluation).
 
 ## How to run it (clean checkout)
 
@@ -99,6 +100,29 @@ cheap, easy to trace, and easy to test, and the brief values "as simple as works
 Everything numeric, every threshold and every confidence level is code. This makes figures correct by
 construction and makes behaviour the same for every client.
 
+### Key decisions
+- **No agent framework.** LangGraph and similar would add overhead for a flow that is the same shape every
+  time. An agent SDK (e.g. the Claude Agent SDK) would make the run more autonomous but give less
+  deterministic control, and control is what keeps the numbers right. So the flow is plain functions.
+- **Config plus a model for each trigger.** There are only four triggers, but any number of clients. Each
+  trigger's tools, sections and emphasis are fixed in YAML. The planner reads the rep's context and can add
+  tools, never drop them. In practice only `whitespace` can be added today, because the other tools are
+  already required for every trigger.
+- **Four LLM steps; the "specialists" are tools.** Extractor, planner, writer and semantic check are the only
+  model calls. Data work is done by deterministic tools. I put reliability and predictability ahead of
+  agents deciding what to do. The model's judgement goes into planning; the other steps are narrow, and
+  checking claims against data is plain code.
+- **The rep's context is a starting point, not a fact.** It may be empty (the briefing still works). When
+  it isn't, its claims ("usage feels down") are checked against the data like note claims.
+- **CSVs, not the SQLite copy.** Both hold the same data, and the SQLite copy stores every column as text, so
+  the database adds no types or constraints. Either way the data ends up in pandas, where it is cleaned and
+  every action logged (duplicates, conflicting rows, missing months). Reading the CSVs was simply the most
+  direct route. `loader.py` is the only module that reads data, so switching to a database or warehouse
+  changes one file.
+- **Bring your own key.** Any supported provider works, with a cheap default model per provider that
+  `LLM_MODEL` overrides. Gemini was too busy to test against, so the live runs used DeepSeek through the
+  OpenAI-compatible adapter.
+
 ### Generality
 - No logic for particular clients anywhere.
 - `tests/test_guards.py` **fails the build** if any client ID, client name, record ID or system-clock call
@@ -133,8 +157,9 @@ construction and makes behaviour the same for every client.
 Deterministic checks, run on every bullet:
 1. Every placeholder resolves to a fact.
 2. There are **no literal numbers in the prose**. Allowed exceptions: P1–P4 labels, cited record IDs, dates
-   present in the evidence, and numbers quoted verbatim from a record the bullet cites, such as a note's
-   "+10%".
+   present in the evidence, and whole numbers written in the text of a record the bullet cites, such as a
+   note's "+10%". Digits inside that record's dates and IDs don't count, so "3 months" can't borrow the 3
+   from "2023-02-01".
 3. Every bullet has a citation, and every citation exists in the evidence.
 4. All required sections are present.
 
@@ -216,7 +241,13 @@ but the verifier removed 25 bullets, 12 of them because the writer typed "last 9
 prompt (use `{{support.window_days}}`) fixed that: run 2 passes **11/11**, with 18 removals and 18 flags, and
 still no unsupported number in any briefing. R4's note/data contradiction was caught in run 1 but missed in
 run 2, because the extractor didn't read "record season" as a direction. That is run-to-run variance in an LLM
-step, and it's documented in the write-up.
+step, and it's documented in the write-up. Run 3 ([`eval/runs/deepseek-run3/`](eval/runs/deepseek-run3/)),
+after the verifier and day-count fixes, passed **9/11**. There were no negative day counts (run 2 had 6) and
+still no unsupported number in any briefing. R2 failed because the writer typed numbers without placeholders
+or citations, and the verifier removed 14 of 19 statements. C005 failed because the draft arrived with no
+sections, which three re-runs did not reproduce. I then made the writer salvage a malformed reply bullet by
+bullet and saved raw replies in `trace.json`. A targeted re-run of the two cases
+([`eval/runs/deepseek-run4/`](eval/runs/deepseek-run4/)) passed both, though neither reply needed salvaging.
 
 **Case matrix (11 runs)**: full write-up in [`eval/runs/haiku/`](eval/runs/haiku/), raw output in
 [`eval/runs/haiku/results.md`](eval/runs/haiku/results.md). There were three rounds, with fixes in between. The final run:
@@ -229,8 +260,8 @@ step, and it's documented in the write-up.
   headroom of the three" when another line is at 133%. Most are cross-product comparisons citing one
   product's fact, or white-space reasons the checker can't see behind a `product:X` citation.
 - **The first real runs exposed 4 bugs** that the fake model couldn't: bare fact ids, the contradiction fallback
-  running before verification, note rows missing from evidence, and missing `as_of`. Each was fixed and got a
-  regression test.
+  running before verification, note rows missing from evidence, and missing `as_of`. All four were fixed. The first three
+  have regression tests; the `as_of` fix is a prompt and payload change with no test.
 
 The numbers are safe by construction. The remaining risk is in qualitative framing, which the flags make visible
 rather than prevent.
@@ -260,8 +291,6 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
   sentiment) are passed through as cited context, not verified.
 - **The semantic check is advisory** and uses the same small model as the writer. It can miss things or flag
   wrongly.
-- **Removal without repair** means a briefing can lose a useful point when the writer slips. The eval reports
-  how often this happens.
 - **Thresholds are judgement calls** (±5% flat band, 90-day support window, 3-month usage window). They are
   global and in config, not tuned per segment.
 - **Prices in `providers.yaml` are approximate**, so the cost figures in traces are estimates.
@@ -288,53 +317,62 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
      flag rates, and whether key signals are surfaced. `brief-eval` already scores each run, so this means
      running it once per `LLM_MODEL` and keeping each results file
    - a rubric-based human review loop
+   - testing client resolution on many more name variants (abbreviations, typos, partial names); today
+     it's tested on the sample-request names, one ambiguous name and one unknown name
    - tracking removal and flag rates over time as a regression signal for prompt changes
-3. **Writer robustness:** constrained JSON (structured outputs) where the provider supports it, and possibly
-   one targeted repair pass limited to removed bullets, if removal rates warrant it.
-4. **Product:**
+3. **Briefing quality:** shorter, tighter writing (briefings are 860–1,400 words, more than one page), and a
+   more visual layout, such as per-product usage sparklines and a risk or renewal gauge at the top.
+4. **Writer robustness:**
+   - **A repair pass for removed bullets.** Today a failing bullet is removed, never repaired, so a briefing
+     can lose a useful point when the writer slips (18 removals across the 11 DeepSeek cases). One targeted
+     second writer call, limited to the removed bullets and verified like the rest, could recover them.
+   - constrained JSON (structured outputs) where the provider supports it
+5. **A thorough code review.** The code was written quickly with Claude Code. Tests and the eval check what
+   it does, not how well it is written. Next would be a careful line-by-line review, starting where a bug
+   would do the most harm:
+   - the verifier and the independent number scan (the safety net)
+   - the deterministic tools, especially window and date maths
+   - the loader's cleaning rules
+   - the orchestrator's error handling
+6. **Product:**
    - a thin UI or CRM integration (button on the account page)
    - caching tool outputs per day
    - a portfolio view ranking accounts by risk or growth from the same tools
-5. **Ops:**
+7. **Ops:**
    - tracing to an observability backend
    - per-run cost budgets
    - PII review of note text sent to the LLM provider
    - provider allow-listing
 
 ## How I built it
-I built this with Claude Code. The steering, in order:
+I built this with Claude Code, in this order:
 
-1. **Profile before code.** I had Claude profile the data with throwaway pandas scripts first. That found the
-   planted problems listed above, and **the tests assert those hand-checked values**, not whatever the code
-   happened to output.
-2. **Interview-driven design.** Claude interviewed me one question at a time (stack, provider-agnostic keys,
-   planner shape, placeholders vs literal numbers, verifier failure policy, orchestration, eval). I overrode
-   several of its recommendations:
-   - no repair loop
-   - a writer-chosen appendix instead of a rules engine
-   - CLI only, no UI
-   - no LLM judge
-   - key handling simplified to "bring one key"
+1. **Understand the task before any code.** I read the brief, the data dictionary, the tool catalogue (a
+   starting point; I added tools as needed) and the sample requests. There are any number of clients but
+   only four triggers, so the design centres on four trigger configs, not on clients.
+2. **Profile the data with Claude.** Throwaway pandas scripts, before any agent code. What it found shaped
+   the design:
+   - Usage dips every summer, so year on year is the main metric; comparing with the previous period
+     would mislead.
+   - Request names don't match the records ("Brenmoor League" is "Brenmoor Football League"), so client
+     resolution needs fuzzy matching.
+   - One contract is expired with a renewal pending, so contract status needs that case. Deadlines can
+     already have passed; those get a "days since" fact, because a negative count reads as "passed -31 days
+     ago".
+   - Renewal opportunity amount vs current ARR is a strong signal, so it is computed in the contract tool.
+   - Every record has one row ID, so citations can point straight at rows.
 
-   The decisions went into a plan, then into [`CLAUDE.md`](CLAUDE.md): hard rules, an architecture map, and
-   a definition of done.
-3. **Mechanical guards over instructions.** Generality is enforced by a test, not a request. The guard test
-   caught Claude's own docstring examples, which contained real record IDs. An "every tool, every client
-   cites its rows" test caught zero-count facts with no provenance.
-4. **Subagents:**
-   - [`tool-builder`](.claude/agents/tool-builder.md): one tool plus hand-checked tests.
-   - [`briefing-reviewer`](.claude/agents/briefing-reviewer.md): a read-only audit of briefings against
-     their evidence. Not used yet, because it needs real-model briefings to review.
-5. **Test loop.** The `fake` provider made the whole pipeline testable without a key from the start. The
-   end-to-end tests, verifier unit tests and an independent number scan run in about 3 seconds.
-6. **First real model, then fix what breaks.** With no API key, I had Claude add a temporary provider
-   (Haiku through `claude -p`, removed afterwards) so the real prompts could run. The first briefing exposed four bugs the fake
-   model couldn't: bare fact-id citations, the contradiction fallback running before verification, note rows
-   missing from upsell evidence, and the missing `as_of`. Each got a regression test, and I confirmed the
-   fallback test fails on the old code. Then I re-ran the eval. My first pass at the code had not been
-   iterated against real output, and this is where that showed.
-7. **First live API run.** Once I had keys, Gemini's models were unavailable (404 on the default, 503 high
-   demand on newer ones), so I ran it on DeepSeek through `LLM_BASE_URL`, with no code changes. The briefing
-   passed verification with 1 removal and 1 flag.
+   The tests assert these hand-checked values, not whatever the code happened to output.
+3. **Interview, then rules.** Claude interviewed me one question at a time (stack, keys, planner shape,
+   placeholders vs literal numbers, verifier failure policy, eval). I overrode several of its suggestions:
+   no repair loop, no LLM judge, CLI only, "bring one key". The decisions went into
+   [`CLAUDE.md`](CLAUDE.md): hard rules, an architecture map and a definition of done.
+4. **Checks over instructions.** A guard test enforces generality, and it caught real record IDs in
+   Claude's own docstrings. A `fake` provider let the whole pipeline run in tests without a key from day
+   one. Two subagents: [`tool-builder`](.claude/agents/tool-builder.md) (one tool plus hand-checked tests)
+   and [`briefing-reviewer`](.claude/agents/briefing-reviewer.md) (a read-only audit, not used yet).
+5. **Real models, then fix what broke.** Haiku (via the Claude Code CLI) exposed four bugs the fake model
+   couldn't. I fixed all four and added regression tests for three. Gemini was unavailable (404 and 503), so I switched to
+   DeepSeek with no code change. Its eval showed the writer typing "90 days"; one prompt line fixed it.
 
-What I had to correct along the way is logged in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).
+Everything I had to correct is logged in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).

@@ -253,6 +253,12 @@ def snapshot(facts: FactTable, cit: Citations) -> str:
                 "Auto-renew / notice deadline",
                 "auto-renew {} · notice by {} ({} away)",
                 ["contract.auto_renew", "contract.notice_deadline", "contract.days_to_notice_deadline"],
+            )
+            if "contract.days_to_notice_deadline" in F
+            else row(
+                "Auto-renew / notice deadline",
+                "auto-renew {} · notice by {} (**passed** {} ago)",
+                ["contract.auto_renew", "contract.notice_deadline", "contract.days_since_notice_deadline"],
             ),
             row("Products on contract", "{}", ["contract.products_held_count"]),
         ]

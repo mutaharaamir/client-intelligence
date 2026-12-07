@@ -1,0 +1,147 @@
+{
+  "provider": "openai (deepseek-chat) via https://api.deepseek.com",
+  "rows": [
+    {
+      "id": "C005-meeting_prep",
+      "client_id": "C005",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        },
+        "gaps": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "20 statements checked, 17 passed, 3 removed, 3 flagged",
+      "removed": [
+        {
+          "where": "Also worth a look",
+          "text": "One P1 on record in the last year: LIVE_DATA feed unavailable for {{support.window_days}} \u2014 actually a short outage in March, closed with CSAT 5, but worth acknowledging if they mention reliability.",
+          "reasons": [
+            "number(s) not from a fact: 5"
+          ]
+        },
+        {
+          "where": "Where things stand",
+          "text": "No drafted-but-unsigned contracts and no open opportunities in the pipeline, so there is nothing in flight to point to for the next term.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Usage and support",
+          "text": "WIDGETS is the exception at {{usage.WIDGETS.utilisation_recent}}, latest month at {{usage.WIDGETS.latest_units}} against an allowance of 44 million per month \u2014 a headroom conversation is the natural pitch for a higher tier.",
+          "reasons": [
+            "number(s) not from a fact: 44"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s2",
+          "where": "Headline",
+          "text": "Nothing in the data suggests a fight: usage is up or near-flat on all four lines, support is quiet with no open tickets, and the last renewal grew ARR {{contract.arr_change_pct_last_renewal}} \u2014 ask for same-or-better.",
+          "problem": "Claims usage is up or near-flat on all four lines and support is quiet with no open tickets, but the cited evidence only supports the ARR change and one expired contract record."
+        },
+        {
+          "id": "s8",
+          "where": "Usage and support",
+          "text": "Utilisation is comfortable on three lines \u2014 LIVE_DATA {{usage.LIVE_DATA.utilisation_recent}}, STREAM {{usage.STREAM.utilisation_recent}}, STATS_ARCHIVE {{usage.STATS_ARCHIVE.utilisation_recent}} \u2014 with no months over included volume and no overage on any of them.",
+          "problem": "Asserts no months over included volume and no overage on all three lines, but the evidence only gives utilisation percentages, not overage or months-over data."
+        },
+        {
+          "id": "s9",
+          "where": "Usage and support",
+          "text": "Support is quiet: {{support.tickets_recent}} ticket in the last {{support.window_days}}, {{support.open_count}} open, no P1 or P2 in the recent window, and CSAT {{support.csat_avg_12m}} over the last year.",
+          "problem": "States no P1 or P2 in the recent window, but the cited evidence provides no ticket-priority data."
+        }
+      ],
+      "totals": {
+        "seconds": 16.55,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 16924,
+        "output_tokens": 2134,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run4/out/C005-meeting_prep"
+    },
+    {
+      "id": "R2",
+      "client_id": "C002",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "21 statements checked, 21 passed, 0 removed, 4 flagged",
+      "removed": [],
+      "flags": [
+        {
+          "id": "s3",
+          "where": "Headline",
+          "text": "Nothing is in pipeline \u2014 {{opp.open_count}} open opportunities \u2014 so this conversation has to open both deals from scratch before the notice deadline on {{contract.notice_deadline}}.",
+          "problem": "0 open opportunities does not support the claim that both deals must be opened from scratch; there is no evidence about previously opened opportunities."
+        },
+        {
+          "id": "s6",
+          "where": "Growth signals in usage",
+          "text": "LIVE_DATA ({{usage.LIVE_DATA.utilisation_recent}} utilisation, {{usage.LIVE_DATA.yoy_pct}} YoY) and STATS_ARCHIVE ({{usage.STATS_ARCHIVE.utilisation_recent}} utilisation, {{usage.STATS_ARCHIVE.yoy_pct}} YoY) are both heavily used with {{usage.LIVE_DATA.est_overage_eur_12m}} and {{usage.STATS_ARCHIVE.est_overage_eur_12m}} overage \u2014 near the ceiling but no overage bill to point to yet.",
+          "problem": "83% and 87% utilisation are normal levels, not 'heavily used' with no overage; the statement implies near-ceiling stress the evidence doesn't show."
+        },
+        {
+          "id": "s9",
+          "where": "New products (white space)",
+          "text": "It is backed by real demand: a feature-request ticket asked about embeddable live match trackers for their second-screen app, and the planning note confirms the app launches in spring 2027 and that they'd rather buy than build.",
+          "problem": "The planning note says they asked about embeddable options rather than building their own, but does not confirm a 'buy rather than build' decision."
+        },
+        {
+          "id": "s14",
+          "where": "Pipeline & blockers",
+          "text": "The outage ticket closed at CSAT {{support.csat_avg_recent}}, and with {{support.open_count}} tickets open there is no support blocker to clear first.",
+          "problem": "CSAT 4.6 is the 90-day average, not the CSAT at which the outage ticket closed."
+        }
+      ],
+      "totals": {
+        "seconds": 16.84,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 21264,
+        "output_tokens": 2578,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run4/out/R2"
+    }
+  ]
+}

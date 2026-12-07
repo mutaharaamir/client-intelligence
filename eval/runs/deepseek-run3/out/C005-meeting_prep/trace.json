@@ -1,0 +1,323 @@
+{
+  "totals": {
+    "seconds": 11.96,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 13470,
+    "output_tokens": 2126,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.284,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.284,
+      "duration_s": 0.005,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Marrowfield Sports Network",
+        "status": "resolved",
+        "client_id": "C005",
+        "client_name": "Marrowfield Sports Network",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.289,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "meeting_prep",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.289,
+      "duration_s": 1.041,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.29,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-7_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.292,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-7_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.296,
+      "duration_s": 0.004,
+      "thread": "ThreadPoolExecutor-7_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 28,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.3,
+      "duration_s": 0.02,
+      "thread": "ThreadPoolExecutor-7_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 51,
+        "rows_used": 92,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.301,
+      "duration_s": 0.006,
+      "thread": "ThreadPoolExecutor-7_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 18,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.307,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-7_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.308,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-7_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.32,
+      "duration_s": 1.01,
+      "thread": "ThreadPoolExecutor-7_0",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 827,
+          "output_tokens": 116,
+          "cached": false,
+          "seconds": 1.01,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 2,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.332,
+      "duration_s": 2.473,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4905,
+          "output_tokens": 353,
+          "cached": false,
+          "seconds": 2.47,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "The contract auto-renews in 29 days and the 60-day notice deadline already passed 31 days ago with no renewal drafted, so the rep must open on renewal timing and terms before the client raises it.",
+          "lead_findings": [
+            "notice deadline lapsed 31 days ago and the contract auto-renews unless notice is given, yet no contract is drafted or pending (contract.notice_deadline, contract.notice_deadline_passed, contract.days_since_notice_deadline, contract.auto_renew, contract.pending_count, contract.days_to_end)",
+            "WIDGETS is effectively maxed out at high utilisation with two months over included volume and small overage already accruing, the clearest commercial talking point (usage.WIDGETS.utilisation_recent, usage.WIDGETS.months_over_included_12m, usage.WIDGETS.est_overage_eur_12m, contract.line.WIDGETS.included_units_monthly)",
+            "usage is modestly up year on year across LIVE_DATA, STREAM and WIDGETS while STATS_ARCHIVE is slightly down \u2014 no crisis, but a renewal-sizing conversation (usage.LIVE_DATA.yoy_pct, usage.STREAM.yoy_pct, usage.WIDGETS.yoy_pct, usage.STATS_ARCHIVE.yoy_pct)",
+            "most recent meeting note is 165 days old and there is an open feature request in the last 90 days; notes may lag what the data shows (notes.latest_age_days, support.category.feature_request_recent)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 3.805,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 110,
+        "issues": 5,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 3.806,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-010",
+            "quote": "They could not find their March usage statement in the portal; support ticket raised.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-010",
+            "quote": "Widgets performing well on their website.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 3.806,
+      "duration_s": 6.83,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6813,
+          "output_tokens": 1537,
+          "cached": false,
+          "seconds": 6.83,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 10.636,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "3 statements checked, 3 passed, 0 removed, semantic check not run, 3 required section(s) missing",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 10.636,
+      "duration_s": 1.31,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 925,
+          "output_tokens": 120,
+          "cached": false,
+          "seconds": 1.31,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 2
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 11.947,
+      "duration_s": 0.012,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

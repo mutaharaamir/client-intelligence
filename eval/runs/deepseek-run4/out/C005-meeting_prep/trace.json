@@ -1,0 +1,329 @@
+{
+  "totals": {
+    "seconds": 16.55,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 16924,
+    "output_tokens": 2134,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.042,
+      "duration_s": 0.28,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.322,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Marrowfield Sports Network",
+        "status": "resolved",
+        "client_id": "C005",
+        "client_name": "Marrowfield Sports Network",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.323,
+      "duration_s": 0.006,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "meeting_prep",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.329,
+      "duration_s": 0.868,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.329,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.33,
+      "duration_s": 0.004,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.334,
+      "duration_s": 0.003,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 28,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.338,
+      "duration_s": 0.017,
+      "thread": "ThreadPoolExecutor-0_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 51,
+        "rows_used": 92,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.355,
+      "duration_s": 0.009,
+      "thread": "ThreadPoolExecutor-0_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 18,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.358,
+      "duration_s": 0.002,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.364,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.364,
+      "duration_s": 0.833,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 827,
+          "output_tokens": 116,
+          "cached": false,
+          "seconds": 0.83,
+          "cost_usd": null,
+          "reply": "{\"claims\": [{\"source\": \"note:N-010\", \"topic\": \"support\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"They could not find their March usage statement in the portal; support ticket raised.\"}, {\"source\": \"note:N-010\", \"topic\": \"usage\", \"product_id\": \"WIDGETS\", \"direction\": \"up\", \"stated_magnitude_pct\": null, \"quote\": \"Widgets performing well on their website.\"}]}"
+        }
+      ],
+      "info": {
+        "claims": 2,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.198,
+      "duration_s": 4.076,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4905,
+          "output_tokens": 510,
+          "cached": false,
+          "seconds": 4.07,
+          "cost_usd": null,
+          "reply": "{\"focus\": \"The contract auto-renews in under a month and the notice deadline has already passed, so the rep must lead with renewal status and secure a signature or notice decision in this meeting rather than treat it as routine account time.\", \"lead_findings\": [\"Contract K-0008 ends in 29 days, auto-renews, and the 60-day notice deadline passed 31 days ago \u2014 renewal is now the meeting's central issue (contract.end_date, contract.auto_renew, contract.notice_deadline, contract.notice_deadline_passed, contract.days_since_notice_deadline)\", \"WIDGETS is running at 97% utilisation with 2 months over included volume and ~\u20ac510 estimated overage in the last 12 months \u2014 the client will likely raise this and it is the one line where consumption and pricing need a conversation (usage.WIDGETS.utilisation_recent, usage.WIDGETS.months_over_included_12m, usage.WIDGETS.est_overage_eur_12m, usage.WIDGETS.yoy_pct)\", \"Usage is broadly stable-to-growing across all four products (LIVE_DATA +6.8%, STREAM +3.9%, WIDGETS +5.5%, STATS_ARCHIVE -5.9% YoY) with no overage on the other lines; contract grew +4.3% at last renewal \u2014 a solid base for a same-or-better renewal ask (usage.LIVE_DATA.yoy_pct, usage.STREAM.yoy_pct, usage.WIDGETS.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, contract.arr_change_pct_last_renewal)\", \"Support is calm \u2014 1 ticket in 90 days, 0 open, no P1/P2 recently, CSAT 4.17 over 12 months \u2014 so no firefighting expected and no defensive posture needed (support.open_count, support.tickets_recent, support.p1_12m, support.csat_avg_12m)\", \"Caveats to hold: the most recent note is 165 days old with only 2 claims, and 2026-03 usage is missing for every product \u2014 treat any note-based recollection as unverified (notes.latest_age_days, note_claims_count, data_issues)\"], \"rep_claims\": [], \"extra_tools\": []}"
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "The contract auto-renews in under a month and the notice deadline has already passed, so the rep must lead with renewal status and secure a signature or notice decision in this meeting rather than treat it as routine account time.",
+          "lead_findings": [
+            "Contract K-0008 ends in 29 days, auto-renews, and the 60-day notice deadline passed 31 days ago \u2014 renewal is now the meeting's central issue (contract.end_date, contract.auto_renew, contract.notice_deadline, contract.notice_deadline_passed, contract.days_since_notice_deadline)",
+            "WIDGETS is running at 97% utilisation with 2 months over included volume and ~\u20ac510 estimated overage in the last 12 months \u2014 the client will likely raise this and it is the one line where consumption and pricing need a conversation (usage.WIDGETS.utilisation_recent, usage.WIDGETS.months_over_included_12m, usage.WIDGETS.est_overage_eur_12m, usage.WIDGETS.yoy_pct)",
+            "Usage is broadly stable-to-growing across all four products (LIVE_DATA +6.8%, STREAM +3.9%, WIDGETS +5.5%, STATS_ARCHIVE -5.9% YoY) with no overage on the other lines; contract grew +4.3% at last renewal \u2014 a solid base for a same-or-better renewal ask (usage.LIVE_DATA.yoy_pct, usage.STREAM.yoy_pct, usage.WIDGETS.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, contract.arr_change_pct_last_renewal)",
+            "Support is calm \u2014 1 ticket in 90 days, 0 open, no P1/P2 recently, CSAT 4.17 over 12 months \u2014 so no firefighting expected and no defensive posture needed (support.open_count, support.tickets_recent, support.p1_12m, support.csat_avg_12m)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 5.274,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 110,
+        "issues": 5,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 5.274,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-010",
+            "quote": "They could not find their March usage statement in the portal; support ticket raised.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-010",
+            "quote": "Widgets performing well on their website.",
+            "verdict": "supported"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 5.274,
+      "duration_s": 10.066,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6928,
+          "output_tokens": 1375,
+          "cached": false,
+          "seconds": 10.06,
+          "cost_usd": null,
+          "reply": "{\"headline\": [{\"text\": \"Renewal is the meeting: contract {{contract.id}} ends in {{contract.days_to_end}} and auto-renews, and the {{contract.notice_period_days}} notice deadline passed {{contract.days_since_notice_deadline}} ago, so the client can no longer give notice \u2014 lead with renewal status and get a decision now.\", \"cites\": [\"contracts:K-0008\"]}, {\"text\": \"Nothing in the data suggests a fight: usage is up or near-flat on all four lines, support is quiet with no open tickets, and the last renewal grew ARR {{contract.arr_change_pct_last_renewal}} \u2014 ask for same-or-better.\", \"cites\": [\"contracts:K-0007\"]}, {\"text\": \"One live pricing issue: WIDGETS is at {{usage.WIDGETS.utilisation_recent}} of included volume with {{usage.WIDGETS.months_over_included_12m}} months above included and roughly {{usage.WIDGETS.est_overage_eur_12m}} of estimated overage over the last year \u2014 expect them to raise it.\", \"cites\": []}], \"sections\": [{\"title\": \"Where things stand\", \"bullets\": [{\"text\": \"Contract {{contract.id}} runs {{contract.start_date}} to {{contract.end_date}}, term {{contract.term_months}}, ARR {{contract.arr_eur}}, and it auto-renews unless notice is given.\", \"cites\": [\"contracts:K-0008\"]}, {\"text\": \"The {{contract.notice_period_days}} notice deadline was {{contract.notice_deadline}}, so renewal is effectively locked in \u2014 the conversation is about terms, not whether they stay.\", \"cites\": []}, {\"text\": \"No drafted-but-unsigned contracts and no open opportunities in the pipeline, so there is nothing in flight to point to for the next term.\", \"cites\": []}, {\"text\": \"Last renewal went from {{contract.previous_arr_eur}} to {{contract.arr_eur}}, a {{contract.arr_change_pct_last_renewal}} uplift \u2014 use that as the anchor rather than opening with a concession.\", \"cites\": [\"contracts:K-0007\"]}], \"cites\": []}, {\"title\": \"Usage and support\", \"bullets\": [{\"text\": \"Year on year: LIVE_DATA {{usage.LIVE_DATA.yoy_pct}}, STREAM {{usage.STREAM.yoy_pct}}, WIDGETS {{usage.WIDGETS.yoy_pct}}, STATS_ARCHIVE {{usage.STATS_ARCHIVE.yoy_pct}} \u2014 three lines growing, archive slightly down and the one to ask about.\", \"cites\": []}, {\"text\": \"Utilisation is comfortable on three lines \u2014 LIVE_DATA {{usage.LIVE_DATA.utilisation_recent}}, STREAM {{usage.STREAM.utilisation_recent}}, STATS_ARCHIVE {{usage.STATS_ARCHIVE.utilisation_recent}} \u2014 with no months over included volume and no overage on any of them.\", \"cites\": []}, {\"text\": \"WIDGETS is the exception at {{usage.WIDGETS.utilisation_recent}}, latest month at {{usage.WIDGETS.latest_units}} against an allowance of 44 million per month \u2014 a headroom conversation is the natural pitch for a higher tier.\", \"cites\": [\"line:L-00026\"]}, {\"text\": \"Support is quiet: {{support.tickets_recent}} ticket in the last {{support.window_days}}, {{support.open_count}} open, no P1 or P2 in the recent window, and CSAT {{support.csat_avg_12m}} over the last year.\", \"cites\": []}], \"cites\": []}, {\"title\": \"What they told us\", \"bullets\": [{\"text\": \"The most recent note is {{notes.latest_age_days}} old ({{notes.latest_date}}), so treat it as background, not current state \u2014 nothing has been logged since.\", \"cites\": [\"note:N-010\"]}, {\"text\": \"Notes say WIDGETS were performing well on their website; the data agrees \u2014 {{usage.WIDGETS.yoy_pct}} year on year \u2014 but the same note missed that they are now running at {{usage.WIDGETS.utilisation_recent}} utilisation.\", \"cites\": [\"note:N-010\"]}, {\"text\": \"Notes say they could not find their March usage statement in the portal and Grace was to chase it; there are {{support.open_count}} open tickets now, so confirm it was resolved before they raise it again.\", \"cites\": [\"note:N-010\"]}], \"cites\": []}], \"check_before_you_go\": [], \"next_steps\": [{\"text\": \"Open with renewal: confirm they intend to continue and agree terms before {{contract.end_date}}, since the notice window closed on {{contract.notice_deadline}}.\", \"cites\": [\"contracts:K-0008\"]}, {\"text\": \"Bring a WIDGETS upsell: with {{usage.WIDGETS.months_over_included_12m}} months above included and about {{usage.WIDGETS.est_overage_eur_12m}} in estimated overage, propose a higher allowance instead of letting them pay overage.\", \"cites\": [\"line:L-00026\"]}, {\"text\": \"Ask what is behind the STATS_ARCHIVE decline of {{usage.STATS_ARCHIVE.yoy_pct}} \u2014 whether it is a workflow change or a tool they have replaced \u2014 before the renewal terms are set.\", \"cites\": []}, {\"text\": \"Ask whether the missing March usage statement from the last note was ever delivered, and confirm portal access is working.\", \"cites\": [\"note:N-010\"]}, {\"text\": \"Use the last renewal uplift of {{contract.arr_change_pct_last_renewal}} as your pricing anchor and ask for at least the same this time.\", \"cites\": [\"contracts:K-0007\"]}], \"appendix\": [{\"text\": \"One P1 on record in the last year: LIVE_DATA feed unavailable for {{support.window_days}} \u2014 actually a short outage in March, closed with CSAT 5, but worth acknowledging if they mention reliability.\", \"cites\": [\"ticket:T-0194\"]}]}"
+        }
+      ],
+      "info": {
+        "malformed_items_dropped": []
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 15.341,
+      "duration_s": 0.003,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "20 statements checked, 17 passed, 3 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 15.343,
+      "duration_s": 1.19,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4264,
+          "output_tokens": 133,
+          "cached": false,
+          "seconds": 1.19,
+          "cost_usd": null,
+          "reply": "{\"flags\": [{\"id\": \"s2\", \"problem\": \"Claims usage is up or near-flat on all four lines and support is quiet with no open tickets, but the cited evidence only supports the ARR change and one expired contract record.\"}, {\"id\": \"s8\", \"problem\": \"Asserts no months over included volume and no overage on all three lines, but the evidence only gives utilisation percentages, not overage or months-over data.\"}, {\"id\": \"s9\", \"problem\": \"States no P1 or P2 in the recent window, but the cited evidence provides no ticket-priority data.\"}]}"
+        }
+      ],
+      "info": {
+        "flags": 3
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 16.534,
+      "duration_s": 0.013,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

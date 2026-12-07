@@ -1,0 +1,319 @@
+{
+  "totals": {
+    "seconds": 9.86,
+    "llm_calls": 3,
+    "llm_calls_cached": 0,
+    "input_tokens": 14212,
+    "output_tokens": 1895,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.279,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.279,
+      "duration_s": 0.006,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Quillon Esports",
+        "status": "resolved",
+        "client_id": "C004",
+        "client_name": "Quillon Esports",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.286,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "upsell",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.286,
+      "duration_s": 0.077,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.286,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.288,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.295,
+      "duration_s": 0.01,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 17,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.305,
+      "duration_s": 0.01,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 14,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 0.315,
+      "duration_s": 0.041,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 49,
+        "rows_used": 7,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.328,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-8_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.357,
+      "duration_s": 0.005,
+      "thread": "ThreadPoolExecutor-8_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 18,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.361,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-8_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.362,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-8_3",
+      "llm_calls": [],
+      "info": {
+        "claims": 0,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 0.362,
+      "duration_s": 2.358,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4319,
+          "output_tokens": 423,
+          "cached": false,
+          "seconds": 2.36,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "This is a brand-new 2-month-old account with no usage trend, no support history, and no peer signal beyond two same-segment clients, so the only credible expansion case is cross-selling the products that segment peers already hold; discount any volume-upsell or overage angle.",
+          "lead_findings": [
+            "Two segment peers hold WIDGETS and STATS_ARCHIVE, making them the only evidence-backed cross-sell candidates; all other products have zero segment fit and zero peer adoption (whitespace.WIDGETS.segment_fit, whitespace.WIDGETS.peer_share_pct, whitespace.STATS_ARCHIVE.segment_fit, whitespace.STATS_ARCHIVE.peer_share_pct)",
+            "No volume-upsell case exists: LIVE_DATA is far inside its included volume with zero overage in the last 12 months (usage.LIVE_DATA.months_over_included_12m, usage.LIVE_DATA.est_overage_eur_12m, usage.LIVE_DATA.latest_units, contract.line.LIVE_DATA.included_units_monthly)",
+            "The growth story is unproven, not confirmed: only 2 months of usage exist so there is no trend and whitespace scores are low overall (usage.LIVE_DATA.months_of_data, data_issues short_history)",
+            "No blockers on the support side \u2014 zero tickets, zero open, no P1/P2 and no CSAT signal \u2014 but equally no relationship evidence, and there are no open opportunities to build on (support.open_count, support.tickets_12m, support.csat_n_12m, opp.open_count, notes.count)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 2.72,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 110,
+        "issues": 2,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 2.72,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 2.72,
+      "duration_s": 5.771,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6769,
+          "output_tokens": 1288,
+          "cached": false,
+          "seconds": 5.77,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 8.491,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "20 statements checked, 17 passed, 3 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 8.492,
+      "duration_s": 1.357,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 3124,
+          "output_tokens": 184,
+          "cached": false,
+          "seconds": 1.36,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 2
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 9.85,
+      "duration_s": 0.01,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

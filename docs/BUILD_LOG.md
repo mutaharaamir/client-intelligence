@@ -34,7 +34,7 @@ with our runtime prompt *replacing* Claude Code's system prompt, tools disabled,
 not loaded, run from an empty temp dir. It exercises the real prompts and JSON parsing; it does **not**
 exercise the `anthropic`/`openai` SDK adapters. Opt-in only (`LLM_PROVIDER=claude_cli`).
 
-What the first real runs found, each fixed and covered by a regression test:
+What the first real runs found, each fixed (all but the `as_of` fix are covered by a regression test):
 - **Bare fact ids in `cites`.** The writer put `usage.STREAM.yoy_pct` in its cites list instead of a row
   citation; the verifier (correctly, by its rules) removed 6 of 23 bullets in the Brenmoor briefing,
   including the streaming contradiction, the most important finding. Fix: a *format-only* normalisation
@@ -123,3 +123,34 @@ note-citation removals gone.
   line and the ⚠ marks on flagged statements. Eval no longer requires the section.
 - The committed sample briefings were split with a one-off script (section moved verbatim), not re-generated,
   so their LLM output is unchanged.
+
+## Review fixes: verifier number matching, negative day counts
+- **Verifier loophole.** A number in the prose was allowed if it appeared anywhere in the cited record's text,
+  as a substring. Digits inside dates and IDs counted, so "Renewal is 3 months late and worth 2 million",
+  citing a contract row, was kept. Now only whole numbers written in the record's text count; dates and record
+  IDs are removed first. Regression test: `test_verifier_rejects_digits_taken_from_dates_and_ids_in_cited_text`.
+- **Negative day counts.** `contract.days_to_notice_deadline` and `opp.<id>.days_to_expected_close` went
+  negative once the date had passed, and writers produced "the notice deadline passed **-31 days** ago"
+  (10 instances across the DeepSeek sample briefings). A passed date now gets `days_since_notice_deadline` /
+  `days_past_expected_close` (positive) plus `contract.notice_deadline_passed`, and the snapshot row says
+  "passed N days ago". A test checks that no `days` fact is negative for any client.
+- No prompt changed. The fake-provider run of all 100 client/trigger pairs passes the number scan, with no
+  negative day counts. The Haiku and DeepSeek run 2 sample briefings predate this fix.
+- **DeepSeek run 3** (`eval/runs/deepseek-run3/`), live, after the fixes: 9/11. No negative day counts (run 2
+  had 6), numbers 11/11. R2 failed must_cite: the writer typed rendered numbers without placeholders, and 14 of
+  19 statements were removed. C005 failed sections: the draft had no sections, which three re-runs did not
+  reproduce; the likely cause is the key-by-key salvage in `writer.py`. Follow-ups: salvage per section or
+  bullet, and save the raw writer reply in the trace.
+
+## Writer hardening (after DeepSeek run 3)
+- `writer.py` used to salvage a reply that failed validation one top-level key at a time, so a single
+  malformed bullet dropped the whole `sections` list (likely cause of C005 in run 3). `salvage_draft` now
+  validates each section and bullet on its own. Format repairs only: a bare string becomes a bullet, and a
+  single citation string becomes a list. Every salvaged bullet still goes through the verifier. Dropped items
+  are listed in `verification.md` as "malformed writer output" and in `trace.json`.
+- `trace.json` now stores each LLM call's raw reply (`reply`), because run 3's C005 couldn't be diagnosed
+  without it.
+- Tests: `test_salvage_keeps_valid_bullets_when_one_is_malformed`, `test_salvage_passes_valid_reply_through_unchanged`,
+  `test_malformed_writer_items_reported_and_raw_reply_traced` (68 pass).
+- DeepSeek run 4 (`eval/runs/deepseek-run4/`, R2 and C005 only): both pass. Neither reply needed salvaging, so
+  this shows variance, not the fix working; the unit tests cover the salvage.

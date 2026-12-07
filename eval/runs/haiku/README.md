@@ -68,7 +68,7 @@ flags.
 
 ## What the first real runs broke
 
-Each item was fixed and got a regression test. Details are in [`docs/BUILD_LOG.md`](../../../docs/BUILD_LOG.md).
+Each item was fixed. All but the `as_of` fix got a regression test. Details are in [`docs/BUILD_LOG.md`](../../../docs/BUILD_LOG.md).
 
 - **Bare fact ids.** The writer cited bare fact ids, and the verifier removed 6 of 23 bullets in the Brenmoor
   briefing, including the streaming contradiction. The verifier now normalises real ids; invented ids still

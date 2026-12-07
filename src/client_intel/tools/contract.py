@@ -136,14 +136,20 @@ def contract_status(ctx: ToolContext) -> ToolResult:
             "Notice deadline (end date minus notice period)",
             src,
         )
-        add(
-            "days_to_notice_deadline",
-            (notice_deadline - as_of).days,
-            "days",
-            "Days until notice deadline",
-            src,
-            note="negative = deadline already passed",
-        )
+        # Day counts are never negative: a passed deadline gets its own "days since" fact, so the writer
+        # cannot produce "passed -31 days ago".
+        days_left = (notice_deadline - as_of).days
+        add("notice_deadline_passed", days_left < 0, "bool", "Notice deadline has already passed", src)
+        if days_left >= 0:
+            add("days_to_notice_deadline", days_left, "days", "Days until notice deadline", src)
+        else:
+            add(
+                "days_since_notice_deadline",
+                -days_left,
+                "days",
+                "Days since the notice deadline passed",
+                src,
+            )
         cl = lines[lines["contract_id"] == c.contract_id]
         data["current_lines"] = []
         for ln in cl.itertuples():

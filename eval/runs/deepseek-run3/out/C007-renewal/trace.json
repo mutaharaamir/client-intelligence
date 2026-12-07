@@ -1,0 +1,352 @@
+{
+  "totals": {
+    "seconds": 10.96,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 16778,
+    "output_tokens": 2125,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.286,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.286,
+      "duration_s": 0.009,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "C007",
+        "status": "resolved",
+        "client_id": "C007",
+        "client_name": "Varrow Racing Authority",
+        "score": 1.0,
+        "method": "id",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.295,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "renewal",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.295,
+      "duration_s": 0.772,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.295,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-4_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.297,
+      "duration_s": 0.016,
+      "thread": "ThreadPoolExecutor-4_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.305,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-4_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 14,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.313,
+      "duration_s": 0.032,
+      "thread": "ThreadPoolExecutor-4_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 36,
+        "rows_used": 72,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.324,
+      "duration_s": 0.002,
+      "thread": "ThreadPoolExecutor-4_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.325,
+      "duration_s": 0.011,
+      "thread": "ThreadPoolExecutor-4_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 10,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.336,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-4_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.345,
+      "duration_s": 0.722,
+      "thread": "ThreadPoolExecutor-4_1",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 838,
+          "output_tokens": 122,
+          "cached": false,
+          "seconds": 0.72,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 2,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.067,
+      "duration_s": 2.692,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 3754,
+          "output_tokens": 426,
+          "cached": false,
+          "seconds": 2.69,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with the fact that the account is currently out of contract \u2014 the last signed agreement lapsed a month ago and the pending renewal has been sat unsigned past its start date \u2014 then assess whether the +5.8% uplift is supportable against usage mix.",
+          "lead_findings": [
+            "No signed contract is in force and the last one ended 32 days ago, while the pending contract's start date passed 31 days without signature (contract.in_force, contract.last_contract_end_date, contract.days_since_last_contract_end, contract.pending.days_past_start)",
+            "The renewal opportunity O-0005 is still in Negotiation 32 days past its expected close date, so the paper is drafted but nothing is signed (contract.renewal_opp.stage, opp.O-0005.days_past_expected_close, contract.pending.arr_eur)",
+            "Proposed renewal is +5.8% (\u20ac200,000 vs \u20ac189,000) \u2014 supportable on LIVE_DATA API calls up 16.9% year on year and STATS_ARCHIVE up 3.4%, but undercut by INTEGRITY demand down 6.0% and only 1 month over included volume with ~\u20ac90 overage in 12m (contract.renewal_opp.vs_current_arr_pct, usage.LIVE_DATA.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, usage.INTEGRITY.yoy_pct, usage.INTEGRITY.est_overage_eur_12m)",
+            "Support is quiet \u2014 no open tickets, no P1/P2 in 12 months, CSAT 4.33 over 12m \u2014 so the renewal risk is administrative (unsigned paperwork, usage with no contract line), not satisfaction (support.open_count, support.p1_12m, support.csat_avg_12m, support.csat_n_12m)"
+          ],
+          "rep_claims": [],
+          "extra_tools": [
+            "whitespace"
+          ]
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "extra_tools",
+      "start_s": 3.759,
+      "duration_s": 0.051,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "whitespace"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 3.759,
+      "duration_s": 0.051,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 35,
+        "rows_used": 5,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 3.81,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 119,
+        "issues": 6,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 3.81,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-009",
+            "quote": "Renewal terms agreed commercially; their legal team is reviewing the data-rights clause.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-009",
+            "quote": "They want service to continue without interruption after 30 September while legal review completes.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 3.81,
+      "duration_s": 6.277,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 7964,
+          "output_tokens": 1518,
+          "cached": false,
+          "seconds": 6.28,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 10.087,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "17 statements checked, 15 passed, 2 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 10.089,
+      "duration_s": 0.858,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4222,
+          "output_tokens": 59,
+          "cached": false,
+          "seconds": 0.86,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 1
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 10.947,
+      "duration_s": 0.011,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

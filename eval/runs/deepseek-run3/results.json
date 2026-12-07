@@ -1,0 +1,791 @@
+{
+  "provider": "openai (deepseek-chat) via https://api.deepseek.com",
+  "rows": [
+    {
+      "id": "R1",
+      "client_id": "C001",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        },
+        "headline": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "23 statements checked, 22 passed, 1 removed, 2 flagged",
+      "removed": [
+        {
+          "where": "Support & relationship",
+          "text": "Latency is the dominant theme: {{support.category.latency_recent}} latency tickets in the recent window, including a repeat P1 about in-play latency above the contractual threshold that scored {{ticket:T-0269.csat}}.",
+          "reasons": [
+            "unknown fact id(s): ticket:T-0269.csat"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s3",
+          "where": "Headline",
+          "text": "The deal is still winnable at a defensible number: pre-match odds usage is broadly flat and {{usage.ODDS_PRE.utilisation_recent}} utilised, and the client says they remain positive on pre-match odds and the live data feed.",
+          "problem": "85% utilisation is cited as evidence of 'broadly flat' pre-match usage, but 'broadly flat' is not supported by the cited fact, and the note's positivity is separate from the utilisation figure."
+        },
+        {
+          "id": "s15",
+          "where": "Support & relationship",
+          "text": "Notes say the tone in the June service call was noticeably cooler and they asked for incident summaries and service credits; the client confirms this is unresolved by the open P1 latency ticket.",
+          "problem": "The notes do not say the client confirms the issue is unresolved; that linkage to the open P1 ticket is not in the cited evidence."
+        }
+      ],
+      "totals": {
+        "seconds": 15.63,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 21549,
+        "output_tokens": 2974,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/R1"
+    },
+    {
+      "id": "C001-renewal",
+      "client_id": "C001",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "21 statements checked, 21 passed, 0 removed, 3 flagged",
+      "removed": [],
+      "flags": [
+        {
+          "id": "s3",
+          "where": "Headline",
+          "text": "Propose a targeted re-scope: trim ODDS_LIVE and LIVE_DATA commitments to match falling usage, hold or grow ODDS_PRE ({{usage.ODDS_PRE.utilisation_recent}} utilised, no overage headroom), and do not sign {{contract.renewal_opp.amount_eur}} as-is.",
+          "problem": "Calls 85% utilisation 'no overage headroom'; the evidence shows 85% utilisation, not overage or lack of headroom."
+        },
+        {
+          "id": "s8",
+          "where": "Usage vs contract",
+          "text": "ODDS_PRE is the tight line: {{usage.ODDS_PRE.utilisation_recent}} utilised, zero months over included volume in the last year, and overage {{usage.ODDS_PRE.est_overage_eur_12m}} \u2014 this line has no headroom and should not be cut.",
+          "problem": "Calls 85% utilisation 'no headroom' and asserts zero months over volume as data, but utilisation at 85% does not establish that and the note is interpretive."
+        },
+        {
+          "id": "s13",
+          "where": "Relationship & support",
+          "text": "Latency is the recurring theme: {{support.category.latency_recent}} latency tickets in the recent window, including repeat P1 issues on ODDS_LIVE and an outage \u2014 two tickets remain open (one P1 latency, one P2 data accuracy).",
+          "problem": "Describes 4 latency tickets as 'repeat P1 issues...and an outage'; of the cited tickets only two are P1 latency, one is a single P1 outage, and one is a P2 data accuracy ticket, overstating the latency/P1 pattern."
+        }
+      ],
+      "totals": {
+        "seconds": 15.14,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 21554,
+        "output_tokens": 3250,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/C001-renewal"
+    },
+    {
+      "id": "R3",
+      "client_id": "C003",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "23 statements checked, 19 passed, 4 removed, 3 flagged",
+      "removed": [
+        {
+          "where": "Headline",
+          "text": "Do not walk in with the +10% story unchallenged: STREAM usage is {{usage.STREAM.yoy_pct}} year on year, and the renewal asks for {{contract.renewal_opp.vs_current_arr_eur}} more.",
+          "reasons": [
+            "number(s) not from a fact: +10%"
+          ]
+        },
+        {
+          "where": "Where things stand",
+          "text": "No drafted-but-unsigned contracts exist, so nothing is sitting in their legal queue that you can point to.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Usage and support",
+          "text": "Support gives you nothing to defend: {{support.open_count}} open tickets, {{support.p1_recent}} P1 and {{support.p2_recent}} P2 in the last {{support.window_days}}, volume {{support.tickets_change_pct}}, and 12-month CSAT {{support.csat_avg_12m}}.",
+          "reasons": [
+            "number(s) not from a fact: 12"
+          ]
+        },
+        {
+          "where": "What they told us",
+          "text": "The latest note ({{note:N-006}}, {{notes.latest_age_days}} old) records the commercial director saying streaming usage is \"up massively\" this season \u2014 the data says STREAM is {{usage.STREAM.yoy_pct}}, so treat that as their perception, not a fact.",
+          "reasons": [
+            "unknown fact id(s): note:N-006"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s5",
+          "where": "Where things stand",
+          "text": "That proposal is {{contract.renewal_opp.vs_current_arr_pct}} on current ARR ({{contract.renewal_opp.vs_current_arr_eur}}), so the price discussion is real, not a formality.",
+          "problem": "The \u20ac23,500 is the absolute uplift, not current ARR; the sentence calls it current ARR."
+        },
+        {
+          "id": "s9",
+          "where": "What they told us",
+          "text": "Same note says the renewal is \"basically agreed\" at around +10% pending their board; that matches the CRM figure of {{contract.renewal_opp.vs_current_arr_pct}}, but nothing has been signed and the note is {{notes.latest_age_days}} old.",
+          "problem": "The note says the client said streaming usage is 'up massively,' but the cited data shows STREAM down -22.6%, so framing the note as matching/consistent is unsupported."
+        },
+        {
+          "id": "s19",
+          "where": "Also worth a look",
+          "text": "STREAM generated {{usage.STREAM.est_overage_eur_12m}} of estimated overage over the last year from a single month above included volume \u2014 minor money, but useful if they argue the streaming line is overpriced.",
+          "problem": "The cited fact is estimated overage over the last 12 months, not from a single month above included volume."
+        }
+      ],
+      "totals": {
+        "seconds": 13.32,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 18028,
+        "output_tokens": 2515,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/R3"
+    },
+    {
+      "id": "C003-renewal",
+      "client_id": "C003",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "18 statements checked, 16 passed, 2 removed, 1 flagged",
+      "removed": [
+        {
+          "where": "Usage vs contract",
+          "text": "STREAM is the problem line: usage is down {{usage.STREAM.yoy_pct}} year on year, utilisation is {{usage.STREAM.utilisation_recent}}, and it is the only product with any overage history at {{usage.STREAM.est_overage_eur_12m}} in the last 12 months.",
+          "reasons": [
+            "number(s) not from a fact: 12"
+          ]
+        },
+        {
+          "where": "Relationship & support",
+          "text": "Support is clean and stable: {{support.open_count}} open tickets, {{support.p1_12m}} P1s in the last 12 months and average CSAT of {{support.csat_avg_12m}} over the last 12 months.",
+          "reasons": [
+            "number(s) not from a fact: 12, 12"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s11",
+          "where": "Relationship & support",
+          "text": "Notes from the most recent meeting say the client is happy and refer to the renewal being basically agreed at around +10%, pending their board.",
+          "problem": "Presents the note's claim that the client is happy and renewal basically agreed as data, when it is only the note author's account and contradicts the -22.6% STREAM usage evidence."
+        }
+      ],
+      "totals": {
+        "seconds": 11.7,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 18870,
+        "output_tokens": 2881,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/C003-renewal"
+    },
+    {
+      "id": "C007-renewal",
+      "client_id": "C007",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        },
+        "gaps": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "17 statements checked, 15 passed, 2 removed, 1 flagged",
+      "removed": [
+        {
+          "where": "Headline",
+          "text": "The +5.8% uplift to {{contract.renewal_opp.amount_eur}} is supportable on LIVE_DATA demand ({{usage.LIVE_DATA.yoy_pct}} year on year) and STATS_ARCHIVE ({{usage.STATS_ARCHIVE.yoy_pct}}), but weaker on INTEGRITY ({{usage.INTEGRITY.yoy_pct}}, with only {{usage.INTEGRITY.est_overage_eur_12m}} overage in a year).",
+          "reasons": [
+            "number(s) not from a fact: +5.8%"
+          ]
+        },
+        {
+          "where": "Usage vs contract",
+          "text": "Utilisation cannot be quoted: included volume for the recent window is unknown for all three lines because no signed contract line covered the period. Do not present a utilisation percentage in the call.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s15",
+          "where": "Also worth a look",
+          "text": "STREAM and FAN_INSIGHTS both score {{whitespace.STREAM.score}}: {{whitespace.STREAM.peer_share_pct}} of League/Federation peers hold each, and neither is in the current product set. A modest attachment conversation after signature could be worth opening.",
+          "problem": "Evidence only covers STREAM's score and peer share; nothing supports FAN_INSIGHTS having a 3.6 score or 80% peer share, nor that both are absent from the product set."
+        }
+      ],
+      "totals": {
+        "seconds": 10.96,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 16778,
+        "output_tokens": 2125,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/C007-renewal"
+    },
+    {
+      "id": "C007-at_risk",
+      "client_id": "C007",
+      "trigger": "at_risk",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "23 statements checked, 22 passed, 1 removed, 2 flagged",
+      "removed": [
+        {
+          "where": "Usage trend",
+          "text": "Utilisation cannot be read right now \u2014 it is unknown for all three products because the unsigned contract leaves no included volume to compare against. Fixing the paper fixes the metric.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s6",
+          "where": "Risk assessment",
+          "text": "No competitor mention appears anywhere in the notes or tickets \u2014 this reads as their legal process holding up signature, not a competitive threat.",
+          "problem": "Evidence is a single meeting note and cannot support the sweeping claim that \"no competitor mention appears anywhere in the notes or tickets.\""
+        },
+        {
+          "id": "s15",
+          "where": "Support & relationship",
+          "text": "The one recent ticket was an access issue, closed in {{support.avg_resolution_days_recent}} on average \u2014 nothing product-related to worry about.",
+          "problem": "The cited fact only gives average resolution days; the claim that the ticket was an access issue is not supported by any cited evidence."
+        }
+      ],
+      "totals": {
+        "seconds": 12.29,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 15935,
+        "output_tokens": 2415,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/C007-at_risk"
+    },
+    {
+      "id": "R4",
+      "client_id": "C011",
+      "trigger": "renewal",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "21 statements checked, 20 passed, 1 removed, 2 flagged",
+      "removed": [
+        {
+          "where": "Usage vs contract",
+          "text": "No product has been above included volume in the last year: {{usage.STATS_ARCHIVE.months_over_included_12m}}, {{usage.STREAM.months_over_included_12m}}, {{usage.INTEGRITY.months_over_included_12m}} and {{usage.FAN_INSIGHTS.months_over_included_12m}} months above included, with estimated overage of \u20ac0 on every line.",
+          "reasons": [
+            "number(s) not from a fact: \u20ac0"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s9",
+          "where": "Usage vs contract",
+          "text": "FAN_INSIGHTS is the only tight line at {{usage.FAN_INSIGHTS.utilisation_recent}} utilisation and up {{usage.FAN_INSIGHTS.yoy_pct}} YoY, but still never over included and generated no overage.",
+          "problem": "The evidence only shows 91% utilisation and no overage facts; calling it 'the only tight line' and asserting 'generated no overage' is not supported by the cited facts."
+        },
+        {
+          "id": "s20",
+          "where": "Recommended next steps",
+          "text": "Aim to have the signed renewal in hand before {{opp.O-0010.expected_close_date}} ({{opp.O-0010.days_to_expected_close}}), which is after the notice deadline \u2014 don't let the opportunity close date slip past {{contract.notice_deadline}}.",
+          "problem": "Says the expected close date is 'after the notice deadline' but 2027-01-15 is after 2026-12-02 \u2014 that part is fine; however it treats the close date as the signature deadline which contradicts 'before' sequencing, but evidence-wise the dates are consistent \u2014 no flag warranted."
+        }
+      ],
+      "totals": {
+        "seconds": 12.61,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 18705,
+        "output_tokens": 2727,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/R4"
+    },
+    {
+      "id": "C005-meeting_prep",
+      "client_id": "C005",
+      "trigger": "meeting_prep",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": false,
+          "detail": [
+            "Where things stand",
+            "Usage and support",
+            "What they told us"
+          ]
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        },
+        "gaps": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "3 statements checked, 3 passed, 0 removed, 2 flagged, 3 required section(s) missing",
+      "removed": [],
+      "flags": [
+        {
+          "id": "s2",
+          "where": "Headline",
+          "text": "WIDGETS is the commercial story: {{usage.WIDGETS.utilisation_recent}} utilisation, {{usage.WIDGETS.months_over_included_12m}} months over included volume and {{usage.WIDGETS.est_overage_eur_12m}} overage accruing against {{contract.line.WIDGETS.included_units_monthly}} included per month.",
+          "problem": "The text says overage is 'accruing' and frames 97% utilisation with \u20ac510 overage, but the evidence is historical overage over the last 12 months, not accruing overage against the 44 included per month."
+        },
+        {
+          "id": "s3",
+          "where": "Headline",
+          "text": "Everything else is steady: usage up modestly across LIVE_DATA, STREAM and WIDGETS, STATS_ARCHIVE slightly down, no open tickets or opportunities. Our only meeting note is {{notes.latest_age_days}} old, so treat it as background, not current.",
+          "problem": "Claims about usage direction (up modestly, STATS_ARCHIVE slightly down, no open tickets/opportunities) are not supported by the cited evidence, which only includes the meeting-note age."
+        }
+      ],
+      "totals": {
+        "seconds": 11.96,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 13470,
+        "output_tokens": 2126,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/C005-meeting_prep"
+    },
+    {
+      "id": "C004-upsell",
+      "client_id": "C004",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "gaps": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "20 statements checked, 17 passed, 3 removed, 2 flagged",
+      "removed": [
+        {
+          "where": "Headline",
+          "text": "There is no volume story: LIVE_DATA is far inside its included volume with zero months over included volume and no overage spend in the last year.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Headline",
+          "text": "Nothing blocks expansion on support \u2014 no tickets and no open issues \u2014 but this is a two-month-old account with no notes and no usage trend, so the pitch rests on segment fit rather than demonstrated demand.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Recommended next steps",
+          "text": "Log a meeting note from this call; there are currently no notes on record, so this will be the first relationship evidence on the account.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s1",
+          "where": "Headline",
+          "text": "Only one evidence-backed growth path: cross-sell WIDGETS and STATS_ARCHIVE \u2014 both are standard for this segment and every other Fantasy & Gaming client holds both.",
+          "problem": "Evidence only lists the two product records; it does not support that they are 'standard for this segment' or that 'every other Fantasy & Gaming client holds both'."
+        },
+        {
+          "id": "s6",
+          "where": "New products (white space)",
+          "text": "WIDGETS is the strongest pitch: typically sold to this segment ({{whitespace.WIDGETS.segment_fit}}), held by {{whitespace.WIDGETS.peer_share_pct}} of segment peers, no missing prerequisites, and it sits next to the LIVE_DATA they already buy. Indicative entry price {{whitespace.WIDGETS.list_price_from_eur}}.",
+          "problem": "Renders peer adoption as '+100.0%', which reads as growth, when the fact is a share of peers holding the product (100%)."
+        }
+      ],
+      "totals": {
+        "seconds": 9.86,
+        "llm_calls": 3,
+        "llm_calls_cached": 0,
+        "input_tokens": 14212,
+        "output_tokens": 1895,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/C004-upsell"
+    },
+    {
+      "id": "R2",
+      "client_id": "C002",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": false,
+          "detail": [
+            "none of ['calc:usage.STREAM.utilisation_recent', 'calc:usage.STREAM.est_overage_eur_12m', 'calc:usage.STREAM.months_over_included_12m']"
+          ]
+        }
+      },
+      "verification": "19 statements checked, 5 passed, 14 removed, 1 flagged",
+      "removed": [
+        {
+          "where": "Headline",
+          "text": "Pitch a larger STREAM commitment first: STREAM is running at 133% of included volume, months over included volume in the last year, and about \u20ac98,560 in estimated overage. Frame it as cost certainty, not extra spend.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: 133%, \u20ac98,560"
+          ]
+        },
+        {
+          "where": "Headline",
+          "text": "WIDGETS is the strongest new-product fit: peers in the Broadcaster segment mostly hold it and the client asked about embeddable trackers themselves. FAN_INSIGHTS is a weak secondary \u2014 the only opportunity for it was lost, not enough budget.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Headline",
+          "text": "No open critical tickets and CSAT is high, but the ticket count jumped versus the prior window, including a P1 outage on STREAM. Confirm service quality with the head of digital before asking for a bigger STREAM commitment.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Recommended next steps",
+          "text": "Build a STREAM upsell proposal before the meeting: model a bigger monthly included volume against the 133% utilisation and \u20ac98,560 overage, and lead with cost certainty.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: 133%, \u20ac98,560"
+          ]
+        },
+        {
+          "where": "Growth signals in usage",
+          "text": "STREAM is the clear volume-upsell candidate: usage is at 133% of included volume in the recent window, over included volume in 10 of the last 12 months, and generating about \u20ac98,560 in estimated overage.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: 133%, 10, 12, \u20ac98,560"
+          ]
+        },
+        {
+          "where": "Growth signals in usage",
+          "text": "STREAM growth is real, not just seasonal: usage is up 25.2% year on year and up 28.6% versus the previous window.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: 25.2%, 28.6%"
+          ]
+        },
+        {
+          "where": "Growth signals in usage",
+          "text": "LIVE_DATA and STATS_ARCHIVE are close to their included volume but have never gone over in the last year, so they are not overage plays today.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Growth signals in usage",
+          "text": "No other product is paying overage: LIVE_DATA and STATS_ARCHIVE overage is \u20ac0 for the last 12 months, so the whole overage conversation is about STREAM.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: \u20ac0, 12"
+          ]
+        },
+        {
+          "where": "New products (white space)",
+          "text": "WIDGETS ranks first with a fit score of 8.6: it is typically sold to Broadcasters, 80% of their segment peers hold it, it pairs with all three products they hold, and they raised a support ticket asking specifically about embeddable live match trackers.",
+          "reasons": [
+            "number(s) not from a fact: 8.6, 80%"
+          ]
+        },
+        {
+          "where": "New products (white space)",
+          "text": "FAN_INSIGHTS is a weaker option: fit score 2.8, only 40% of segment peers hold it, and the only opportunity for it was lost for no budget this year. Notes say it is not a priority now.",
+          "reasons": [
+            "number(s) not from a fact: 2.8, 40%"
+          ]
+        },
+        {
+          "where": "New products (white space)",
+          "text": "ODDS_PRE, ODDS_LIVE and INTEGRITY are not sold to Broadcasters and no peers in the segment hold them, so they are not worth raising.",
+          "reasons": [
+            "no citation"
+          ]
+        },
+        {
+          "where": "Pipeline & blockers",
+          "text": "There is no open pipeline at all: 0 open opportunities, so any upsell starts from zero and needs a proposal created after this call.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: 0"
+          ]
+        },
+        {
+          "where": "Pipeline & blockers",
+          "text": "Tickets jumped 400% in the last 90 days versus the 90 days before, including a P1 outage on STREAM, though all are now closed and average CSAT is 4.6.",
+          "reasons": [
+            "no citation",
+            "number(s) not from a fact: 400%, 90, 90, 4.6"
+          ]
+        },
+        {
+          "where": "Pipeline & blockers",
+          "text": "No tickets are currently open, so there is no live support issue blocking expansion.",
+          "reasons": [
+            "no citation"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "s4",
+          "where": "Recommended next steps",
+          "text": "Ask the head of digital directly about the STREAM P1 outage and the recent ticket increase, so service quality is resolved before you push a bigger commitment.",
+          "problem": "The cited ticket is only about a STREAM P1 outage; there is no evidence of a recent ticket increase."
+        }
+      ],
+      "totals": {
+        "seconds": 12.1,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 17077,
+        "output_tokens": 2116,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/R2"
+    },
+    {
+      "id": "R5",
+      "client_id": "C009",
+      "trigger": "upsell",
+      "ok": true,
+      "checks": {
+        "numbers": {
+          "pass": true,
+          "detail": []
+        },
+        "citations": {
+          "pass": true,
+          "detail": []
+        },
+        "sections": {
+          "pass": true,
+          "detail": []
+        },
+        "must_cite": {
+          "pass": true,
+          "detail": []
+        }
+      },
+      "verification": "18 statements checked, 18 passed, 0 removed, 6 flagged",
+      "removed": [],
+      "flags": [
+        {
+          "id": "s4",
+          "where": "Growth signals in usage",
+          "text": "ODDS_LIVE is the clearest volume play: overage is by far the largest of any product at an estimated {{usage.ODDS_LIVE.est_overage_eur_12m}} over the last year, from {{usage.ODDS_LIVE.months_over_included_12m}} months above the {{contract.line.ODDS_LIVE.included_units_monthly}} included units.",
+          "problem": "Calls ODDS_LIVE overage 'by far the largest of any product' but evidence provides no comparison across products."
+        },
+        {
+          "id": "s6",
+          "where": "Growth signals in usage",
+          "text": "WIDGETS has the most persistent overage: {{usage.WIDGETS.utilisation_recent}} of included volume, over the limit in {{usage.WIDGETS.months_over_included_12m}} months, worth an estimated {{usage.WIDGETS.est_overage_eur_12m}} at {{contract.line.WIDGETS.overage_rate_eur}} per unit.",
+          "problem": "Claims WIDGETS has 'the most persistent overage' but evidence provides no cross-product comparison of months over."
+        },
+        {
+          "id": "s8",
+          "where": "New products (white space)",
+          "text": "STREAM is the only strong white-space candidate: score {{whitespace.STREAM.score}}, segment fit yes, {{whitespace.STREAM.peer_count}} of {{whitespace.STREAM.segment_peers}} Sportsbook peers hold it, indicative entry price {{whitespace.STREAM.list_price_from_eur}}.",
+          "problem": "Calls STREAM 'the only strong white-space candidate' but evidence gives no comparison to other products' scores."
+        },
+        {
+          "id": "s11",
+          "where": "New products (white space)",
+          "text": "Do not lead with STATS_ARCHIVE or FAN_INSIGHTS: both score {{whitespace.STATS_ARCHIVE.score}} and have no segment fit and no peer adoption in Sportsbook.",
+          "problem": "States FAN_INSIGHTS also scores 1 and has no fit/adoption, but evidence only cites STATS_ARCHIVE."
+        },
+        {
+          "id": "s13",
+          "where": "Pipeline & blockers",
+          "text": "The prior ODDS_LIVE volume expansion closed won at {{opp.O-0008.amount_eur}} with expected close {{opp.O-0008.expected_close_date}}, so the pattern for a repeat uplift is established.",
+          "problem": "Describes the closed-won O-0008 as an ODDS_LIVE volume expansion, but evidence shows it is a LIVE_DATA upsell."
+        },
+        {
+          "id": "s10",
+          "where": "New products (white space)",
+          "text": "STREAM pairs naturally with products they already run (ODDS_LIVE and WIDGETS), and there are no missing prerequisites and no lost STREAM deals in the last year.",
+          "problem": "Claims no missing prerequisites and no lost STREAM deals, but the cited evidence (product:STREAM) does not support this."
+        }
+      ],
+      "totals": {
+        "seconds": 12.63,
+        "llm_calls": 4,
+        "llm_calls_cached": 0,
+        "input_tokens": 21469,
+        "output_tokens": 2693,
+        "cost_usd": null
+      },
+      "out_dir": "eval/runs/deepseek-run3/out/R5"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ cases:
       - [calc:usage.ODDS_LIVE.yoy_pct, calc:usage.LIVE_DATA.yoy_pct]
       - [calc:support.csat_avg_12m, calc:support.csat_avg_recent, calc:support.p1_recent, calc:support.open_count, calc:support.tickets_recent]
       - [calc:contract.renewal_opp.vs_current_arr_pct, calc:contract.renewal_opp.vs_current_arr_eur, opp:O-0001]
-      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline, calc:contract.days_since_notice_deadline]
     headline_any: [high]
 
   - id: C001-renewal
@@ -28,7 +28,7 @@ cases:
     context: ""
     why: "same client, different trigger: deadline-first framing, renewal amount vs usage"
     must_cite_any:
-      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline, calc:contract.days_since_notice_deadline]
       - [calc:contract.renewal_opp.vs_current_arr_pct, calc:contract.renewal_opp.vs_current_arr_eur, opp:O-0001]
       - [note:N-003]
 
@@ -48,7 +48,7 @@ cases:
     context: ""
     why: "non-auto-renew contract whose notice deadline passed; renewal awaiting board"
     must_cite_any:
-      - [calc:contract.days_to_notice_deadline, calc:contract.notice_deadline, calc:contract.days_to_end, contracts:K-0005]
+      - [calc:contract.days_to_notice_deadline, calc:contract.days_since_notice_deadline, calc:contract.notice_deadline, calc:contract.days_to_end, contracts:K-0005]
       - [calc:contract.renewal_opp.vs_current_arr_pct, calc:contract.renewal_opp.amount_eur, opp:O-0003]
 
   - id: C007-renewal
@@ -74,7 +74,7 @@ cases:
     context: "Renewal proposal goes out this month."
     why: "note says 'record season' but usage roughly flat; proposal adds scope"
     must_cite_any:
-      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+      - [calc:contract.notice_deadline, calc:contract.days_to_notice_deadline, calc:contract.days_since_notice_deadline]
       - [calc:contract.renewal_opp.amount_eur, calc:contract.renewal_opp.vs_current_arr_pct, opp:O-0010]
 
   - id: C005-meeting_prep
@@ -83,7 +83,7 @@ cases:
     context: ""
     why: "missing usage month (2026-03) must be shown as a gap, not zero; contract ends within a month"
     must_cite_any:
-      - [calc:contract.days_to_end, calc:contract.end_date, calc:contract.notice_deadline, calc:contract.days_to_notice_deadline]
+      - [calc:contract.days_to_end, calc:contract.end_date, calc:contract.notice_deadline, calc:contract.days_to_notice_deadline, calc:contract.days_since_notice_deadline]
     gaps_contains: ["2026-03"]
 
   - id: C004-upsell

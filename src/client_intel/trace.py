@@ -51,6 +51,7 @@ class Tracer:
                     "cached": r.cached,
                     "seconds": r.seconds,
                     "cost_usd": cost,
+                    "reply": r.text,  # raw model reply, so a bad output can be diagnosed after the run
                 }
             )
 

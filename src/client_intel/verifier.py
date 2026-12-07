@@ -6,7 +6,8 @@ unsupported reaches the rep), listing keeps it honest (nothing is hidden), and n
 cheap and deterministic.
   1. every {{placeholder}} resolves to a fact in the evidence
   2. no literal numbers in the prose. Allowed: P1-P4 priority labels, cited record IDs, dates that appear in
-     the evidence, and numbers that appear verbatim in the text of a record the bullet cites (e.g. a quote)
+     the evidence, and numbers written as whole numbers in the text of a record the bullet cites (e.g. a
+     quote). Digits inside that record's dates and IDs do not count
   3. every bullet has at least one citation (placeholders count), and every citation exists in the evidence
   4. required sections are present (missing ones are flagged; nothing to remove)
 
@@ -75,6 +76,19 @@ def normalise_cites(b: Bullet, facts: FactTable) -> Bullet:
     return b.model_copy(update={"cites": list(dict.fromkeys(out))})
 
 
+def _norm_number(tok: str) -> str:
+    """Normalise a number token for comparison: '€1,200' == '1200', '+20%' == '20%' == '20'."""
+    t = tok.strip(".,:/-").replace("−", "-").replace("€", "").replace(",", "").lstrip("+-")
+    return t.removesuffix("%")
+
+
+def cited_numbers(text: str) -> set[str]:
+    """Whole numbers written in the text of cited records (e.g. a figure quoted in a meeting note).
+    Dates and record IDs are removed first, so their digits never count: '3' does not match '2023-02-01'."""
+    text = RECORD_ID.sub(" ", DATE.sub(" ", text))
+    return {_norm_number(t) for t in NUMBER.findall(text) if re.search(r"\d", t)}
+
+
 def check_bullet(
     b: Bullet, facts: FactTable, row_text: dict[str, str], evidence_dates: set[str]
 ) -> list[str]:
@@ -95,7 +109,7 @@ def check_bullet(
             c.endswith(":" + rid) for c in facts.valid_rows
         ):
             prose = prose.replace(rid, " ")
-    cited_text = " ".join(row_text.get(c, "") for c in b.cites)
+    quoted = cited_numbers(" ".join(row_text.get(c, "") for c in b.cites))
     literals = []
     for tok in NUMBER.findall(prose):
         t = tok.strip(".,:/-")
@@ -103,7 +117,7 @@ def check_bullet(
             continue
         if DATE.fullmatch(t.lstrip("+-−")) and t.lstrip("+-−") in evidence_dates:
             continue
-        if t in cited_text:
+        if _norm_number(t) in quoted:
             continue
         literals.append(t)
     if literals:

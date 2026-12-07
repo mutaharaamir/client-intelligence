@@ -57,12 +57,21 @@ def opportunities(ctx: ToolContext) -> ToolResult:
         }
         if is_open:
             days = (r.expected_close_date - as_of).days
+            # Never a negative day count: an overdue opportunity gets a "days past" fact instead.
             facts.append(
                 Fact(
                     fact_id=f"{key}.days_to_expected_close",
                     value=days,
                     unit="days",
-                    label="Days until expected close (negative = overdue)",
+                    label="Days until expected close",
+                    source_rows=src,
+                )
+                if days >= 0
+                else Fact(
+                    fact_id=f"{key}.days_past_expected_close",
+                    value=-days,
+                    unit="days",
+                    label="Days since the expected close date passed (still open)",
                     source_rows=src,
                 )
             )

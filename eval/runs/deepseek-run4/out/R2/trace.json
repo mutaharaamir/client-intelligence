@@ -1,0 +1,365 @@
+{
+  "totals": {
+    "seconds": 16.84,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 21264,
+    "output_tokens": 2578,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.281,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.281,
+      "duration_s": 0.005,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Corvane Media",
+        "status": "resolved",
+        "client_id": "C002",
+        "client_name": "Corvane Media",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.285,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "upsell",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.286,
+      "duration_s": 1.34,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.286,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-1_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.287,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-1_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.295,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-1_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 25,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.302,
+      "duration_s": 0.031,
+      "thread": "ThreadPoolExecutor-1_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 36,
+        "rows_used": 72,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 0.315,
+      "duration_s": 0.045,
+      "thread": "ThreadPoolExecutor-1_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 35,
+        "rows_used": 5,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.319,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.36,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 23,
+        "rows_used": 22,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.366,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-1_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.366,
+      "duration_s": 1.259,
+      "thread": "ThreadPoolExecutor-1_2",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 1000,
+          "output_tokens": 365,
+          "cached": false,
+          "seconds": 1.26,
+          "cost_usd": null,
+          "reply": "{\"claims\": [{\"source\": \"note:N-005\", \"topic\": \"intent\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Corvane plans to launch a second-screen companion app in spring 2027.\"}, {\"source\": \"note:N-005\", \"topic\": \"intent\", \"product_id\": \"WIDGETS\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"They asked whether we have embeddable live match visualisations they could use instead of building their own.\"}, {\"source\": \"note:N-005\", \"topic\": \"intent\", \"product_id\": \"FAN_INSIGHTS\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Previous analytics proposal was declined last year for budget reasons; not a priority now.\"}, {\"source\": \"note:N-004\", \"topic\": \"usage\", \"product_id\": \"STREAM\", \"direction\": \"up\", \"stated_magnitude_pct\": null, \"quote\": \"Streaming is a big success for them, audience growing every month.\"}, {\"source\": \"note:N-004\", \"topic\": \"support\", \"product_id\": \"STREAM\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"They are worried about overage bills on streaming and want predictable costs.\"}, {\"source\": \"note:N-004\", \"topic\": \"usage\", \"product_id\": \"STATS_ARCHIVE\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Historical stats used heavily by their studio graphics team.\"}]}"
+        }
+      ],
+      "info": {
+        "claims": 6,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.627,
+      "duration_s": 2.981,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5647,
+          "output_tokens": 522,
+          "cached": false,
+          "seconds": 2.98,
+          "cost_usd": null,
+          "reply": "{\"focus\": \"Lead with STREAM as the clear expansion opportunity \u2014 heavy overage and strong growth \u2014 while framing WIDGETS as the strongest peer-validated new-product pitch, and note the healthy support/CSAT backdrop that makes an expansion conversation credible.\", \"lead_findings\": [\"STREAM is running far above included volume (10 of 12 months over, ~133% utilisation) with overage of about \u20ac98,560 in the last 12 months and +25.2% YoY growth \u2014 the single strongest volume increase case (usage.STREAM.utilisation_recent, usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m, usage.STREAM.yoy_pct)\", \"WIDGETS is the best-evidenced new-product fit: typically sold to Broadcasters, held by 4 of 5 segment peers, small entry price, and one inbound demand ticket (whitespace.WIDGETS.score, whitespace.WIDGETS.peer_share_pct, whitespace.WIDGETS.peer_count, whitespace.WIDGETS.list_price_from_eur, whitespace.WIDGETS.demand_tickets); FAN_INSIGHTS is a secondary option with weaker evidence (whitespace.FAN_INSIGHTS.score, whitespace.FAN_INSIGHTS.peer_share_pct)\", \"LIVE_DATA and STATS_ARCHIVE are healthy but growth is modest (+2.8% and +6.2% YoY) at high utilisation (83% and 87%) with no overage \u2014 potential but not yet a compelling uplift story (usage.LIVE_DATA.yoy_pct, usage.LIVE_DATA.utilisation_recent, usage.STATS_ARCHIVE.yoy_pct, usage.STATS_ARCHIVE.utilisation_recent)\", \"Blockers are limited: no open tickets, support volume up sharply (5 vs 1 in prior 90 days) with one P1 and one outage ticket in the last 90 days but strong CSAT (4.6) \u2014 reassure on outages/latency before pushing harder tiers; contract runs to 2027-05-31 with no auto-renew and a 90-day notice period (support.open_count, support.p1_recent, support.category.outage_recent, support.csat_avg_recent, contract.end_date, contract.notice_period_days)\"], \"rep_claims\": [], \"extra_tools\": []}"
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with STREAM as the clear expansion opportunity \u2014 heavy overage and strong growth \u2014 while framing WIDGETS as the strongest peer-validated new-product pitch, and note the healthy support/CSAT backdrop that makes an expansion conversation credible.",
+          "lead_findings": [
+            "STREAM is running far above included volume (10 of 12 months over, ~133% utilisation) with overage of about \u20ac98,560 in the last 12 months and +25.2% YoY growth \u2014 the single strongest volume increase case (usage.STREAM.utilisation_recent, usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m, usage.STREAM.yoy_pct)",
+            "WIDGETS is the best-evidenced new-product fit: typically sold to Broadcasters, held by 4 of 5 segment peers, small entry price, and one inbound demand ticket (whitespace.WIDGETS.score, whitespace.WIDGETS.peer_share_pct, whitespace.WIDGETS.peer_count, whitespace.WIDGETS.list_price_from_eur, whitespace.WIDGETS.demand_tickets); FAN_INSIGHTS is a secondary option with weaker evidence (whitespace.FAN_INSIGHTS.score, whitespace.FAN_INSIGHTS.peer_share_pct)",
+            "LIVE_DATA and STATS_ARCHIVE are healthy but growth is modest (+2.8% and +6.2% YoY) at high utilisation (83% and 87%) with no overage \u2014 potential but not yet a compelling uplift story (usage.LIVE_DATA.yoy_pct, usage.LIVE_DATA.utilisation_recent, usage.STATS_ARCHIVE.yoy_pct, usage.STATS_ARCHIVE.utilisation_recent)",
+            "Blockers are limited: no open tickets, support volume up sharply (5 vs 1 in prior 90 days) with one P1 and one outage ticket in the last 90 days but strong CSAT (4.6) \u2014 reassure on outages/latency before pushing harder tiers; contract runs to 2027-05-31 with no auto-renew and a 90-day notice period (support.open_count, support.p1_recent, support.category.outage_recent, support.csat_avg_recent, contract.end_date, contract.notice_period_days)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 4.607,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 133,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 4.608,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-005",
+            "quote": "Corvane plans to launch a second-screen companion app in spring 2027.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-005",
+            "quote": "They asked whether we have embeddable live match visualisations they could use instead of building their own.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-005",
+            "quote": "Previous analytics proposal was declined last year for budget reasons; not a priority now.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-004",
+            "quote": "Streaming is a big success for them, audience growing every month.",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-004",
+            "quote": "They are worried about overage bills on streaming and want predictable costs.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-004",
+            "quote": "Historical stats used heavily by their studio graphics team.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 4.609,
+      "duration_s": 10.871,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 9143,
+          "output_tokens": 1522,
+          "cached": false,
+          "seconds": 10.87,
+          "cost_usd": null,
+          "reply": "{\"headline\": [{\"text\": \"Two credible growth plays: re-tier STREAM, which runs at {{usage.STREAM.utilisation_recent}} utilisation with roughly {{usage.STREAM.est_overage_eur_12m}} overage over the last year, and pitch WIDGETS as a new product into their spring second-screen app.\", \"cites\": [\"note:N-005\"]}, {\"text\": \"Support is a healthy backdrop, not a blocker: {{support.open_count}} tickets open, CSAT {{support.csat_avg_recent}} in the last {{support.window_days}}, though a P1 STREAM outage landed recently and the ticket count jumped {{support.tickets_change_pct}}.\", \"cites\": [\"ticket:T-0247\"]}, {\"text\": \"Nothing is in pipeline \u2014 {{opp.open_count}} open opportunities \u2014 so this conversation has to open both deals from scratch before the notice deadline on {{contract.notice_deadline}}.\", \"cites\": []}], \"sections\": [{\"title\": \"Growth signals in usage\", \"bullets\": [{\"text\": \"STREAM is the clear volume case: {{usage.STREAM.months_over_included_12m}} of the last twelve months were above included volume, recent utilisation is {{usage.STREAM.utilisation_recent}}, and estimated overage was {{usage.STREAM.est_overage_eur_12m}}.\", \"cites\": []}, {\"text\": \"STREAM demand is still climbing: {{usage.STREAM.yoy_pct}} year on year and {{usage.STREAM.vs_prev_pct}} versus the previous window, so the current included {{contract.line.STREAM.included_units_monthly}} is structurally too low.\", \"cites\": []}, {\"text\": \"LIVE_DATA ({{usage.LIVE_DATA.utilisation_recent}} utilisation, {{usage.LIVE_DATA.yoy_pct}} YoY) and STATS_ARCHIVE ({{usage.STATS_ARCHIVE.utilisation_recent}} utilisation, {{usage.STATS_ARCHIVE.yoy_pct}} YoY) are both heavily used with {{usage.LIVE_DATA.est_overage_eur_12m}} and {{usage.STATS_ARCHIVE.est_overage_eur_12m}} overage \u2014 near the ceiling but no overage bill to point to yet.\", \"cites\": []}, {\"text\": \"Pitching a bigger STREAM allowance also answers their stated worry about unpredictable overage bills; notes from the check-in say they want predictable streaming costs.\", \"cites\": [\"note:N-004\"]}]}, {\"title\": \"New products (white space)\", \"bullets\": [{\"text\": \"WIDGETS is the strongest new-product pitch: fit score {{whitespace.WIDGETS.score}}, typically sold to Broadcasters, held by {{whitespace.WIDGETS.peer_count}} of {{whitespace.WIDGETS.segment_peers}} peers ({{whitespace.WIDGETS.peer_share_pct}}).\", \"cites\": []}, {\"text\": \"It is backed by real demand: a feature-request ticket asked about embeddable live match trackers for their second-screen app, and the planning note confirms the app launches in spring 2027 and that they'd rather buy than build.\", \"cites\": [\"ticket:T-0261\", \"note:N-005\"]}, {\"text\": \"Entry price is small at {{whitespace.WIDGETS.list_price_from_eur}} per year and it pairs naturally with the LIVE_DATA, STATS_ARCHIVE and STREAM they already hold \u2014 no prerequisites missing.\", \"cites\": [\"product:WIDGETS\"]}, {\"text\": \"FAN_INSIGHTS is secondary at best: fit score {{whitespace.FAN_INSIGHTS.score}}, {{whitespace.FAN_INSIGHTS.peer_share_pct}} peer adoption, and the prior {{opp.O-0002.amount_eur}} deal was closed lost \u2014 no budget, though the note now calls analytics not a priority.\", \"cites\": [\"opp:O-0002\", \"note:N-005\"]}]}, {\"title\": \"Pipeline & blockers\", \"bullets\": [{\"text\": \"Pipeline is empty \u2014 {{opp.open_count}} open opportunities and a {{contract.pending_count}} unsigned draft \u2014 so both the STREAM re-tier and the WIDGETS pitch need to be qualified fresh in this meeting.\", \"cites\": []}, {\"text\": \"Support volume ticked up ({{support.tickets_recent}} tickets in the last {{support.window_days}} vs {{support.tickets_previous}} before) with a P1 STREAM partial outage, so expect latency/outage questions before they commit more streaming budget.\", \"cites\": [\"ticket:T-0247\"]}, {\"text\": \"The outage ticket closed at CSAT {{support.csat_avg_recent}}, and with {{support.open_count}} tickets open there is no support blocker to clear first.\", \"cites\": []}, {\"text\": \"Timing risk: contract ends {{contract.end_date}} and does not auto-renew, so any new product or tier must be papered before the {{contract.notice_deadline}} notice deadline.\", \"cites\": [\"contracts:K-0004\"]}]}], \"check_before_you_go\": [{\"text\": \"The March check-in note is dated; if you cite their overage worry, confirm it still holds for their head of digital rather than leaning on a claim from months ago (though STREAM growth at {{usage.STREAM.yoy_pct}} does support that streaming is a success).\", \"cites\": [\"note:N-004\"]}], \"next_steps\": [{\"text\": \"Open the meeting with the STREAM numbers \u2014 {{usage.STREAM.utilisation_recent}} utilisation, {{usage.STREAM.est_overage_eur_12m}} overage \u2014 and propose a larger streaming allowance with predictable pricing.\", \"cites\": []}, {\"text\": \"Position WIDGETS directly against their spring second-screen app using their feature-request ticket, and confirm the app timeline and build-vs-buy decision with the head of digital.\", \"cites\": [\"ticket:T-0261\", \"note:N-005\"]}, {\"text\": \"Log a STREAM re-tier opportunity and a WIDGETS opportunity after the call so there is a pipeline before the contract notice deadline on {{contract.notice_deadline}}.\", \"cites\": [\"contracts:K-0004\"]}, {\"text\": \"Bring a one-pager on how the P1 STREAM outage on the secondary region was handled, to pre-empt reliability questions when arguing for more streaming volume.\", \"cites\": [\"ticket:T-0247\"]}, {\"text\": \"Confirm whether FAN_INSIGHTS is genuinely off the table now that the prior {{opp.O-0002.amount_eur}} deal was lost on budget, so you don't reopen a stale pitch.\", \"cites\": [\"opp:O-0002\", \"note:N-005\"]}], \"appendix\": []}"
+        }
+      ],
+      "info": {
+        "malformed_items_dropped": []
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 15.48,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "21 statements checked, 21 passed, 0 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 15.482,
+      "duration_s": 1.344,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5474,
+          "output_tokens": 169,
+          "cached": false,
+          "seconds": 1.34,
+          "cost_usd": null,
+          "reply": "{\"flags\": [{\"id\": \"s3\", \"problem\": \"0 open opportunities does not support the claim that both deals must be opened from scratch; there is no evidence about previously opened opportunities.\"}, {\"id\": \"s6\", \"problem\": \"83% and 87% utilisation are normal levels, not 'heavily used' with no overage; the statement implies near-ceiling stress the evidence doesn't show.\"}, {\"id\": \"s9\", \"problem\": \"The planning note says they asked about embeddable options rather than building their own, but does not confirm a 'buy rather than build' decision.\"}, {\"id\": \"s14\", \"problem\": \"CSAT 4.6 is the 90-day average, not the CSAT at which the outage ticket closed.\"}]}"
+        }
+      ],
+      "info": {
+        "flags": 4
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 16.826,
+      "duration_s": 0.01,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

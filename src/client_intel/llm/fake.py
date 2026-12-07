@@ -15,6 +15,7 @@ SECTION_PREFIXES = [
         ("renewal", "where things stand", "risk"),
         (
             "contract.days_to_notice_deadline",
+            "contract.days_since_notice_deadline",
             "contract.renewal_opp.vs_current_arr_pct",
             "contract.end_date",
             "contract.in_force",

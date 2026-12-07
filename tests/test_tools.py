@@ -70,6 +70,22 @@ def test_contract_dedupe_does_not_double_count_c006():
     assert f["contract.arr_eur"].value == 176000
 
 
+def test_passed_notice_deadline_is_days_since_not_negative_c003():
+    # K-0005 ends 2026-12-31 with 90 days' notice: deadline 2026-10-02, 30 days before as_of.
+    f, _ = facts("contract_status", "C003")
+    assert f["contract.notice_deadline"].value == "2026-10-02"
+    assert f["contract.notice_deadline_passed"].value is True
+    assert f["contract.days_since_notice_deadline"].value == 30
+    assert "contract.days_to_notice_deadline" not in f
+
+
+def test_overdue_opportunity_is_days_past_not_negative_c007():
+    # O-0005 is still in Negotiation; its expected close 2026-09-30 is 32 days before as_of.
+    f, _ = facts("opportunities", "C007")
+    assert f["opp.O-0005.days_past_expected_close"].value == 32
+    assert "opp.O-0005.days_to_expected_close" not in f
+
+
 # ---------- usage ----------
 def test_usage_c001_in_play_decline():
     f, _ = facts("usage_trend", "C001")
@@ -169,3 +185,12 @@ def test_every_tool_runs_for_every_client_and_cites_rows(tool):
         for fct in r.facts:
             if fct.value is not None and not fct.fact_id.startswith(("usage.window", "support.window")):
                 assert fct.source_rows, f"{tool}/{cid}: {fct.fact_id} has no source rows"
+
+
+def test_no_negative_day_counts_for_any_client():
+    """A negative day count renders as e.g. 'passed -31 days ago'; tools must emit a 'days since' fact."""
+    for cid in load()["clients"]["client_id"]:
+        for tool in sorted(REGISTRY):
+            for fct in run_tool(tool, cid).facts:
+                if fct.unit == "days" and fct.value is not None:
+                    assert fct.value >= 0, f"{tool}/{cid}: {fct.fact_id} = {fct.value}"

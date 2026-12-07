@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from .config import AS_OF, prompt
 from .facts import FactTable
 from .llm import LLM, complete_json
-from .models import Conflict, Draft, Plan, ToolResult
+from .models import Bullet, Conflict, Draft, Plan, Section, ToolResult
 
 
 def build_records(results: dict[str, ToolResult]) -> dict:
@@ -50,7 +50,7 @@ def write_draft(
     results: dict[str, ToolResult],
     checks: list[Conflict],
     rep_context: str,
-) -> tuple[Draft, list]:
+) -> tuple[Draft, list, list[str]]:
     payload = {
         "as_of": AS_OF.isoformat(),
         "trigger": sp["trigger"],
@@ -77,16 +77,66 @@ def write_draft(
         "data_issues": [f"{i.kind}: {i.detail}" for i in facts.issues],
     }
     obj, responses = complete_json(llm, "writer", prompt("writer"), payload, max_tokens=8000)
+    draft, dropped = salvage_draft(obj)
+    if not any([draft.headline, draft.sections]):
+        raise ValueError(f"writer output had no usable headline or sections; dropped: {dropped[:3]}")
+    return draft, responses, dropped
+
+
+BULLET_KEYS = ("headline", "check_before_you_go", "next_steps", "appendix")
+
+
+def _bullet(item) -> Bullet | None:
+    """Validate one bullet. Format repairs only (a bare string becomes a bullet with no citations, a single
+    citation string becomes a list); the verifier still checks every bullet that comes out of here."""
+    if isinstance(item, str):
+        item = {"text": item}
+    if isinstance(item, dict) and isinstance(item.get("cites"), str):
+        item = {**item, "cites": [item["cites"]]}
     try:
-        draft = Draft(**obj)
-    except ValidationError as e:
-        # Keep what validates section by section rather than discarding the whole draft.
-        draft = Draft()
-        for key in ("headline", "check_before_you_go", "next_steps", "appendix", "sections"):
-            try:
-                setattr(draft, key, Draft(**{key: obj.get(key, [])}).__getattribute__(key))
-            except (ValidationError, AttributeError):
-                pass
-        if not any([draft.headline, draft.sections]):
-            raise ValueError(f"writer output did not match the schema: {e.errors()[:2]}") from e
-    return draft, responses
+        return Bullet(**item) if isinstance(item, dict) else None
+    except ValidationError:
+        return None
+
+
+def salvage_draft(obj) -> tuple[Draft, list[str]]:
+    """Turn the writer's reply into a Draft, keeping every bullet that validates.
+
+    A reply that validates as a whole is used as is. Otherwise each section and each bullet is validated on
+    its own, so one malformed bullet costs that bullet, not the whole list it sits in. Returns the draft and
+    a description of everything dropped, which the orchestrator reports in verification.md."""
+    if not isinstance(obj, dict):
+        return Draft(), [f"reply was a {type(obj).__name__}, not a JSON object"]
+    try:
+        return Draft(**obj), []
+    except ValidationError:
+        pass
+    draft, dropped = Draft(), []
+
+    def bullets(items, where: str) -> list[Bullet]:
+        if not isinstance(items, list):
+            dropped.append(f"{where}: expected a list of bullets, got {type(items).__name__}")
+            return []
+        out = []
+        for i, item in enumerate(items):
+            b = _bullet(item)
+            if b is None:
+                dropped.append(f"{where}, item {i + 1}: malformed bullet {str(item)[:120]!r}")
+            else:
+                out.append(b)
+        return out
+
+    for key in BULLET_KEYS:
+        if key in obj:
+            setattr(draft, key, bullets(obj[key], key))
+    sections = obj.get("sections", [])
+    if not isinstance(sections, list):
+        dropped.append(f"sections: expected a list, got {type(sections).__name__}")
+        sections = []
+    for i, sec in enumerate(sections):
+        title = sec.get("title") if isinstance(sec, dict) else None
+        if not isinstance(title, str) or not title.strip():
+            dropped.append(f"sections, item {i + 1}: section without a title {str(sec)[:120]!r}")
+            continue
+        draft.sections.append(Section(title=title, bullets=bullets(sec.get("bullets", []), title)))
+    return draft, dropped

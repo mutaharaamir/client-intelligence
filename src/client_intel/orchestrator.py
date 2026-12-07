@@ -26,7 +26,7 @@ from .planner import llm_plan, static_plan
 from .render import build_row_text, conflict_bullets, render_markdown, render_value, render_verification
 from .tools import resolve_client, run_tool
 from .trace import Tracer
-from .verifier import semantic_check, verify
+from .verifier import Removed, semantic_check, verify
 from .writer import write_draft
 
 
@@ -145,8 +145,9 @@ def run(
         ]
 
     with tr.stage("llm:writer") as s:
-        draft, responses = write_draft(llm, sp, plan, facts, results, checks, rep_context)
+        draft, responses, dropped = write_draft(llm, sp, plan, facts, results, checks, rep_context)
         tr.llm(s, responses)
+        s.info["malformed_items_dropped"] = dropped
 
     row_text = build_row_text(results, rep_context)
     with tr.stage("verify:deterministic") as s:
@@ -159,6 +160,11 @@ def run(
             clean.check_before_you_go += extra.check_before_you_go
             report.checked += extra_rep.checked
             report.removed += extra_rep.removed
+        # Items the writer returned in a shape that could not be read: reported like removed bullets, so
+        # nothing the writer said disappears without a trace in verification.md.
+        for d in dropped:
+            report.checked += 1
+            report.removed.append(Removed(where="Writer reply", text=d, reasons=["malformed writer output"]))
         s.info.update({"summary": report.summary(), "conflict_bullets_added_by_code": len(added)})
 
     if semantic:
