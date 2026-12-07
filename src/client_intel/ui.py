@@ -49,7 +49,8 @@ def _inline(text: str, cite_links: bool = True) -> str:
 
     t = _CODE.sub(stash, text)
     t = html.escape(t, quote=False)
-    t = _FLAG.sub(r'<span class="flag">⚠ \1</span>', t)
+    t = _FLAG.sub(r'<span class="flag">⚠ \1</span>', t)  # older inline style: ⚠ *reason*
+    t = re.sub(r"⚠(?! )|⚠(?=\s*$)", "\x01", t)  # a bare ⚠ mark: filled in by md_to_html
     t = _BOLD.sub(r"<strong>\1</strong>", t)
     t = _ITAL.sub(r"<em>\1</em>", t)
     if cite_links:
@@ -61,8 +62,10 @@ def _cells(row: str) -> list[str]:
     return [c.strip() for c in row.strip().strip("|").split("|")]
 
 
-def md_to_html(md: str) -> str:
-    """Convert a briefing / verification report to HTML. Not a general Markdown parser."""
+def md_to_html(md: str, flag_reasons: list[str] | None = None) -> str:
+    """Convert a briefing / verification report to HTML. Not a general Markdown parser.
+
+    Each bare ⚠ becomes a small mark; with flag_reasons (one per ⚠, in order) the reason shows on hover."""
     out: list[str] = []
     lines = md.splitlines()
     section = ""
@@ -119,7 +122,14 @@ def md_to_html(md: str) -> str:
                 para, i = [line], i + 1
             text = "\n".join(para)
             out.append("<p>" + "<br>".join(_inline(p.strip()) for p in re.split(r" {2,}\n", text)) + "</p>")
-    return "\n".join(out)
+    reasons = iter(flag_reasons or [])
+
+    def mark(_m: re.Match) -> str:
+        reason = next(reasons, "")
+        attr = f' data-reason="{html.escape(reason)}" tabindex="0"' if reason else ""
+        return f'<span class="flagmark"{attr}>⚠</span>'
+
+    return re.sub("\x01", mark, "\n".join(out))
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -175,7 +185,10 @@ def brief(req: dict, out_root: Path = OUT_DIR, use_cache: bool = True) -> dict:
         "client_name": r.client_name,
         "trigger": r.trigger,
         "summary": r.summary,
-        "briefing_html": md_to_html(r.briefing_path.read_text()),
+        "briefing_html": md_to_html(
+            r.briefing_path.read_text(),
+            json.loads(r.evidence_path.read_text())["verification"].get("flag_reasons_in_briefing_order"),
+        ),
         "verification_html": md_to_html(r.verification_path.read_text()),
         "out_dir": str(r.out_dir),
     }

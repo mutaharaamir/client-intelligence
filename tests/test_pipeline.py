@@ -347,3 +347,33 @@ def test_malformed_writer_items_reported_and_raw_reply_traced(fake_llm, tmp_path
     trace = json.loads((r.out_dir / "trace.json").read_text())
     writer = next(s for s in trace["stages"] if s["name"] == "llm:writer")
     assert writer["llm_calls"][0]["reply"]
+
+
+def test_flags_show_as_bare_mark_and_self_cleared_flags_are_ignored(fake_llm, tmp_path, monkeypatch):
+    # The semantic check's reasons stay out of the briefing (a bare ⚠ only); a flag whose own reason says
+    # there's no problem is ignored, but still listed in verification.md.
+    import client_intel.verifier as ver
+
+    real = ver.complete_json
+
+    def fake_semantic(llm, task, *a, **k):
+        if task != "semantic_verifier":
+            return real(llm, task, *a, **k)
+        flags = [
+            {"id": "s1", "problem": "Overstates the trend in the cited figure."},
+            {"id": "s2", "problem": "Looks odd but not a mismatch on its face — no flag."},
+        ]
+        return {"flags": flags}, []
+
+    monkeypatch.setattr(ver, "complete_json", fake_semantic)
+    r = run("C001", "at_risk", "", llm=fake_llm, out_dir=tmp_path, log=lambda *_: None)
+    md = r.briefing_path.read_text()
+    assert md.count(" ⚠") == 1 and "Overstates" not in md and "no flag" not in md
+    ev = json.loads(r.evidence_path.read_text())
+    assert ev["verification"]["flag_reasons_in_briefing_order"] == [
+        "Overstates the trend in the cited figure."
+    ]
+    assert len(ev["verification"]["semantic_flags_ignored"]) == 1
+    vmd = r.verification_path.read_text()
+    assert "Overstates the trend" in vmd and "contradicted itself" in vmd
+    assert "1 flagged" in md.splitlines()[1]

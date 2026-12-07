@@ -45,6 +45,7 @@ class VerificationReport:
     removed: list[Removed] = field(default_factory=list)
     missing_sections: list[str] = field(default_factory=list)
     flags: list[dict] = field(default_factory=list)  # semantic: {id, where, text, problem}
+    flags_ignored: list[dict] = field(default_factory=list)  # flags whose own text says there's no problem
     semantic_ran: bool = False
 
     @property
@@ -57,6 +58,10 @@ class VerificationReport:
         if self.missing_sections:
             s += f", {len(self.missing_sections)} required section(s) missing"
         return s
+
+
+# The checker sometimes flags a statement while its own reason says it's fine ("...not a mismatch — no flag").
+SELF_CLEARED = re.compile(r"\bno flag\b|\bnot a mismatch\b|\bno mismatch\b|\bno issue\b", re.IGNORECASE)
 
 
 def bullet_citations(b: Bullet, facts: FactTable) -> list[str]:
@@ -199,9 +204,8 @@ def semantic_check(
         sid = f.get("id")
         if sid in index:
             where, b = index[sid]
-            rep.flags.append(
-                {"id": sid, "where": where, "text": b.text, "problem": str(f.get("problem", ""))}
-            )
+            flag = {"id": sid, "where": where, "text": b.text, "problem": str(f.get("problem", ""))}
+            (rep.flags_ignored if SELF_CLEARED.search(flag["problem"]) else rep.flags).append(flag)
     rep.semantic_ran = True
     return responses
 

@@ -192,7 +192,7 @@ def render_bullet(b: Bullet, facts: FactTable, cit: Citations, flag: str | None 
     text = render_value(b.text, facts, cit.mark)
     in_text = {facts.facts[p].citation for p in PLACEHOLDER.findall(b.text) if p in facts.facts}
     cites = cit.marks(c for c in b.cites if c not in in_text)
-    warn = f" ⚠ *{flag}*" if flag else ""
+    warn = " ⚠" if flag else ""  # the reason is in verification.md (and on hover in the web page)
     return f"- {text}{(' ' + cites) if cites else ''}{warn}"
 
 
@@ -351,7 +351,7 @@ def render_verification(
         f"*As of {AS_OF.isoformat()} · client {client_id} · companion to briefing.md*",
         "",
         "## Checks on the briefing",
-        "Removed statements never reach the briefing. Flagged statements stay in it, marked ⚠.",
+        "Removed statements never reach the briefing. Flagged statements stay in it, marked ⚠; the reasons are below.",
         "",
         f"{rep.summary()}.",
         "",
@@ -362,6 +362,8 @@ def render_verification(
         lines.append(f"- Required section missing from the draft: *{s}*")
     for f in rep.flags:
         lines.append(f"- ⚠ Flagged in *{f['where']}* (not removed): {f['problem']}")
+    for f in rep.flags_ignored:
+        lines.append(f"- Ignored a checker flag in *{f['where']}* that contradicted itself: {f['problem']}")
     if not (rep.removed or rep.missing_sections or rep.flags):
         lines.append("- All statements passed.")
     if facts is not None:
@@ -382,10 +384,21 @@ def render_markdown(
     rep: VerificationReport,
     rep_context: str,
     row_text: dict[str, str],
-) -> tuple[str, list[dict]]:
-    """Returns (markdown, sources). Sections are assembled in reading order so citation numbers follow
-    first appearance."""
-    flags = {f["text"]: f["problem"] for f in rep.flags}
+) -> tuple[str, list[dict], list[str]]:
+    """Returns (markdown, sources, flag_reasons). Sections are assembled in reading order so citation numbers
+    follow first appearance. flag_reasons holds the semantic check's reason for each ⚠ in the order the marks
+    appear, so a viewer can show it on hover."""
+    all_flags = {f["text"]: f["problem"] for f in rep.flags}
+    flag_reasons: list[str] = []
+
+    class _Flags:  # records each reason as its bullet is rendered, keeping reading order
+        def get(self, text: str) -> str | None:
+            reason = all_flags.get(text)
+            if reason:
+                flag_reasons.append(reason)
+            return reason
+
+    flags = _Flags()
     cit = Citations(facts, row_text)
     conf = confidence(results, facts)
     out = [
@@ -432,4 +445,4 @@ def render_markdown(
         "*Citations: `[n]` refers to entry n under Sources. Numbers follow first appearance, and the same "
         "source always has the same number.*",
     ]
-    return "\n".join(out) + "\n", cit.entries()
+    return "\n".join(out) + "\n", cit.entries(), flag_reasons

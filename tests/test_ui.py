@@ -80,6 +80,13 @@ def test_md_to_html_subset():
     assert "<hr>" in h
 
 
+def test_bare_flag_mark_gets_its_reason():
+    h = md_to_html("- Usage is up [1] ⚠\n- Fine [2]\n- Also odd ⚠", ["first <reason>", "second"])
+    assert h.count('class="flagmark"') == 2
+    assert 'data-reason="first &lt;reason&gt;"' in h and 'data-reason="second"' in h
+    assert "first" not in md_to_html("- Usage is up ⚠")  # no reasons given: plain mark
+
+
 def test_pasted_note_added_for_this_run_only():
     from datetime import date
 

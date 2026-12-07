@@ -182,7 +182,9 @@ The cost is that a removed point is lost from that briefing. The removal rate is
 
 The **semantic check** is one cheap LLM call. It asks whether each statement's wording is supported by the
 facts and records it cites, catching things like "growing" next to a negative number or a fact from the wrong
-product. It **only flags** (⚠ inline, plus an entry in `verification.md`), because an LLM judge can also be wrong.
+product. It **only flags**, because an LLM judge can also be wrong. A flagged sentence gets a small ⚠ in the
+briefing with no text; the reason is in `verification.md` and shows on hover in the web page. A flag whose own
+reason says there's no problem ("…not a mismatch — no flag") is ignored, and listed in `verification.md` as ignored.
 
 A deterministic safety net also sits in front of the verifier. If the claim checks found a contradiction
 that the writer didn't raise, code adds a templated "Check before you go" bullet.

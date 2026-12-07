@@ -180,3 +180,11 @@ note-citation removals gone.
 - `brief-eval`: the section is no longer required in the briefing; the per-case `gaps` check reads it from
   `verification.md` (re-checked offline on the three gaps cases: all pass). The web page's second tab is now
   "Checks & data gaps". Saved runs under `eval/runs/` are left as they were generated.
+
+## Semantic flags: a bare ⚠ in the briefing
+- The checker's reason text ("⚠ *Claims every product is up…*") was clutter in a rep-facing briefing. A flagged
+  sentence now carries only a small ⚠; the reason is in `verification.md`, and `evidence.json` keeps the
+  reasons in the order the marks appear so the web page shows each one on hover.
+- Found on a real run: a flag whose own reason ended "not a mismatch on its face — no flag" (the same noise
+  as in the DeepSeek eval). `verifier.SELF_CLEARED` now drops such flags into `flags_ignored`; they're listed
+  in `verification.md` as ignored, not hidden. Test: `test_flags_show_as_bare_mark_and_self_cleared_flags_are_ignored`.

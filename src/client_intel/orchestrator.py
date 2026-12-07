@@ -177,7 +177,7 @@ def run(
             s.info["flags"] = len(report.flags)
 
     with tr.stage("render") as s:
-        md, sources = render_markdown(
+        md, sources, flag_reasons = render_markdown(
             client_id=cid,
             client_name=cname,
             trigger=trigger,
@@ -212,6 +212,8 @@ def run(
                 "removed": [r.__dict__ for r in report.removed],
                 "missing_sections": report.missing_sections,
                 "semantic_flags": report.flags,
+                "semantic_flags_ignored": report.flags_ignored,
+                "flag_reasons_in_briefing_order": flag_reasons,  # one per ⚠ in briefing.md
             },
         }
         (out / "briefing.md").write_text(md)
