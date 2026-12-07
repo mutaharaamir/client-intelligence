@@ -26,6 +26,18 @@
   input[type=text]:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--t) 18%,transparent);border-color:var(--t);background:#fff}
   textarea{min-height:76px;resize:vertical}
   .hint{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .combo{position:relative}
+  .combo input[type=text]{padding-right:40px}
+  .combo .arrow{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;border-radius:7px}
+  .combo .arrow:hover{background:var(--line);color:var(--ink)}
+  .menu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(30,40,80,.14);max-height:280px;overflow:auto}
+  .menu li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:7px;cursor:pointer}
+  .menu li .id{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .menu li.active,.menu li:hover{background:color-mix(in srgb,var(--t) 9%,#fff)}
+  .menu li.empty{color:var(--muted);cursor:default;font-size:13.5px}
+  .menu li.empty:hover{background:none}
+  .clientmsg{margin-top:8px;padding:10px 12px;border-radius:9px;background:var(--bad-bg);color:var(--bad);font-size:13.5px}
+  .clientmsg .cands{margin-top:8px}
   .triggers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   @media(max-width:560px){.triggers{grid-template-columns:1fr 1fr}}
   .triggers button{--c:var(--renewal);font:inherit;font-size:14px;font-weight:600;padding:10px 8px;border:2px solid color-mix(in srgb,var(--c) 25%,#fff);border-radius:10px;background:color-mix(in srgb,var(--c) 6%,#fff);color:var(--c);cursor:pointer;transition:all .15s}
@@ -91,8 +103,12 @@
   <form class="panel" id="form" autocomplete="off">
     <div class="field">
       <label for="client">Client</label>
-      <input type="text" id="client" list="clientlist" placeholder="Name or ID, e.g. Halden Bet">
-      <datalist id="clientlist"></datalist>
+      <div class="combo">
+        <input type="text" id="client" placeholder="Name or ID, e.g. Halden Bet" role="combobox" aria-expanded="false" aria-controls="clientmenu">
+        <button type="button" class="arrow" id="clientarrow" tabindex="-1" aria-label="Show all clients">▼</button>
+        <ul class="menu" id="clientmenu" role="listbox" hidden></ul>
+      </div>
+      <div class="clientmsg" id="clientmsg" hidden></div>
       <div class="hint">Typos and partial names are fine.</div>
     </div>
     <div class="field">
@@ -122,7 +138,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tip = $("#tip");
-let trigger = null, busy = false, asOf = "";
+let trigger = null, busy = false, asOf = "", clients = [];
 
 async function init() {
   const m = await (await fetch("/api/meta")).json();
@@ -132,7 +148,8 @@ async function init() {
     e.textContent = "No AI model is set up, so briefings can't be generated. " + (m.provider_error || "");
     e.hidden = false;
   }
-  $("#clientlist").innerHTML = m.clients.map(c => `<option value="${esc(c.name)}">${esc(c.id)}</option>`).join("");
+  clients = m.clients;
+  initCombo();
   $("#triggers").innerHTML = m.triggers.map(t =>
     `<button type="button" data-t="${esc(t.name)}" data-q="${esc(t.question)}" style="--c:var(--${esc(t.name)}, var(--renewal))">${esc(t.name.replace("_", " "))}</button>`).join("");
   $("#triggers").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTrigger(b.dataset.t); });
@@ -153,7 +170,7 @@ async function submit(ev) {
   if (busy) return;
   const client = $("#client").value.trim();
   if (!client || !trigger) { $("#client").focus(); return; }
-  busy = true; $("#go").disabled = true; tip.style.display = "none";
+  busy = true; $("#go").disabled = true; tip.style.display = "none"; $("#clientmsg").hidden = true; $("#clientmenu").hidden = true;
   $("#main").innerHTML = `<div class="panel loading"><div class="spinner"></div>
     Pulling together contracts, usage, support and meeting notes, then checking every point.<br>
     <span style="font-size:13px">This usually takes 15–25 seconds.</span></div>`;
@@ -168,9 +185,50 @@ async function submit(ev) {
 
 function showError(r) {
   const cands = (r.candidates || []).map(c => `<button type="button" data-n="${esc(c.name)}">${esc(c.name)}</button>`).join("");
-  $("#main").innerHTML = `<div class="panel"><div class="alert">${esc(r.error || "Something went wrong.")}</div>
-    ${cands ? `<div class="cands">${cands}</div>` : ""}</div>`;
-  $("#main").querySelectorAll(".cands button").forEach(b => b.onclick = () => { $("#client").value = b.dataset.n; submit(); });
+  if (r.status === "ambiguous" || r.status === "not_found" || r.candidates) {
+    // A client-name problem: show it under the Client field, not in the results area.
+    $("#main").innerHTML = "";
+    const msg = $("#clientmsg");
+    msg.innerHTML = esc(r.error || "Could not find that client.") + (cands ? `<div class="cands">${cands}</div>` : "");
+    msg.hidden = false;
+    msg.querySelectorAll(".cands button").forEach(b => b.onclick = () => { $("#client").value = b.dataset.n; msg.hidden = true; submit(); });
+    $("#client").focus(); $("#clientmenu").hidden = true;  // focus would reopen the menu over the suggestions
+    return;
+  }
+  $("#main").innerHTML = `<div class="panel"><div class="alert">${esc(r.error || "Something went wrong.")}</div></div>`;
+}
+
+// Client picker: type to filter by name or ID, or open the full list with the arrow.
+function initCombo() {
+  const input = $("#client"), menu = $("#clientmenu");
+  let items = [], active = -1;
+  const open = all => {
+    const q = all ? "" : input.value.trim().toLowerCase();
+    items = clients.filter(c => !q || c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q));
+    active = -1;
+    menu.innerHTML = items.length
+      ? items.map((c, i) => `<li role="option" data-i="${i}"><span>${esc(c.name)}</span><span class="id">${esc(c.id)}</span></li>`).join("")
+      : `<li class="empty">No client matches. Press Generate and we'll suggest the closest names.</li>`;
+    menu.hidden = false; input.setAttribute("aria-expanded", "true");
+  };
+  const close = () => { menu.hidden = true; input.setAttribute("aria-expanded", "false"); };
+  const pick = i => { input.value = items[i].name; $("#clientmsg").hidden = true; close(); };
+  const highlight = i => {
+    active = Math.max(0, Math.min(items.length - 1, i));
+    menu.querySelectorAll("li").forEach((li, j) => li.classList.toggle("active", j === active));
+    menu.children[active]?.scrollIntoView({block: "nearest"});
+  };
+  input.addEventListener("input", () => { $("#clientmsg").hidden = true; open(false); });
+  input.addEventListener("focus", () => open(false));
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (menu.hidden) open(false); if (items.length) highlight(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (items.length) highlight(active - 1); }
+    else if (e.key === "Enter" && !menu.hidden && active >= 0) { e.preventDefault(); pick(active); }
+    else if (e.key === "Escape") close();
+  });
+  $("#clientarrow").addEventListener("click", () => { if (menu.hidden) { open(true); input.focus(); open(true); } else close(); });
+  menu.addEventListener("mousedown", e => { e.preventDefault(); const li = e.target.closest("li[data-i]"); if (li) pick(+li.dataset.i); });
+  document.addEventListener("mousedown", e => { if (!e.target.closest(".combo")) close(); });
 }
 
 // Give the key sections their own colour: headline, "Check before you go", next steps.
