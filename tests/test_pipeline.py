@@ -97,7 +97,9 @@ def test_contradiction_restored_when_writer_bullet_removed(fake_llm, tmp_path, m
     r = run("C003", "meeting_prep", "", llm=fake_llm, out_dir=tmp_path, semantic=False, log=lambda *_: None)
     md = (r.out_dir / "briefing.md").read_text()
     check = md.split("## Check before you go")[1].split("## ")[0]
-    assert "up 99%" not in check and "note:N-006" in check and "calc:usage.STREAM.yoy_pct" in check
+    ev = json.loads((r.out_dir / "evidence.json").read_text())
+    cited = {s["cite"] for s in ev["sources"] if f"[{s['n']}]" in check}
+    assert "up 99%" not in check and {"note:N-006", "calc:usage.STREAM.yoy_pct"} <= cited
 
 
 def test_note_rows_citable_for_every_trigger(fake_llm, tmp_path):
@@ -237,3 +239,44 @@ def test_end_to_end_fake(fake_llm, tmp_path, cid, trigger):
 def test_unresolvable_client_stops(fake_llm, tmp_path):
     with pytest.raises(ResolutionError):
         run("Media", "renewal", llm=fake_llm, out_dir=tmp_path, log=lambda *_: None)
+
+
+# ---------- numbered citations ----------
+def test_citations_numbered_by_first_appearance_and_reused(c001):
+    from client_intel.render import Citations, render_bullet
+
+    facts, _ = c001
+    fid = next(k for k in facts.facts if k.startswith("usage.") and k.endswith(".yoy_pct"))
+    cit = Citations(facts, {"note:N-001": "Kick-off (2026-01-01): long body text"})
+    first = render_bullet(Bullet(text=f"Usage {{{{{fid}}}}}.", cites=["note:N-001"]), facts, cit)
+    again = render_bullet(Bullet(text=f"Still {{{{{fid}}}}}.", cites=[]), facts, cit)
+    assert first == f"- Usage **{facts.display(fid)}** [1]. [2]"
+    assert again == f"- Still **{facts.display(fid)}** [1]."
+    e = {x["n"]: x for x in cit.entries()}
+    assert e[1]["cite"] == facts.facts[fid].citation and e[1]["value"] == facts.display(fid)
+    assert e[1]["input_rows"] == facts.facts[fid].source_rows
+    assert e[2] == {
+        "n": 2,
+        "cite": "note:N-001",
+        "value": None,
+        "description": "Meeting note: Kick-off (2026-01-01)",
+        "input_rows": [],
+    }
+
+
+def test_briefing_markers_resolve_through_sources(fake_llm, tmp_path):
+    import re
+
+    r = run("C003", "meeting_prep", "", llm=fake_llm, out_dir=tmp_path, semantic=False, log=lambda *_: None)
+    md = r.briefing_path.read_text()
+    ev = json.loads(r.evidence_path.read_text())
+    body, sources_md = md.split("## Sources")
+    used = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
+    assert used and used == {s["n"] for s in ev["sources"]}  # every marker has a source, none unused
+    assert [s["n"] for s in ev["sources"]] == list(range(1, len(used) + 1))
+    first_seen = [int(n) for n in re.findall(r"\[(\d+)\]", body)]
+    # numbered by first appearance
+    assert sorted(dict.fromkeys(first_seen)) == list(dict.fromkeys(first_seen))
+    assert not re.search(r"\[(calc|contracts|usage|note|ticket|opp):", body)  # no inline citation ids left
+    for s in ev["sources"]:
+        assert f"| {s['n']} | `{s['cite']}` |" in sources_md

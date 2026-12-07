@@ -39,7 +39,7 @@
         "output_tokens": 20035,
         "cost_usd": 0.00232
       },
-      "out_dir": "out/R1"
+      "out_dir": "eval/runs/haiku/out/R1"
     },
     {
       "id": "C001-renewal",
@@ -82,7 +82,7 @@
         "output_tokens": 16035,
         "cost_usd": 0.00211
       },
-      "out_dir": "out/C001-renewal"
+      "out_dir": "eval/runs/haiku/out/C001-renewal"
     },
     {
       "id": "R3",
@@ -164,7 +164,7 @@
         "output_tokens": 18078,
         "cost_usd": 0.00198
       },
-      "out_dir": "out/R3"
+      "out_dir": "eval/runs/haiku/out/R3"
     },
     {
       "id": "C003-renewal",
@@ -215,7 +215,7 @@
         "output_tokens": 14327,
         "cost_usd": 0.00197
       },
-      "out_dir": "out/C003-renewal"
+      "out_dir": "eval/runs/haiku/out/C003-renewal"
     },
     {
       "id": "C007-renewal",
@@ -262,7 +262,7 @@
         "output_tokens": 14615,
         "cost_usd": 0.00152
       },
-      "out_dir": "out/C007-renewal"
+      "out_dir": "eval/runs/haiku/out/C007-renewal"
     },
     {
       "id": "C007-at_risk",
@@ -313,7 +313,7 @@
         "output_tokens": 11759,
         "cost_usd": 0.00163
       },
-      "out_dir": "out/C007-at_risk"
+      "out_dir": "eval/runs/haiku/out/C007-at_risk"
     },
     {
       "id": "R4",
@@ -362,7 +362,7 @@
         "output_tokens": 15867,
         "cost_usd": 0.00201
       },
-      "out_dir": "out/R4"
+      "out_dir": "eval/runs/haiku/out/R4"
     },
     {
       "id": "C005-meeting_prep",
@@ -409,7 +409,7 @@
         "output_tokens": 17502,
         "cost_usd": 0.00232
       },
-      "out_dir": "out/C005-meeting_prep"
+      "out_dir": "eval/runs/haiku/out/C005-meeting_prep"
     },
     {
       "id": "C004-upsell",
@@ -478,7 +478,7 @@
         "output_tokens": 13220,
         "cost_usd": 0.00196
       },
-      "out_dir": "out/C004-upsell"
+      "out_dir": "eval/runs/haiku/out/C004-upsell"
     },
     {
       "id": "R2",
@@ -539,7 +539,7 @@
         "output_tokens": 20286,
         "cost_usd": 0.00259
       },
-      "out_dir": "out/R2"
+      "out_dir": "eval/runs/haiku/out/R2"
     },
     {
       "id": "R5",
@@ -606,7 +606,7 @@
         "output_tokens": 20959,
         "cost_usd": 0.00271
       },
-      "out_dir": "out/R5"
+      "out_dir": "eval/runs/haiku/out/R5"
     }
   ]
 }

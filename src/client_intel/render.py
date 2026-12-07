@@ -1,7 +1,14 @@
 """Rendering: placeholders -> values + citations, code-built sections (snapshot, gaps & confidence,
-verification notes), and confidence levels computed from data issues."""
+verification notes, sources), and confidence levels computed from data issues.
+
+Citations in the briefing are numbered markers ([1], [2], ...) assigned in order of first appearance; the same
+source always gets the same number. The Sources section at the end maps each number to its citation
+(`calc:<fact_id>` or `table:ID`), and the same map is saved in evidence.json under "sources".
+"""
 
 from __future__ import annotations
+
+from collections.abc import Callable, Iterable
 
 from .config import AS_OF
 from .facts import FactTable
@@ -82,21 +89,107 @@ def conflict_bullets(draft: Draft, checks: list[Conflict]) -> list[Bullet]:
     return out
 
 
-def render_value(text: str, facts: FactTable) -> str:
+SOURCE_KIND = {
+    "client": "Client record",
+    "product": "Product",
+    "contracts": "Contract",
+    "line": "Contract line",
+    "usage": "Monthly usage row",
+    "ticket": "Support ticket",
+    "opp": "CRM opportunity",
+    "note": "Meeting note",
+}
+
+
+def _cell(s: str) -> str:
+    return " ".join(str(s).split()).replace("|", "\\|")
+
+
+class Citations:
+    """Numbers citations in order of first appearance and builds the Sources section.
+
+    Call `mark()` in the same order the briefing is assembled, so [1] is the first source a reader meets.
+    """
+
+    def __init__(self, facts: FactTable, row_text: dict[str, str]):
+        self.facts = facts
+        self.row_text = row_text
+        self.order: dict[str, int] = {}
+
+    def mark(self, cite: str) -> str:
+        n = self.order.setdefault(cite, len(self.order) + 1)
+        return f"[{n}]"
+
+    def marks(self, cites: Iterable[str]) -> str:
+        return "".join(self.mark(c) for c in dict.fromkeys(cites))
+
+    def describe(self, cite: str) -> str:
+        if cite == "rep_context":
+            return "The rep's context in the request"
+        table = cite.split(":", 1)[0]
+        kind = SOURCE_KIND.get(table, table)
+        text = " ".join(self.row_text.get(cite, "").split())
+        if not text:
+            return kind
+        if table == "note":
+            return f"{kind}: {text.split('): ', 1)[0]})" if "): " in text else f"{kind}: {text[:120]}"
+        if table == "product":
+            return f"{kind}: {text}"
+        return text if len(text) <= 160 else text[:157] + "…"
+
+    def entries(self) -> list[dict]:
+        out = []
+        for cite, n in self.order.items():
+            e = {"n": n, "cite": cite, "value": None, "description": self.describe(cite), "input_rows": []}
+            fid = cite.removeprefix("calc:")
+            if cite.startswith("calc:") and fid in self.facts.facts:
+                f = self.facts.facts[fid]
+                e.update(value=self.facts.display(fid), description=f.label, input_rows=list(f.source_rows))
+            out.append(e)
+        return out
+
+    def section(self) -> str:
+        entries = self.entries()
+        if not entries:
+            return "- No sources cited."
+        lines = [
+            "*`calc:` sources are values computed by a tool; their input rows are listed here and in full in "
+            "evidence.json → facts. Other sources are rows in the starter data.*",
+            "",
+            "| # | Source | Value | What it is | Input rows |",
+            "|---|---|---|---|---|",
+        ]
+        for e in entries:
+            rows = e["input_rows"]
+            inputs = ", ".join(rows[:3]) + (f" +{len(rows) - 3} more" if len(rows) > 3 else "")
+            lines.append(
+                f"| {e['n']} | `{e['cite']}` | {_cell(e['value'] or '')} | {_cell(e['description'])} | {_cell(inputs)} |"
+            )
+        return "\n".join(lines)
+
+
+def render_value(text: str, facts: FactTable, mark: Callable[[str], str] | None = None) -> str:
+    """Substitute {{fact_id}} with the bold display value and its citation.
+
+    With `mark` (the briefing), the citation is a numbered marker. Without it (the semantic check's input),
+    the raw citation is shown inline so the checker can see which fact backs the value.
+    """
+
     def sub(m):
         fid = m.group(1)
         if fid not in facts.facts:
             return m.group(0)
         f = facts.facts[fid]
-        return f"**{facts.display(fid)}** [{f.citation}]"
+        cite = mark(f.citation) if mark else f"[{f.citation}]"
+        return f"**{facts.display(fid)}** {cite}"
 
     return PLACEHOLDER.sub(sub, text)
 
 
-def render_bullet(b: Bullet, facts: FactTable, flag: str | None = None) -> str:
-    text = render_value(b.text, facts)
-    extra = [c for c in b.cites if f"[{c}]" not in text]
-    cites = " ".join(f"[{c}]" for c in dict.fromkeys(extra))
+def render_bullet(b: Bullet, facts: FactTable, cit: Citations, flag: str | None = None) -> str:
+    text = render_value(b.text, facts, cit.mark)
+    in_text = {facts.facts[p].citation for p in PLACEHOLDER.findall(b.text) if p in facts.facts}
+    cites = cit.marks(c for c in b.cites if c not in in_text)
     warn = f" ⚠ *{flag}*" if flag else ""
     return f"- {text}{(' ' + cites) if cites else ''}{warn}"
 
@@ -129,8 +222,8 @@ def confidence(results: dict[str, ToolResult], facts: FactTable) -> dict[str, tu
     return out
 
 
-def snapshot(facts: FactTable) -> str:
-    """Code-rendered account table. Values in a row are followed by that row's citations (deduplicated)."""
+def snapshot(facts: FactTable, cit: Citations) -> str:
+    """Code-rendered account table. Values in a row are followed by that row's citation markers (deduplicated)."""
     F = facts.facts
 
     def row(label, template, ids):
@@ -139,7 +232,7 @@ def snapshot(facts: FactTable) -> str:
             return None
         vals = {i: facts.display(i) for i in ids}
         text = template.format(*[vals.get(i, "—") for i in ids])
-        cites = " ".join(f"[{c}]" for c in dict.fromkeys(F[i].citation for i in ids))
+        cites = cit.marks(F[i].citation for i in ids)
         return (label, f"{text} {cites}")
 
     rows = [
@@ -198,7 +291,7 @@ def snapshot(facts: FactTable) -> str:
     return "| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
 
 
-def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict) -> str:
+def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict, cit: Citations) -> str:
     lines = []
     if conf:
         overall = min(
@@ -215,7 +308,7 @@ def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict) -
         facts.issues, key=lambda i: {"high": 0, "warn": 1, "info": 2}[i.severity]
     )
     for i in issues:
-        rows = " ".join(f"[{r}]" for r in i.row_ids[:4])
+        rows = cit.marks(i.row_ids[:4])
         more = f" (+{len(i.row_ids) - 4} more)" if len(i.row_ids) > 4 else ""
         lines.append(f"- **{i.severity}** · {i.kind.replace('_', ' ')}: {i.detail} {rows}{more}")
     for tool, err in facts.tool_errors.items():
@@ -250,8 +343,12 @@ def render_markdown(
     results: dict[str, ToolResult],
     rep: VerificationReport,
     rep_context: str,
-) -> str:
+    row_text: dict[str, str],
+) -> tuple[str, list[dict]]:
+    """Returns (markdown, sources). Sections are assembled in reading order so citation numbers follow
+    first appearance."""
     flags = {f["text"]: f["problem"] for f in rep.flags}
+    cit = Citations(facts, row_text)
     conf = confidence(results, facts)
     out = [
         f"# {client_name} — {trigger.replace('_', ' ')} briefing",
@@ -261,41 +358,42 @@ def render_markdown(
         + (f"  \n> **Rep's context:** {rep_context}" if rep_context else ""),
         "",
         "## Headline",
-        *[render_bullet(b, facts, flags.get(b.text)) for b in draft.headline],
+        *[render_bullet(b, facts, cit, flags.get(b.text)) for b in draft.headline],
         "",
         "## Account snapshot",
-        snapshot(facts),
+        snapshot(facts, cit),
         "",
     ]
     for s in draft.sections:
-        body = [render_bullet(b, facts, flags.get(b.text)) for b in s.bullets] or [
+        body = [render_bullet(b, facts, cit, flags.get(b.text)) for b in s.bullets] or [
             "- (nothing verifiable to report)"
         ]
         out += [f"## {s.title}", *body, ""]
     out += [
         "## Check before you go",
         *(
-            [render_bullet(b, facts, flags.get(b.text)) for b in draft.check_before_you_go]
+            [render_bullet(b, facts, cit, flags.get(b.text)) for b in draft.check_before_you_go]
             or ["- No conflicts found between notes, your context and the data."]
         ),
         "",
     ]
     out += [
         "## Recommended next steps",
-        *[render_bullet(b, facts, flags.get(b.text)) for b in draft.next_steps],
+        *[render_bullet(b, facts, cit, flags.get(b.text)) for b in draft.next_steps],
         "",
     ]
-    out += ["## Data gaps & confidence", gaps_section(results, facts, conf), ""]
+    out += ["## Data gaps & confidence", gaps_section(results, facts, conf, cit), ""]
     out += ["## Verification notes", verification_section(rep), ""]
     if draft.appendix:
         out += [
             "## Appendix: also worth a look",
-            *[render_bullet(b, facts, flags.get(b.text)) for b in draft.appendix],
+            *[render_bullet(b, facts, cit, flags.get(b.text)) for b in draft.appendix],
             "",
         ]
+    out += ["## Sources", cit.section(), ""]
     out += [
         "---",
-        "*Citations: `[calc:…]` = value computed by a tool (inputs listed in evidence.json → facts); "
-        "`[table:ID]` = source row in the starter data; `[rep_context]` = the rep's own request.*",
+        "*Citations: `[n]` refers to entry n under Sources. Numbers follow first appearance, and the same "
+        "source always has the same number.*",
     ]
-    return "\n".join(out) + "\n"
+    return "\n".join(out) + "\n", cit.entries()

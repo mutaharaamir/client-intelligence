@@ -30,3 +30,17 @@ def test_scan_catches_invented_number_and_date():
 
 def test_scan_ignores_numbers_inside_citations():
     assert ns.scan("- see [usage:U-12345]", EV) == []
+
+
+SOURCES = "\n## Sources\n| # | Source | Value | What it is | Input rows |\n|---|---|---|---|---|\n| 1 | `calc:a` | -40.0% | x | usage:U-1, usage:U-2 +4 more |\n| 2 | `contracts:K-0002` | | y | |\n"
+
+
+def test_scan_ignores_numbered_markers_with_a_source():
+    md = "- Usage **-40.0%** [1]; ARR **€752,000** [2].\n" + SOURCES
+    assert ns.parse_sources(md) == {1: "calc:a", 2: "contracts:K-0002"}
+    assert ns.scan(md, EV) == []
+
+
+def test_scan_flags_marker_without_a_source():
+    md = "- Usage **-40.0%** [1], see also [77].\n" + SOURCES
+    assert {b["token"] for b in ns.scan(md, EV)} == {"77"}

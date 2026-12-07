@@ -10,10 +10,13 @@ uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been
 #   briefing: out/C001_at_risk/briefing.md   evidence: .../evidence.json   trace: .../trace.json
 ```
 
-Sample outputs from the evaluation runs are in [`out/`](out/), and results are in [`eval/results.md`](eval/results.md).
-**These were produced by Claude Haiku via the Claude Code CLI**, using a temporary test provider (since
-removed) because no API key was available while building. They didn't go through the API adapters. See
-[Evaluation](#evaluation).
+Eval runs are kept per model under [`eval/runs/`](eval/runs/). The [Haiku run](eval/runs/haiku/) has its
+write-up, results and all 11 sample briefings. **It was produced by Claude Haiku via the Claude Code CLI**, using
+a temporary test provider (since removed) because no API key was available while building. Separately,
+[`out/C001_at_risk/`](out/C001_at_risk/) came from a later run of DeepSeek (`deepseek-chat`) through the
+API adapter. That was the adapter's first live run. See [Evaluation](#evaluation). The sample briefings predate
+numbered citations, so they show the older inline style (`**-22.6%** [calc:usage.STREAM.yoy_pct]`); a new run
+produces `[n]` markers and a Sources table.
 
 ## How to run it (clean checkout)
 
@@ -27,7 +30,8 @@ uv run brief "<client name or ID>" <renewal|meeting_prep|upsell|at_risk> [--cont
 
 - **Bring any key.** The provider is detected from whichever key variable is set, and a cheap default model
   is used ([`config/providers.yaml`](config/providers.yaml)). `LLM_MODEL` overrides the model. `LLM_BASE_URL`
-  points at any OpenAI-compatible endpoint (Ollama, Groq, Azure, vLLM).
+  points at any OpenAI-compatible endpoint (Ollama, Groq, Azure, vLLM, DeepSeek). For example, DeepSeek is
+  `OPENAI_API_KEY=<deepseek key>`, `LLM_BASE_URL=https://api.deepseek.com`, `LLM_MODEL=deepseek-chat`.
 - **Fail fast on a bad key.** Startup makes a free "list models" call and either prints
   `✓ Using <provider> (<model>)` or stops with a plain message, such as "ANTHROPIC_API_KEY was rejected (401)",
   "no credit left", or "model not found: set LLM_MODEL".
@@ -44,7 +48,7 @@ Each run writes `out/<client_id>_<trigger>/` containing:
 | File | Contents |
 |---|---|
 | `briefing.md` | The briefing |
-| `evidence.json` | Every fact with its value, display string, label and source rows. Also data issues, claim checks, raw tool outputs, the writer's draft *before* verification, and what the verifier removed or flagged |
+| `evidence.json` | Every fact with its value, display string, label and source rows. Also data issues, claim checks, raw tool outputs, the citation-number map (`sources`), the writer's draft *before* verification, and what the verifier removed or flagged |
 | `trace.json` | Every stage, with start offset, duration, thread, LLM tokens and cost, and stage-specific info |
 
 ## Design
@@ -102,9 +106,13 @@ construction and makes behaviour the same for every client.
 ### Numbers and citations
 - Tools return each figure as a `Fact`. The fact table formats it once (e.g. `-40.0%`, `€752,000`,
   `31 days`), and that display string is stored in `evidence.json`.
-- A rendered value carries its citation: `**-40.0%** [calc:usage.ODDS_LIVE.yoy_pct]`. A `calc:` citation
-  resolves in `evidence.json → facts`, which lists the input rows. Values copied straight from a source row
-  cite that row instead, e.g. `[contracts:K-0002]`.
+- Citations are numbered markers. A rendered value is followed by its marker, e.g. `**-40.0%** [3]`, and
+  non-numeric statements get a marker at the end of the sentence. Numbers follow first appearance, and the same
+  source always has the same number.
+- A **Sources** table at the end of the briefing maps each number to its citation. For a computed value
+  (`calc:usage.ODDS_LIVE.yoy_pct`) it also shows the value, a plain-English label and its input rows (full list in
+  `evidence.json → facts`). A value copied straight from a source row cites that row instead
+  (`contracts:K-0002`). The same map is saved in `evidence.json → sources`.
 - Key metric definitions:
   - **Usage trend:** last 3 full months vs the same 3 months a year earlier. This is the primary metric
     because usage is strongly seasonal, with a summer dip every year. Last 3 vs the previous 3 is also shown,
@@ -178,8 +186,8 @@ Tests assert each of these.
 
 | Check | How |
 |---|---|
-| **numbers** | [`eval/number_scan.py`](eval/number_scan.py) **shares no code with the agent**. It reads only `briefing.md` and `evidence.json` and fails on any number in the briefing that isn't in the evidence. Unit-tested to catch invented numbers and dates |
-| **citations** | Every bullet in the written sections has a citation, and every citation exists in the evidence |
+| **numbers** | [`eval/number_scan.py`](eval/number_scan.py) **shares no code with the agent**. It reads only `briefing.md` and `evidence.json` and fails on any number in the briefing that isn't in the evidence. Citation markers are skipped only if the Sources table lists that number. Unit-tested to catch invented numbers and dates |
+| **citations** | Every bullet in the written sections has a citation marker, every marker resolves through the Sources table, and every citation it resolves to exists in the evidence |
 | **sections** | All required headings are present |
 | **must_cite** | Per case, in the eval file only: did the writer surface the key signals? Checked via citations, e.g. R3 must cite both `usage.STREAM.yoy_pct` and the note that contradicts it |
 | **headline / gaps** | Per case: headline verdict word; data gaps section discloses the planted problem |
@@ -191,52 +199,30 @@ No API key was available, so the real-model runs used a temporary provider that 
 tools, settings and MCP were off. It was removed after the eval so the submission keeps only the API adapters.
 It tested the real prompts, real JSON parsing, the verifier on real writing and the semantic
 check. It does **not** test the `anthropic`/`openai` SDK adapters in [`llm/client.py`](src/client_intel/llm/client.py).
-Those are written against the SDK docs but have not run against a live API.
 
-**Case matrix (11 runs)**, [`eval/results.md`](eval/results.md). There were three rounds, with fixes in between:
+**Live API run (DeepSeek).** Later, I ran a briefing through the `openai` adapter against DeepSeek's
+OpenAI-compatible API. Gemini was tried first: the default `gemini-2.5-flash` returned 404, and newer Gemini
+models returned 503 (high demand). The run was `Halden Bet at_risk` with `deepseek-chat`: preflight passed,
+4 uncached LLM calls, 14 s. 21 statements were checked: 20 passed, 1 was removed and 1 was flagged. This
+confirms the `openai` adapter works end to end. The `anthropic` adapter still hasn't run against a live
+API, and the eval matrix below has not been re-run on DeepSeek.
 
-| | Run 1 | Run 2 | Run 3 (final) | Fake model, for comparison |
-|---|---|---|---|---|
-| numbers (independent scan) | 11/11 | 11/11 | 11/11 | 11/11 |
-| citations | 11/11 | 11/11 | 11/11 | 11/11 |
-| sections | 11/11 | 11/11 | 11/11 | 11/11 |
-| must_cite / headline (did it surface the key signals?) | 11/11 | 11/11 | 11/11 | 5/11 |
-| gaps | 3/3 | 3/3 | 3/3 | 3/3 |
-| bullets removed by the verifier | 11 | 6 | 6 | – |
-| semantic flags | ~35 | 31 | 24 | – |
+**Case matrix (11 runs)**: full write-up in [`eval/runs/haiku/`](eval/runs/haiku/), raw output in
+[`eval/runs/haiku/results.md`](eval/runs/haiku/results.md). There were three rounds, with fixes in between. The final run:
 
-Run 3 changed only the semantic check (it now gets `as_of`), so its other calls came from the cache. A full
-uncached run takes about 13 minutes and uses about 325k input and 184k output tokens, roughly $0.10 at API
-list prices (an estimate, since the calls were billed to a Claude plan).
+- **11/11 on every check**: numbers (independent scan), citations, sections, must_cite/headline and gaps. The
+  fake model, for comparison, surfaces the key signals in only 5/11.
+- **6 bullets removed by the verifier** (11 in the first round). Five had no citation; one typed a number
+  instead of using a placeholder. The cost is a lost sentence, never a wrong number.
+- **24 advisory flags** (about 35 in the first round). Some are real writer errors caught, e.g. "least
+  headroom of the three" when another line is at 133%. Most are cross-product comparisons citing one
+  product's fact, or white-space reasons the checker can't see behind a `product:X` citation.
+- **The first real runs exposed 4 bugs** that the fake model couldn't: bare fact ids, the contradiction fallback
+  running before verification, note rows missing from evidence, and missing `as_of`. Each was fixed and got a
+  regression test.
 
-**What the first real runs broke.** Each item below was fixed and got a regression test; details are in
-[`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).
-- The writer cited bare fact ids, and the verifier removed 6 of 23 bullets in the Brenmoor briefing,
-  including the streaming contradiction.
-- The code fallback for contradictions ran before verification, so the briefing said "No conflicts found".
-- Note rows weren't evidence on upsell runs, so correct note citations were rejected.
-- The planner, and later the semantic check, treated day counts as stale because their payloads didn't include
-  `as_of`. The model knows today's real date (December 2026), so it "corrected" the briefing; three flags said
-  a deadline 31 days away had already passed.
-
-**Failure analysis of the final run:**
-- **6 removals.** Five are bullets with no citation at all, usually a reasoning sentence ("without a signed
-  renewal the contract simply ends"). One typed "90" for the support window. In each case the verifier
-  applied its rule correctly; the cost is a lost sentence, never a wrong number.
-- **24 flags**, all advisory. They fall into three groups:
-  - **Real writer errors caught.** R2 says STATS_ARCHIVE has the least headroom "of the three", but STREAM is
-    at 133%. R3 says INTEGRITY's +3.0% "does not show growth". R5 claims overage on two lines that are under
-    their allowance. These are exactly what the check is for.
-  - **Cross-product comparisons** ("the only line over its volume", "growth across every product", "unknown
-    on all four products"), where the writer cited one product's fact but not the others.
-  - **White-space reasons not visible to the checker.** The writer correctly says WIDGETS is "often bought
-    with" a held product, or that a prerequisite is held. That comes from the whitespace tool, but the writer
-    cites `product:X`, whose row text is only the name, so the checker can't see the reasoning. This is an
-    evidence-presentation gap, not a writer error (see limitations).
-  - A few are pedantic or wrong. For example, R5's "no CSAT responses in the recent window" is true (the count
-    is 0), but the writer didn't cite that count.
-- **What a reader should take from it:** the numbers are safe by construction. The residual risk is in
-  qualitative framing, which the flags make visible rather than prevent.
+The numbers are safe by construction. The remaining risk is in qualitative framing, which the flags make visible
+rather than prevent.
 
 **Sweep (all 25 clients × 4 triggers = 100 runs)**, [`eval/sweep_results.md`](eval/sweep_results.md): run with
 the offline fake model only. 100/100 complete with no errors and pass the numbers, citations and sections
@@ -250,8 +236,8 @@ To run it:
 
 ```bash
 cp .env.example .env    # set one key
-uv run brief-eval       # writes out/<case>/ and eval/results.md
-uv run brief-eval --sweep
+uv run brief-eval --run deepseek   # writes eval/runs/deepseek/: results.md, results.json, out/<case>/
+uv run brief-eval --sweep          # without --run: out/_sweep/ and eval/sweep_results.md
 ```
 
 After a real run, the `briefing-reviewer` subagent is meant to audit the briefings against their evidence.
@@ -268,8 +254,9 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
 - **Thresholds are judgement calls** (±5% flat band, 90-day support window, 3-month usage window). They are
   global and in config, not tuned per segment.
 - **Prices in `providers.yaml` are approximate**, so the cost figures in traces are estimates.
-- **Real-model results come from Haiku via the Claude Code CLI**, not the raw API. The SDK adapters haven't
-  run against a live API, and the 100-run sweep used the fake model.
+- **The eval results come from Haiku via the Claude Code CLI**, not the raw API. The `openai` adapter has
+  run live once (one DeepSeek briefing). The `anthropic` adapter hasn't, and the 100-run sweep used the fake
+  model.
 - **Cross-product comparisons aren't grounded.** "Largest line" or "fastest growing" can be stated while only
   one product's fact is cited. The semantic check flags these. A fix would be ranking facts computed by code
   (e.g. `usage.rank_by_yoy`), so the writer can cite the comparison itself.
@@ -286,6 +273,9 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
 2. **Evaluation:**
    - a larger labelled set written with analysts (expected signals per case)
    - repeated runs to measure variance
+   - comparing briefings across models (DeepSeek, Gemini, Claude, GPT): what each leads with, removal and
+     flag rates, and whether key signals are surfaced. `brief-eval` already scores each run, so this means
+     running it once per `LLM_MODEL` and keeping each results file
    - a rubric-based human review loop
    - tracking removal and flag rates over time as a regression signal for prompt changes
 3. **Writer robustness:** constrained JSON (structured outputs) where the provider supports it, and possibly
@@ -332,5 +322,8 @@ I built this with Claude Code. The steering, in order:
    missing from upsell evidence, and the missing `as_of`. Each got a regression test, and I confirmed the
    fallback test fails on the old code. Then I re-ran the eval. My first pass at the code had not been
    iterated against real output, and this is where that showed.
+7. **First live API run.** Once I had keys, Gemini's models were unavailable (404 on the default, 503 high
+   demand on newer ones), so I ran it on DeepSeek through `LLM_BASE_URL`, with no code changes. The briefing
+   passed verification with 1 removal and 1 flag.
 
 What I had to correct along the way is logged in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md).

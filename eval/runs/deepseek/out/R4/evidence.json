@@ -1,0 +1,3438 @@
+{
+  "request": {
+    "client_query": "Oakhurst Cricket Board",
+    "client_id": "C011",
+    "client_name": "Oakhurst Cricket Board",
+    "trigger": "renewal",
+    "rep_context": "Renewal proposal goes out this month.",
+    "as_of": "2026-11-01"
+  },
+  "plan": {
+    "static": {
+      "trigger": "renewal",
+      "question": "The contract is coming up for renewal. What is the position and what should I propose?",
+      "required_tools": [
+        "client_profile",
+        "data_quality",
+        "contract_status",
+        "usage_trend",
+        "opportunities",
+        "support_summary",
+        "meeting_notes"
+      ],
+      "allowed_extra_tools": [
+        "whitespace"
+      ],
+      "sections": [
+        {
+          "title": "Renewal position",
+          "covers": "contract in force, end date, notice deadline and days left, auto-renew, open renewal opportunity vs current ARR, ARR change at last renewal"
+        },
+        {
+          "title": "Usage vs contract",
+          "covers": "per-product usage trend (year on year), utilisation of included volume, overage; which lines are under- or over-used"
+        },
+        {
+          "title": "Relationship & support",
+          "covers": "support volume and CSAT trend, open/critical tickets, what recent notes say"
+        },
+        {
+          "title": "Check before you go",
+          "covers": "contradictions between notes / rep context and the data, phrased as questions for the rep"
+        },
+        {
+          "title": "Recommended next steps",
+          "covers": "3-5 concrete actions, dated where the facts give a date"
+        }
+      ],
+      "trigger_sections": [
+        "Renewal position",
+        "Usage vs contract",
+        "Relationship & support"
+      ],
+      "emphasis": "Deadlines first (notice deadline, end date). Then whether usage justifies the proposed price; products with overage support an uplift, under-used lines are downsell risk.",
+      "key_questions": [
+        "What must happen before the notice deadline?",
+        "Is the proposed renewal amount supported by usage?",
+        "What could derail the renewal?"
+      ]
+    },
+    "llm": {
+      "focus": "Lead with the tight notice deadline and the fact that no auto-renew means action is required, then assess whether the +4.9% uplift is justified given that all four products are under their included volumes with no overage and several are trending down.",
+      "lead_findings": [
+        "Notice deadline is only 31 days out and the contract does not auto-renew, so without action the relationship lapses rather than rolls (contract.days_to_notice_deadline, contract.notice_deadline, contract.auto_renew, contract.days_to_end)",
+        "Proposed renewal ARR of +4.9% is not supported by usage: every product sits below its included volume with zero overage in the last 12 months and utilisation is 63-91% (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.amount_eur, usage.STATS_ARCHIVE.utilisation_recent, usage.STREAM.utilisation_recent, usage.INTEGRITY.utilisation_recent, usage.FAN_INSIGHTS.utilisation_recent)",
+        "Three of four products are flat-to-declining year on year, with STATS_ARCHIVE down about 9% and INTEGRITY down about 5%, which signals downsell risk on those lines rather than uplift (usage.STATS_ARCHIVE.yoy_pct, usage.INTEGRITY.yoy_pct, usage.STREAM.yoy_pct, usage.FAN_INSIGHTS.yoy_pct)",
+        "Support activity picked up in the last 90 days, including two data-accuracy and one latency ticket, though nothing is currently open and CSAT is based on only two responses (support.tickets_recent, support.tickets_previous, support.category.data_accuracy_recent, support.category.latency_recent, support.open_count, support.csat_avg_12m)"
+      ],
+      "rep_claims": [
+        {
+          "source": "rep_context",
+          "topic": "contract",
+          "product_id": null,
+          "direction": null,
+          "stated_magnitude_pct": null,
+          "quote": "Renewal proposal goes out this month."
+        }
+      ],
+      "extra_tools": []
+    }
+  },
+  "claim_checks": [
+    {
+      "claim": {
+        "source": "note:N-012",
+        "topic": "usage",
+        "product_id": "STREAM",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Record summer season for streaming and fan dashboards."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "usage claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-012",
+        "topic": "usage",
+        "product_id": "WIDGETS",
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Record summer season for streaming and fan dashboards."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "usage claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "note:N-012",
+        "topic": "intent",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Keen to add the new women's competition to the renewal scope."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "intent claim; not checkable against data",
+      "dated": false
+    },
+    {
+      "claim": {
+        "source": "rep_context",
+        "topic": "contract",
+        "product_id": null,
+        "direction": null,
+        "stated_magnitude_pct": null,
+        "quote": "Renewal proposal goes out this month."
+      },
+      "fact_ids": [],
+      "verdict": "uncheckable",
+      "explanation": "contract claim; not checkable against data",
+      "dated": false
+    }
+  ],
+  "facts": {
+    "profile.client_name": {
+      "fact_id": "profile.client_name",
+      "value": "Oakhurst Cricket Board",
+      "unit": "text",
+      "label": "Client name",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "Oakhurst Cricket Board",
+      "citation": "client:C011"
+    },
+    "profile.segment": {
+      "fact_id": "profile.segment",
+      "value": "League/Federation",
+      "unit": "text",
+      "label": "Segment",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "League/Federation",
+      "citation": "client:C011"
+    },
+    "profile.country": {
+      "fact_id": "profile.country",
+      "value": "GB",
+      "unit": "text",
+      "label": "Country",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "GB",
+      "citation": "client:C011"
+    },
+    "profile.account_owner": {
+      "fact_id": "profile.account_owner",
+      "value": "Maya Lindgren",
+      "unit": "text",
+      "label": "Account owner",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "Maya Lindgren",
+      "citation": "client:C011"
+    },
+    "profile.tier": {
+      "fact_id": "profile.tier",
+      "value": "Core",
+      "unit": "text",
+      "label": "Tier",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "Core",
+      "citation": "client:C011"
+    },
+    "profile.customer_since": {
+      "fact_id": "profile.customer_since",
+      "value": "2022-02-01",
+      "unit": "date",
+      "label": "Customer since",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2022-02-01",
+      "citation": "client:C011"
+    },
+    "profile.tenure_years": {
+      "fact_id": "profile.tenure_years",
+      "value": 4.7,
+      "unit": "count",
+      "label": "Years as a customer",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "4.7",
+      "citation": "calc:profile.tenure_years"
+    },
+    "dq.issue_count": {
+      "fact_id": "dq.issue_count",
+      "value": 1,
+      "unit": "count",
+      "label": "Data quality issues found by data_quality",
+      "source_rows": [
+        "client:C011",
+        "contracts:K-0018"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:dq.issue_count"
+    },
+    "contract.in_force": {
+      "fact_id": "contract.in_force",
+      "value": true,
+      "unit": "bool",
+      "label": "A signed contract is in force today",
+      "source_rows": [
+        "contracts:K-0018",
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "yes",
+      "citation": "calc:contract.in_force"
+    },
+    "contract.id": {
+      "fact_id": "contract.id",
+      "value": "K-0019",
+      "unit": "text",
+      "label": "Contract in force",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "K-0019",
+      "citation": "contracts:K-0019"
+    },
+    "contract.arr_eur": {
+      "fact_id": "contract.arr_eur",
+      "value": 164500.0,
+      "unit": "eur",
+      "label": "Current ARR (contract in force)",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€164,500",
+      "citation": "contracts:K-0019"
+    },
+    "contract.start_date": {
+      "fact_id": "contract.start_date",
+      "value": "2025-02-01",
+      "unit": "date",
+      "label": "Current contract start",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2025-02-01",
+      "citation": "contracts:K-0019"
+    },
+    "contract.end_date": {
+      "fact_id": "contract.end_date",
+      "value": "2027-01-31",
+      "unit": "date",
+      "label": "Current contract end date",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2027-01-31",
+      "citation": "contracts:K-0019"
+    },
+    "contract.term_months": {
+      "fact_id": "contract.term_months",
+      "value": 24.0,
+      "unit": "count",
+      "label": "Contract term (months)",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "24",
+      "citation": "contracts:K-0019"
+    },
+    "contract.auto_renew": {
+      "fact_id": "contract.auto_renew",
+      "value": false,
+      "unit": "bool",
+      "label": "Auto-renews unless notice is given",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "no",
+      "citation": "contracts:K-0019"
+    },
+    "contract.notice_period_days": {
+      "fact_id": "contract.notice_period_days",
+      "value": 60.0,
+      "unit": "days",
+      "label": "Notice period (days)",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "60 days",
+      "citation": "contracts:K-0019"
+    },
+    "contract.days_to_end": {
+      "fact_id": "contract.days_to_end",
+      "value": 91,
+      "unit": "days",
+      "label": "Days until contract end",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "91 days",
+      "citation": "calc:contract.days_to_end"
+    },
+    "contract.notice_deadline": {
+      "fact_id": "contract.notice_deadline",
+      "value": "2026-12-02",
+      "unit": "date",
+      "label": "Notice deadline (end date minus notice period)",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-12-02",
+      "citation": "calc:contract.notice_deadline"
+    },
+    "contract.days_to_notice_deadline": {
+      "fact_id": "contract.days_to_notice_deadline",
+      "value": 31,
+      "unit": "days",
+      "label": "Days until notice deadline",
+      "source_rows": [
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": "negative = deadline already passed",
+      "display": "31 days",
+      "citation": "calc:contract.days_to_notice_deadline"
+    },
+    "contract.line.STATS_ARCHIVE.annual_fee_eur": {
+      "fact_id": "contract.line.STATS_ARCHIVE.annual_fee_eur",
+      "value": 28000,
+      "unit": "eur",
+      "label": "STATS_ARCHIVE annual fee",
+      "source_rows": [
+        "line:L-00067"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€28,000",
+      "citation": "line:L-00067"
+    },
+    "contract.line.STATS_ARCHIVE.included_units_monthly": {
+      "fact_id": "contract.line.STATS_ARCHIVE.included_units_monthly",
+      "value": 140,
+      "unit": "units",
+      "label": "STATS_ARCHIVE included volume per month",
+      "source_rows": [
+        "line:L-00067"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "140",
+      "citation": "line:L-00067"
+    },
+    "contract.line.STATS_ARCHIVE.overage_rate_eur": {
+      "fact_id": "contract.line.STATS_ARCHIVE.overage_rate_eur",
+      "value": 50.0,
+      "unit": "eur",
+      "label": "STATS_ARCHIVE overage price per unit",
+      "source_rows": [
+        "line:L-00067"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€50",
+      "citation": "line:L-00067"
+    },
+    "contract.line.STREAM.annual_fee_eur": {
+      "fact_id": "contract.line.STREAM.annual_fee_eur",
+      "value": 77000,
+      "unit": "eur",
+      "label": "STREAM annual fee",
+      "source_rows": [
+        "line:L-00068"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€77,000",
+      "citation": "line:L-00068"
+    },
+    "contract.line.STREAM.included_units_monthly": {
+      "fact_id": "contract.line.STREAM.included_units_monthly",
+      "value": 420,
+      "unit": "units",
+      "label": "STREAM included volume per month",
+      "source_rows": [
+        "line:L-00068"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "420",
+      "citation": "line:L-00068"
+    },
+    "contract.line.STREAM.overage_rate_eur": {
+      "fact_id": "contract.line.STREAM.overage_rate_eur",
+      "value": 55.0,
+      "unit": "eur",
+      "label": "STREAM overage price per unit",
+      "source_rows": [
+        "line:L-00068"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€55",
+      "citation": "line:L-00068"
+    },
+    "contract.line.FAN_INSIGHTS.annual_fee_eur": {
+      "fact_id": "contract.line.FAN_INSIGHTS.annual_fee_eur",
+      "value": 24500,
+      "unit": "eur",
+      "label": "FAN_INSIGHTS annual fee",
+      "source_rows": [
+        "line:L-00069"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€24,500",
+      "citation": "line:L-00069"
+    },
+    "contract.line.FAN_INSIGHTS.included_units_monthly": {
+      "fact_id": "contract.line.FAN_INSIGHTS.included_units_monthly",
+      "value": 18,
+      "unit": "units",
+      "label": "FAN_INSIGHTS included volume per month",
+      "source_rows": [
+        "line:L-00069"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "18",
+      "citation": "line:L-00069"
+    },
+    "contract.line.FAN_INSIGHTS.overage_rate_eur": {
+      "fact_id": "contract.line.FAN_INSIGHTS.overage_rate_eur",
+      "value": 400.0,
+      "unit": "eur",
+      "label": "FAN_INSIGHTS overage price per unit",
+      "source_rows": [
+        "line:L-00069"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€400",
+      "citation": "line:L-00069"
+    },
+    "contract.line.INTEGRITY.annual_fee_eur": {
+      "fact_id": "contract.line.INTEGRITY.annual_fee_eur",
+      "value": 35000,
+      "unit": "eur",
+      "label": "INTEGRITY annual fee",
+      "source_rows": [
+        "line:L-00070"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€35,000",
+      "citation": "line:L-00070"
+    },
+    "contract.line.INTEGRITY.included_units_monthly": {
+      "fact_id": "contract.line.INTEGRITY.included_units_monthly",
+      "value": 210,
+      "unit": "units",
+      "label": "INTEGRITY included volume per month",
+      "source_rows": [
+        "line:L-00070"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "210",
+      "citation": "line:L-00070"
+    },
+    "contract.line.INTEGRITY.overage_rate_eur": {
+      "fact_id": "contract.line.INTEGRITY.overage_rate_eur",
+      "value": 30.0,
+      "unit": "eur",
+      "label": "INTEGRITY overage price per unit",
+      "source_rows": [
+        "line:L-00070"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€30",
+      "citation": "line:L-00070"
+    },
+    "contract.products_held_count": {
+      "fact_id": "contract.products_held_count",
+      "value": 4,
+      "unit": "count",
+      "label": "Products on the contract in force",
+      "source_rows": [
+        "contracts:K-0019",
+        "line:L-00067",
+        "line:L-00068",
+        "line:L-00069",
+        "line:L-00070"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "4",
+      "citation": "calc:contract.products_held_count"
+    },
+    "contract.previous_arr_eur": {
+      "fact_id": "contract.previous_arr_eur",
+      "value": 158000.0,
+      "unit": "eur",
+      "label": "ARR of the previous contract",
+      "source_rows": [
+        "contracts:K-0018"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€158,000",
+      "citation": "contracts:K-0018"
+    },
+    "contract.arr_change_pct_last_renewal": {
+      "fact_id": "contract.arr_change_pct_last_renewal",
+      "value": 4.1,
+      "unit": "pct",
+      "label": "ARR change at last renewal (current vs previous contract)",
+      "source_rows": [
+        "contracts:K-0019",
+        "contracts:K-0018"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+4.1%",
+      "citation": "calc:contract.arr_change_pct_last_renewal"
+    },
+    "contract.pending_count": {
+      "fact_id": "contract.pending_count",
+      "value": 0,
+      "unit": "count",
+      "label": "Contracts drafted but not signed",
+      "source_rows": [
+        "contracts:K-0018",
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:contract.pending_count"
+    },
+    "contract.renewal_opp.amount_eur": {
+      "fact_id": "contract.renewal_opp.amount_eur",
+      "value": 172500,
+      "unit": "eur",
+      "label": "Open renewal opportunity: proposed new ARR",
+      "source_rows": [
+        "opp:O-0010"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€172,500",
+      "citation": "opp:O-0010"
+    },
+    "contract.renewal_opp.stage": {
+      "fact_id": "contract.renewal_opp.stage",
+      "value": "Proposal",
+      "unit": "text",
+      "label": "Open renewal opportunity stage",
+      "source_rows": [
+        "opp:O-0010"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "Proposal",
+      "citation": "opp:O-0010"
+    },
+    "contract.renewal_opp.vs_current_arr_pct": {
+      "fact_id": "contract.renewal_opp.vs_current_arr_pct",
+      "value": 4.9,
+      "unit": "pct",
+      "label": "Proposed renewal ARR vs current ARR",
+      "source_rows": [
+        "opp:O-0010",
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+4.9%",
+      "citation": "calc:contract.renewal_opp.vs_current_arr_pct"
+    },
+    "contract.renewal_opp.vs_current_arr_eur": {
+      "fact_id": "contract.renewal_opp.vs_current_arr_eur",
+      "value": 8000,
+      "unit": "eur",
+      "label": "Proposed renewal ARR minus current ARR",
+      "source_rows": [
+        "opp:O-0010",
+        "contracts:K-0019"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "€8,000",
+      "citation": "calc:contract.renewal_opp.vs_current_arr_eur"
+    },
+    "usage.window.recent": {
+      "fact_id": "usage.window.recent",
+      "value": "2026-08 to 2026-10",
+      "unit": "text",
+      "label": "Recent usage window",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-08 to 2026-10",
+      "citation": "calc:usage.window.recent"
+    },
+    "usage.window.last_year": {
+      "fact_id": "usage.window.last_year",
+      "value": "2025-08 to 2025-10",
+      "unit": "text",
+      "label": "Same months last year",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2025-08 to 2025-10",
+      "citation": "calc:usage.window.last_year"
+    },
+    "usage.window.previous": {
+      "fact_id": "usage.window.previous",
+      "value": "2026-05 to 2026-07",
+      "unit": "text",
+      "label": "Previous window",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-05 to 2026-07",
+      "citation": "calc:usage.window.previous"
+    },
+    "usage.FAN_INSIGHTS.months_of_data": {
+      "fact_id": "usage.FAN_INSIGHTS.months_of_data",
+      "value": 24,
+      "unit": "count",
+      "label": "FAN_INSIGHTS: months of usage data",
+      "source_rows": [
+        "usage:U-00815",
+        "usage:U-00819",
+        "usage:U-00823",
+        "usage:U-00827",
+        "usage:U-00831",
+        "usage:U-00835",
+        "usage:U-00839",
+        "usage:U-00843",
+        "usage:U-00847",
+        "usage:U-00851",
+        "usage:U-00855",
+        "usage:U-00859",
+        "usage:U-00863",
+        "usage:U-00867",
+        "usage:U-00871",
+        "usage:U-00875",
+        "usage:U-00879",
+        "usage:U-00883",
+        "usage:U-00887",
+        "usage:U-00891",
+        "usage:U-00895",
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "24",
+      "citation": "calc:usage.FAN_INSIGHTS.months_of_data"
+    },
+    "usage.FAN_INSIGHTS.first_month": {
+      "fact_id": "usage.FAN_INSIGHTS.first_month",
+      "value": "2024-11",
+      "unit": "month",
+      "label": "FAN_INSIGHTS: first month with usage data",
+      "source_rows": [
+        "usage:U-00815"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2024-11",
+      "citation": "calc:usage.FAN_INSIGHTS.first_month"
+    },
+    "usage.FAN_INSIGHTS.latest_month": {
+      "fact_id": "usage.FAN_INSIGHTS.latest_month",
+      "value": "2026-10",
+      "unit": "month",
+      "label": "FAN_INSIGHTS: latest month with usage data",
+      "source_rows": [
+        "usage:U-00907"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-10",
+      "citation": "calc:usage.FAN_INSIGHTS.latest_month"
+    },
+    "usage.FAN_INSIGHTS.latest_units": {
+      "fact_id": "usage.FAN_INSIGHTS.latest_units",
+      "value": 17.0,
+      "unit": "units",
+      "label": "FAN_INSIGHTS: units used in latest month",
+      "source_rows": [
+        "usage:U-00907"
+      ],
+      "derived": true,
+      "usage_unit": "active dashboard users",
+      "note": null,
+      "display": "17 active dashboard users",
+      "citation": "calc:usage.FAN_INSIGHTS.latest_units"
+    },
+    "usage.FAN_INSIGHTS.recent_units": {
+      "fact_id": "usage.FAN_INSIGHTS.recent_units",
+      "value": 49.0,
+      "unit": "units",
+      "label": "FAN_INSIGHTS: units used 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907"
+      ],
+      "derived": true,
+      "usage_unit": "active dashboard users",
+      "note": null,
+      "display": "49 active dashboard users",
+      "citation": "calc:usage.FAN_INSIGHTS.recent_units"
+    },
+    "usage.FAN_INSIGHTS.last_year_units": {
+      "fact_id": "usage.FAN_INSIGHTS.last_year_units",
+      "value": 48.0,
+      "unit": "units",
+      "label": "FAN_INSIGHTS: units used 2025-08 to 2025-10",
+      "source_rows": [
+        "usage:U-00851",
+        "usage:U-00855",
+        "usage:U-00859"
+      ],
+      "derived": true,
+      "usage_unit": "active dashboard users",
+      "note": null,
+      "display": "48 active dashboard users",
+      "citation": "calc:usage.FAN_INSIGHTS.last_year_units"
+    },
+    "usage.FAN_INSIGHTS.yoy_pct": {
+      "fact_id": "usage.FAN_INSIGHTS.yoy_pct",
+      "value": 2.1,
+      "unit": "pct",
+      "label": "FAN_INSIGHTS: change vs same months last year",
+      "source_rows": [
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907",
+        "usage:U-00851",
+        "usage:U-00855",
+        "usage:U-00859"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "+2.1%",
+      "citation": "calc:usage.FAN_INSIGHTS.yoy_pct"
+    },
+    "usage.FAN_INSIGHTS.vs_prev_pct": {
+      "fact_id": "usage.FAN_INSIGHTS.vs_prev_pct",
+      "value": -2.0,
+      "unit": "pct",
+      "label": "FAN_INSIGHTS: change vs previous 3 months (seasonal, use with care)",
+      "source_rows": [
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907",
+        "usage:U-00887",
+        "usage:U-00891",
+        "usage:U-00895"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-2.0%",
+      "citation": "calc:usage.FAN_INSIGHTS.vs_prev_pct"
+    },
+    "usage.FAN_INSIGHTS.utilisation_recent": {
+      "fact_id": "usage.FAN_INSIGHTS.utilisation_recent",
+      "value": 0.91,
+      "unit": "ratio",
+      "label": "FAN_INSIGHTS: used / included volume, 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "91%",
+      "citation": "calc:usage.FAN_INSIGHTS.utilisation_recent"
+    },
+    "usage.FAN_INSIGHTS.months_over_included_12m": {
+      "fact_id": "usage.FAN_INSIGHTS.months_over_included_12m",
+      "value": 0,
+      "unit": "count",
+      "label": "FAN_INSIGHTS: months above included volume (last 12 months)",
+      "source_rows": [
+        "usage:U-00863",
+        "usage:U-00867",
+        "usage:U-00871",
+        "usage:U-00875",
+        "usage:U-00879",
+        "usage:U-00883",
+        "usage:U-00887",
+        "usage:U-00891",
+        "usage:U-00895",
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:usage.FAN_INSIGHTS.months_over_included_12m"
+    },
+    "usage.FAN_INSIGHTS.est_overage_eur_12m": {
+      "fact_id": "usage.FAN_INSIGHTS.est_overage_eur_12m",
+      "value": 0,
+      "unit": "eur",
+      "label": "FAN_INSIGHTS: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "€0",
+      "citation": "calc:usage.FAN_INSIGHTS.est_overage_eur_12m"
+    },
+    "usage.INTEGRITY.months_of_data": {
+      "fact_id": "usage.INTEGRITY.months_of_data",
+      "value": 24,
+      "unit": "count",
+      "label": "INTEGRITY: months of usage data",
+      "source_rows": [
+        "usage:U-00816",
+        "usage:U-00820",
+        "usage:U-00824",
+        "usage:U-00828",
+        "usage:U-00832",
+        "usage:U-00836",
+        "usage:U-00840",
+        "usage:U-00844",
+        "usage:U-00848",
+        "usage:U-00852",
+        "usage:U-00856",
+        "usage:U-00860",
+        "usage:U-00864",
+        "usage:U-00868",
+        "usage:U-00872",
+        "usage:U-00876",
+        "usage:U-00880",
+        "usage:U-00884",
+        "usage:U-00888",
+        "usage:U-00892",
+        "usage:U-00896",
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "24",
+      "citation": "calc:usage.INTEGRITY.months_of_data"
+    },
+    "usage.INTEGRITY.first_month": {
+      "fact_id": "usage.INTEGRITY.first_month",
+      "value": "2024-11",
+      "unit": "month",
+      "label": "INTEGRITY: first month with usage data",
+      "source_rows": [
+        "usage:U-00816"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2024-11",
+      "citation": "calc:usage.INTEGRITY.first_month"
+    },
+    "usage.INTEGRITY.latest_month": {
+      "fact_id": "usage.INTEGRITY.latest_month",
+      "value": "2026-10",
+      "unit": "month",
+      "label": "INTEGRITY: latest month with usage data",
+      "source_rows": [
+        "usage:U-00908"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-10",
+      "citation": "calc:usage.INTEGRITY.latest_month"
+    },
+    "usage.INTEGRITY.latest_units": {
+      "fact_id": "usage.INTEGRITY.latest_units",
+      "value": 108.0,
+      "unit": "units",
+      "label": "INTEGRITY: units used in latest month",
+      "source_rows": [
+        "usage:U-00908"
+      ],
+      "derived": true,
+      "usage_unit": "matches monitored",
+      "note": null,
+      "display": "108 matches monitored",
+      "citation": "calc:usage.INTEGRITY.latest_units"
+    },
+    "usage.INTEGRITY.recent_units": {
+      "fact_id": "usage.INTEGRITY.recent_units",
+      "value": 406.0,
+      "unit": "units",
+      "label": "INTEGRITY: units used 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908"
+      ],
+      "derived": true,
+      "usage_unit": "matches monitored",
+      "note": null,
+      "display": "406 matches monitored",
+      "citation": "calc:usage.INTEGRITY.recent_units"
+    },
+    "usage.INTEGRITY.last_year_units": {
+      "fact_id": "usage.INTEGRITY.last_year_units",
+      "value": 427.0,
+      "unit": "units",
+      "label": "INTEGRITY: units used 2025-08 to 2025-10",
+      "source_rows": [
+        "usage:U-00852",
+        "usage:U-00856",
+        "usage:U-00860"
+      ],
+      "derived": true,
+      "usage_unit": "matches monitored",
+      "note": null,
+      "display": "427 matches monitored",
+      "citation": "calc:usage.INTEGRITY.last_year_units"
+    },
+    "usage.INTEGRITY.yoy_pct": {
+      "fact_id": "usage.INTEGRITY.yoy_pct",
+      "value": -4.9,
+      "unit": "pct",
+      "label": "INTEGRITY: change vs same months last year",
+      "source_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908",
+        "usage:U-00852",
+        "usage:U-00856",
+        "usage:U-00860"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-4.9%",
+      "citation": "calc:usage.INTEGRITY.yoy_pct"
+    },
+    "usage.INTEGRITY.vs_prev_pct": {
+      "fact_id": "usage.INTEGRITY.vs_prev_pct",
+      "value": -22.4,
+      "unit": "pct",
+      "label": "INTEGRITY: change vs previous 3 months (seasonal, use with care)",
+      "source_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908",
+        "usage:U-00888",
+        "usage:U-00892",
+        "usage:U-00896"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-22.4%",
+      "citation": "calc:usage.INTEGRITY.vs_prev_pct"
+    },
+    "usage.INTEGRITY.utilisation_recent": {
+      "fact_id": "usage.INTEGRITY.utilisation_recent",
+      "value": 0.64,
+      "unit": "ratio",
+      "label": "INTEGRITY: used / included volume, 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "64%",
+      "citation": "calc:usage.INTEGRITY.utilisation_recent"
+    },
+    "usage.INTEGRITY.months_over_included_12m": {
+      "fact_id": "usage.INTEGRITY.months_over_included_12m",
+      "value": 0,
+      "unit": "count",
+      "label": "INTEGRITY: months above included volume (last 12 months)",
+      "source_rows": [
+        "usage:U-00864",
+        "usage:U-00868",
+        "usage:U-00872",
+        "usage:U-00876",
+        "usage:U-00880",
+        "usage:U-00884",
+        "usage:U-00888",
+        "usage:U-00892",
+        "usage:U-00896",
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:usage.INTEGRITY.months_over_included_12m"
+    },
+    "usage.INTEGRITY.est_overage_eur_12m": {
+      "fact_id": "usage.INTEGRITY.est_overage_eur_12m",
+      "value": 0,
+      "unit": "eur",
+      "label": "INTEGRITY: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "€0",
+      "citation": "calc:usage.INTEGRITY.est_overage_eur_12m"
+    },
+    "usage.STATS_ARCHIVE.months_of_data": {
+      "fact_id": "usage.STATS_ARCHIVE.months_of_data",
+      "value": 24,
+      "unit": "count",
+      "label": "STATS_ARCHIVE: months of usage data",
+      "source_rows": [
+        "usage:U-00817",
+        "usage:U-00821",
+        "usage:U-00825",
+        "usage:U-00829",
+        "usage:U-00833",
+        "usage:U-00837",
+        "usage:U-00841",
+        "usage:U-00845",
+        "usage:U-00849",
+        "usage:U-00853",
+        "usage:U-00857",
+        "usage:U-00861",
+        "usage:U-00865",
+        "usage:U-00869",
+        "usage:U-00873",
+        "usage:U-00877",
+        "usage:U-00881",
+        "usage:U-00885",
+        "usage:U-00889",
+        "usage:U-00893",
+        "usage:U-00897",
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "24",
+      "citation": "calc:usage.STATS_ARCHIVE.months_of_data"
+    },
+    "usage.STATS_ARCHIVE.first_month": {
+      "fact_id": "usage.STATS_ARCHIVE.first_month",
+      "value": "2024-11",
+      "unit": "month",
+      "label": "STATS_ARCHIVE: first month with usage data",
+      "source_rows": [
+        "usage:U-00817"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2024-11",
+      "citation": "calc:usage.STATS_ARCHIVE.first_month"
+    },
+    "usage.STATS_ARCHIVE.latest_month": {
+      "fact_id": "usage.STATS_ARCHIVE.latest_month",
+      "value": "2026-10",
+      "unit": "month",
+      "label": "STATS_ARCHIVE: latest month with usage data",
+      "source_rows": [
+        "usage:U-00909"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-10",
+      "citation": "calc:usage.STATS_ARCHIVE.latest_month"
+    },
+    "usage.STATS_ARCHIVE.latest_units": {
+      "fact_id": "usage.STATS_ARCHIVE.latest_units",
+      "value": 73.0,
+      "unit": "units",
+      "label": "STATS_ARCHIVE: units used in latest month",
+      "source_rows": [
+        "usage:U-00909"
+      ],
+      "derived": true,
+      "usage_unit": "queries (thousands)",
+      "note": null,
+      "display": "73 queries (thousands)",
+      "citation": "calc:usage.STATS_ARCHIVE.latest_units"
+    },
+    "usage.STATS_ARCHIVE.recent_units": {
+      "fact_id": "usage.STATS_ARCHIVE.recent_units",
+      "value": 264.0,
+      "unit": "units",
+      "label": "STATS_ARCHIVE: units used 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909"
+      ],
+      "derived": true,
+      "usage_unit": "queries (thousands)",
+      "note": null,
+      "display": "264 queries (thousands)",
+      "citation": "calc:usage.STATS_ARCHIVE.recent_units"
+    },
+    "usage.STATS_ARCHIVE.last_year_units": {
+      "fact_id": "usage.STATS_ARCHIVE.last_year_units",
+      "value": 289.0,
+      "unit": "units",
+      "label": "STATS_ARCHIVE: units used 2025-08 to 2025-10",
+      "source_rows": [
+        "usage:U-00853",
+        "usage:U-00857",
+        "usage:U-00861"
+      ],
+      "derived": true,
+      "usage_unit": "queries (thousands)",
+      "note": null,
+      "display": "289 queries (thousands)",
+      "citation": "calc:usage.STATS_ARCHIVE.last_year_units"
+    },
+    "usage.STATS_ARCHIVE.yoy_pct": {
+      "fact_id": "usage.STATS_ARCHIVE.yoy_pct",
+      "value": -8.7,
+      "unit": "pct",
+      "label": "STATS_ARCHIVE: change vs same months last year",
+      "source_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909",
+        "usage:U-00853",
+        "usage:U-00857",
+        "usage:U-00861"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-8.7%",
+      "citation": "calc:usage.STATS_ARCHIVE.yoy_pct"
+    },
+    "usage.STATS_ARCHIVE.vs_prev_pct": {
+      "fact_id": "usage.STATS_ARCHIVE.vs_prev_pct",
+      "value": -17.2,
+      "unit": "pct",
+      "label": "STATS_ARCHIVE: change vs previous 3 months (seasonal, use with care)",
+      "source_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909",
+        "usage:U-00889",
+        "usage:U-00893",
+        "usage:U-00897"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-17.2%",
+      "citation": "calc:usage.STATS_ARCHIVE.vs_prev_pct"
+    },
+    "usage.STATS_ARCHIVE.utilisation_recent": {
+      "fact_id": "usage.STATS_ARCHIVE.utilisation_recent",
+      "value": 0.63,
+      "unit": "ratio",
+      "label": "STATS_ARCHIVE: used / included volume, 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "63%",
+      "citation": "calc:usage.STATS_ARCHIVE.utilisation_recent"
+    },
+    "usage.STATS_ARCHIVE.months_over_included_12m": {
+      "fact_id": "usage.STATS_ARCHIVE.months_over_included_12m",
+      "value": 0,
+      "unit": "count",
+      "label": "STATS_ARCHIVE: months above included volume (last 12 months)",
+      "source_rows": [
+        "usage:U-00865",
+        "usage:U-00869",
+        "usage:U-00873",
+        "usage:U-00877",
+        "usage:U-00881",
+        "usage:U-00885",
+        "usage:U-00889",
+        "usage:U-00893",
+        "usage:U-00897",
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:usage.STATS_ARCHIVE.months_over_included_12m"
+    },
+    "usage.STATS_ARCHIVE.est_overage_eur_12m": {
+      "fact_id": "usage.STATS_ARCHIVE.est_overage_eur_12m",
+      "value": 0,
+      "unit": "eur",
+      "label": "STATS_ARCHIVE: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "€0",
+      "citation": "calc:usage.STATS_ARCHIVE.est_overage_eur_12m"
+    },
+    "usage.STREAM.months_of_data": {
+      "fact_id": "usage.STREAM.months_of_data",
+      "value": 24,
+      "unit": "count",
+      "label": "STREAM: months of usage data",
+      "source_rows": [
+        "usage:U-00818",
+        "usage:U-00822",
+        "usage:U-00826",
+        "usage:U-00830",
+        "usage:U-00834",
+        "usage:U-00838",
+        "usage:U-00842",
+        "usage:U-00846",
+        "usage:U-00850",
+        "usage:U-00854",
+        "usage:U-00858",
+        "usage:U-00862",
+        "usage:U-00866",
+        "usage:U-00870",
+        "usage:U-00874",
+        "usage:U-00878",
+        "usage:U-00882",
+        "usage:U-00886",
+        "usage:U-00890",
+        "usage:U-00894",
+        "usage:U-00898",
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "24",
+      "citation": "calc:usage.STREAM.months_of_data"
+    },
+    "usage.STREAM.first_month": {
+      "fact_id": "usage.STREAM.first_month",
+      "value": "2024-11",
+      "unit": "month",
+      "label": "STREAM: first month with usage data",
+      "source_rows": [
+        "usage:U-00818"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2024-11",
+      "citation": "calc:usage.STREAM.first_month"
+    },
+    "usage.STREAM.latest_month": {
+      "fact_id": "usage.STREAM.latest_month",
+      "value": "2026-10",
+      "unit": "month",
+      "label": "STREAM: latest month with usage data",
+      "source_rows": [
+        "usage:U-00910"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-10",
+      "citation": "calc:usage.STREAM.latest_month"
+    },
+    "usage.STREAM.latest_units": {
+      "fact_id": "usage.STREAM.latest_units",
+      "value": 217.0,
+      "unit": "units",
+      "label": "STREAM: units used in latest month",
+      "source_rows": [
+        "usage:U-00910"
+      ],
+      "derived": true,
+      "usage_unit": "streamed hours",
+      "note": null,
+      "display": "217 streamed hours",
+      "citation": "calc:usage.STREAM.latest_units"
+    },
+    "usage.STREAM.recent_units": {
+      "fact_id": "usage.STREAM.recent_units",
+      "value": 855.0,
+      "unit": "units",
+      "label": "STREAM: units used 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910"
+      ],
+      "derived": true,
+      "usage_unit": "streamed hours",
+      "note": null,
+      "display": "855 streamed hours",
+      "citation": "calc:usage.STREAM.recent_units"
+    },
+    "usage.STREAM.last_year_units": {
+      "fact_id": "usage.STREAM.last_year_units",
+      "value": 864.0,
+      "unit": "units",
+      "label": "STREAM: units used 2025-08 to 2025-10",
+      "source_rows": [
+        "usage:U-00854",
+        "usage:U-00858",
+        "usage:U-00862"
+      ],
+      "derived": true,
+      "usage_unit": "streamed hours",
+      "note": null,
+      "display": "864 streamed hours",
+      "citation": "calc:usage.STREAM.last_year_units"
+    },
+    "usage.STREAM.yoy_pct": {
+      "fact_id": "usage.STREAM.yoy_pct",
+      "value": -1.0,
+      "unit": "pct",
+      "label": "STREAM: change vs same months last year",
+      "source_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910",
+        "usage:U-00854",
+        "usage:U-00858",
+        "usage:U-00862"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-1.0%",
+      "citation": "calc:usage.STREAM.yoy_pct"
+    },
+    "usage.STREAM.vs_prev_pct": {
+      "fact_id": "usage.STREAM.vs_prev_pct",
+      "value": -19.6,
+      "unit": "pct",
+      "label": "STREAM: change vs previous 3 months (seasonal, use with care)",
+      "source_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910",
+        "usage:U-00890",
+        "usage:U-00894",
+        "usage:U-00898"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "-19.6%",
+      "citation": "calc:usage.STREAM.vs_prev_pct"
+    },
+    "usage.STREAM.utilisation_recent": {
+      "fact_id": "usage.STREAM.utilisation_recent",
+      "value": 0.68,
+      "unit": "ratio",
+      "label": "STREAM: used / included volume, 2026-08 to 2026-10",
+      "source_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "68%",
+      "citation": "calc:usage.STREAM.utilisation_recent"
+    },
+    "usage.STREAM.months_over_included_12m": {
+      "fact_id": "usage.STREAM.months_over_included_12m",
+      "value": 0,
+      "unit": "count",
+      "label": "STREAM: months above included volume (last 12 months)",
+      "source_rows": [
+        "usage:U-00866",
+        "usage:U-00870",
+        "usage:U-00874",
+        "usage:U-00878",
+        "usage:U-00882",
+        "usage:U-00886",
+        "usage:U-00890",
+        "usage:U-00894",
+        "usage:U-00898",
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:usage.STREAM.months_over_included_12m"
+    },
+    "usage.STREAM.est_overage_eur_12m": {
+      "fact_id": "usage.STREAM.est_overage_eur_12m",
+      "value": 0,
+      "unit": "eur",
+      "label": "STREAM: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "€0",
+      "citation": "calc:usage.STREAM.est_overage_eur_12m"
+    },
+    "opp.O-0010.amount_eur": {
+      "fact_id": "opp.O-0010.amount_eur",
+      "value": 172500,
+      "unit": "eur",
+      "label": "renewal opportunity: proposed new ARR",
+      "source_rows": [
+        "opp:O-0010"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "€172,500",
+      "citation": "opp:O-0010"
+    },
+    "opp.O-0010.expected_close_date": {
+      "fact_id": "opp.O-0010.expected_close_date",
+      "value": "2027-01-15",
+      "unit": "date",
+      "label": "Expected close date",
+      "source_rows": [
+        "opp:O-0010"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2027-01-15",
+      "citation": "opp:O-0010"
+    },
+    "opp.O-0010.days_to_expected_close": {
+      "fact_id": "opp.O-0010.days_to_expected_close",
+      "value": 75,
+      "unit": "days",
+      "label": "Days until expected close (negative = overdue)",
+      "source_rows": [
+        "opp:O-0010"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "75 days",
+      "citation": "calc:opp.O-0010.days_to_expected_close"
+    },
+    "opp.open_count": {
+      "fact_id": "opp.open_count",
+      "value": 1,
+      "unit": "count",
+      "label": "Open opportunities",
+      "source_rows": [
+        "opp:O-0010"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:opp.open_count"
+    },
+    "support.window_days": {
+      "fact_id": "support.window_days",
+      "value": 90,
+      "unit": "days",
+      "label": "Support comparison window (days)",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "90 days",
+      "citation": "calc:support.window_days"
+    },
+    "support.tickets_recent": {
+      "fact_id": "support.tickets_recent",
+      "value": 3,
+      "unit": "count",
+      "label": "Tickets opened in the last 90 days",
+      "source_rows": [
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "3",
+      "citation": "calc:support.tickets_recent"
+    },
+    "support.tickets_previous": {
+      "fact_id": "support.tickets_previous",
+      "value": 0,
+      "unit": "count",
+      "label": "Tickets opened in the 90 days before that",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:support.tickets_previous"
+    },
+    "support.tickets_change_pct": {
+      "fact_id": "support.tickets_change_pct",
+      "value": null,
+      "unit": "pct",
+      "label": "Change in ticket count, last 90 days vs previous 90",
+      "source_rows": [
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": "no tickets in previous window",
+      "display": "unknown",
+      "citation": "calc:support.tickets_change_pct"
+    },
+    "support.tickets_12m": {
+      "fact_id": "support.tickets_12m",
+      "value": 6,
+      "unit": "count",
+      "label": "Tickets opened in the last 12 months",
+      "source_rows": [
+        "ticket:T-0173",
+        "ticket:T-0189",
+        "ticket:T-0204",
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "6",
+      "citation": "calc:support.tickets_12m"
+    },
+    "support.tickets_all_time": {
+      "fact_id": "support.tickets_all_time",
+      "value": 10,
+      "unit": "count",
+      "label": "Tickets on record (all time)",
+      "source_rows": [
+        "ticket:T-0084",
+        "ticket:T-0132",
+        "ticket:T-0136",
+        "ticket:T-0138",
+        "ticket:T-0173",
+        "ticket:T-0189",
+        "ticket:T-0204",
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "10",
+      "citation": "calc:support.tickets_all_time"
+    },
+    "support.p1_recent": {
+      "fact_id": "support.p1_recent",
+      "value": 0,
+      "unit": "count",
+      "label": "P1 tickets in the last 90 days",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:support.p1_recent"
+    },
+    "support.p1_12m": {
+      "fact_id": "support.p1_12m",
+      "value": 0,
+      "unit": "count",
+      "label": "P1 tickets in the last 12 months",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:support.p1_12m"
+    },
+    "support.p2_recent": {
+      "fact_id": "support.p2_recent",
+      "value": 1,
+      "unit": "count",
+      "label": "P2 tickets in the last 90 days",
+      "source_rows": [
+        "ticket:T-0262"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:support.p2_recent"
+    },
+    "support.p2_12m": {
+      "fact_id": "support.p2_12m",
+      "value": 1,
+      "unit": "count",
+      "label": "P2 tickets in the last 12 months",
+      "source_rows": [
+        "ticket:T-0262"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:support.p2_12m"
+    },
+    "support.open_count": {
+      "fact_id": "support.open_count",
+      "value": 0,
+      "unit": "count",
+      "label": "Tickets currently open",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:support.open_count"
+    },
+    "support.category.data_accuracy_recent": {
+      "fact_id": "support.category.data_accuracy_recent",
+      "value": 2,
+      "unit": "count",
+      "label": "Data accuracy tickets in the last 90 days",
+      "source_rows": [
+        "ticket:T-0254",
+        "ticket:T-0262"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2",
+      "citation": "calc:support.category.data_accuracy_recent"
+    },
+    "support.category.latency_recent": {
+      "fact_id": "support.category.latency_recent",
+      "value": 1,
+      "unit": "count",
+      "label": "Latency tickets in the last 90 days",
+      "source_rows": [
+        "ticket:T-0263"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:support.category.latency_recent"
+    },
+    "support.csat_n_recent": {
+      "fact_id": "support.csat_n_recent",
+      "value": 0,
+      "unit": "count",
+      "label": "CSAT responses, last 90 days",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:support.csat_n_recent"
+    },
+    "support.csat_avg_recent": {
+      "fact_id": "support.csat_avg_recent",
+      "value": null,
+      "unit": "score",
+      "label": "Average CSAT (1-5), last 90 days",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": "no responses",
+      "display": "unknown",
+      "citation": "calc:support.csat_avg_recent"
+    },
+    "support.csat_n_12m": {
+      "fact_id": "support.csat_n_12m",
+      "value": 2,
+      "unit": "count",
+      "label": "CSAT responses, last 12 months",
+      "source_rows": [
+        "ticket:T-0173",
+        "ticket:T-0204"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "2",
+      "citation": "calc:support.csat_n_12m"
+    },
+    "support.csat_avg_12m": {
+      "fact_id": "support.csat_avg_12m",
+      "value": 4.5,
+      "unit": "score",
+      "label": "Average CSAT (1-5), last 12 months",
+      "source_rows": [
+        "ticket:T-0173",
+        "ticket:T-0204"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": "only 2 response(s); not reliable",
+      "display": "4.5",
+      "citation": "calc:support.csat_avg_12m"
+    },
+    "support.csat_n_previous": {
+      "fact_id": "support.csat_n_previous",
+      "value": 0,
+      "unit": "count",
+      "label": "CSAT responses, previous 90 days",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "0",
+      "citation": "calc:support.csat_n_previous"
+    },
+    "support.csat_avg_previous": {
+      "fact_id": "support.csat_avg_previous",
+      "value": null,
+      "unit": "score",
+      "label": "Average CSAT (1-5), previous 90 days",
+      "source_rows": [
+        "client:C011"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": "no responses",
+      "display": "unknown",
+      "citation": "calc:support.csat_avg_previous"
+    },
+    "support.avg_resolution_days_recent": {
+      "fact_id": "support.avg_resolution_days_recent",
+      "value": 6.3,
+      "unit": "days",
+      "label": "Average days to close, tickets opened in the last 90 days",
+      "source_rows": [
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "6 days",
+      "citation": "calc:support.avg_resolution_days_recent"
+    },
+    "notes.count": {
+      "fact_id": "notes.count",
+      "value": 1,
+      "unit": "count",
+      "label": "Meeting notes on record",
+      "source_rows": [
+        "note:N-012"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "1",
+      "citation": "calc:notes.count"
+    },
+    "notes.latest_date": {
+      "fact_id": "notes.latest_date",
+      "value": "2026-08-05",
+      "unit": "date",
+      "label": "Most recent meeting note",
+      "source_rows": [
+        "note:N-012"
+      ],
+      "derived": false,
+      "usage_unit": null,
+      "note": null,
+      "display": "2026-08-05",
+      "citation": "note:N-012"
+    },
+    "notes.latest_age_days": {
+      "fact_id": "notes.latest_age_days",
+      "value": 88,
+      "unit": "days",
+      "label": "Days since most recent meeting note",
+      "source_rows": [
+        "note:N-012"
+      ],
+      "derived": true,
+      "usage_unit": null,
+      "note": null,
+      "display": "88 days",
+      "citation": "calc:notes.latest_age_days"
+    }
+  },
+  "issues": [
+    {
+      "client_id": "C011",
+      "kind": "history_truncated",
+      "table": "contracts",
+      "detail": "customer since 2022-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available",
+      "row_ids": [
+        "client:C011",
+        "contracts:K-0018"
+      ],
+      "severity": "info",
+      "affects": [
+        "contract"
+      ]
+    }
+  ],
+  "tool_errors": {},
+  "tool_outputs": {
+    "client_profile": {
+      "tool": "client_profile",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {},
+      "rows_used": [
+        "client:C011"
+      ]
+    },
+    "data_quality": {
+      "tool": "data_quality",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {
+        "checks_run": [
+          "cleaning_log",
+          "history_truncated",
+          "contract_gap",
+          "contract_overlap",
+          "arr_mismatch",
+          "usage_product_not_contracted",
+          "no_usage_data"
+        ]
+      },
+      "rows_used": []
+    },
+    "contract_status": {
+      "tool": "contract_status",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {
+        "contracts": [
+          {
+            "contract_id": "K-0018",
+            "cite": "contracts:K-0018",
+            "type": "renewal",
+            "status": "expired",
+            "start": "2023-02-01",
+            "end": "2025-01-31",
+            "term_months": 24,
+            "auto_renew": "N",
+            "arr_eur": 158000,
+            "signed": "2023-01-12"
+          },
+          {
+            "contract_id": "K-0019",
+            "cite": "contracts:K-0019",
+            "type": "renewal",
+            "status": "active",
+            "start": "2025-02-01",
+            "end": "2027-01-31",
+            "term_months": 24,
+            "auto_renew": "N",
+            "arr_eur": 164500,
+            "signed": "2025-01-22"
+          }
+        ],
+        "current_lines": [
+          {
+            "product_id": "STATS_ARCHIVE",
+            "cite": "line:L-00067"
+          },
+          {
+            "product_id": "STREAM",
+            "cite": "line:L-00068"
+          },
+          {
+            "product_id": "FAN_INSIGHTS",
+            "cite": "line:L-00069"
+          },
+          {
+            "product_id": "INTEGRITY",
+            "cite": "line:L-00070"
+          }
+        ]
+      },
+      "rows_used": [
+        "contracts:K-0018",
+        "contracts:K-0019"
+      ]
+    },
+    "usage_trend": {
+      "tool": "usage_trend",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {
+        "summary": [
+          {
+            "product_id": "FAN_INSIGHTS",
+            "product_name": "Fan Engagement Analytics",
+            "usage_unit": "active dashboard users",
+            "held": true,
+            "yoy_pct": 2.1,
+            "utilisation_recent": 0.91,
+            "months_of_data": 24
+          },
+          {
+            "product_id": "INTEGRITY",
+            "product_name": "Integrity Monitoring",
+            "usage_unit": "matches monitored",
+            "held": true,
+            "yoy_pct": -4.9,
+            "utilisation_recent": 0.64,
+            "months_of_data": 24
+          },
+          {
+            "product_id": "STATS_ARCHIVE",
+            "product_name": "Historical Stats Archive",
+            "usage_unit": "queries (thousands)",
+            "held": true,
+            "yoy_pct": -8.7,
+            "utilisation_recent": 0.63,
+            "months_of_data": 24
+          },
+          {
+            "product_id": "STREAM",
+            "product_name": "Live Streaming",
+            "usage_unit": "streamed hours",
+            "held": true,
+            "yoy_pct": -1.0,
+            "utilisation_recent": 0.68,
+            "months_of_data": 24
+          }
+        ],
+        "monthly_series": {
+          "FAN_INSIGHTS": [
+            {
+              "month": "2024-11",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00815"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00819"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00823"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00827"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00831"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00835"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00839"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00843"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00847"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00851"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00855"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00859"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00863"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00867"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00871"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00875"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00879"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00883"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00887"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00891"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00895"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00899"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00903"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "cite": "usage:U-00907"
+            }
+          ],
+          "INTEGRITY": [
+            {
+              "month": "2024-11",
+              "units_used": 122.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00816"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 88.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00820"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 85.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00824"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 91.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00828"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 117.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00832"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 110.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00836"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 154.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00840"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 177.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00844"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 184.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00848"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 152.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00852"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 157.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00856"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 118.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00860"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 104.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00864"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 73.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00868"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 84.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00872"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 88.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00876"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 106.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00880"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 101.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00884"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 150.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00888"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 189.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00892"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 184.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00896"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 158.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00900"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 140.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00904"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 108.0,
+              "included_units": 210.0,
+              "cite": "usage:U-00908"
+            }
+          ],
+          "STATS_ARCHIVE": [
+            {
+              "month": "2024-11",
+              "units_used": 71.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00817"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 65.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00821"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 59.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00825"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 61.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00829"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 68.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00833"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 77.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00837"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 104.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00841"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 114.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00845"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 129.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00849"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 117.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00853"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 97.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00857"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 75.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00861"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 78.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00865"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 57.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00869"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 54.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00873"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 57.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00877"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 68.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00881"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 73.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00885"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 92.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00889"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 119.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00893"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 108.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00897"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 101.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00901"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 90.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00905"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 73.0,
+              "included_units": 140.0,
+              "cite": "usage:U-00909"
+            }
+          ],
+          "STREAM": [
+            {
+              "month": "2024-11",
+              "units_used": 268.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00818"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 192.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00822"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 200.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00826"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 208.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00830"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 215.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00834"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 256.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00838"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 322.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00842"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 357.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00846"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 406.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00850"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 334.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00854"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 313.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00858"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 217.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00862"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 227.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00866"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 148.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00870"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 173.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00874"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 198.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00878"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 237.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00882"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 214.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00886"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 328.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00890"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 390.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00894"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 345.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00898"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 339.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00902"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 299.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00906"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 217.0,
+              "included_units": 420.0,
+              "cite": "usage:U-00910"
+            }
+          ]
+        }
+      },
+      "rows_used": [
+        "usage:U-00815",
+        "usage:U-00819",
+        "usage:U-00823",
+        "usage:U-00827",
+        "usage:U-00831",
+        "usage:U-00835",
+        "usage:U-00839",
+        "usage:U-00843",
+        "usage:U-00847",
+        "usage:U-00851",
+        "usage:U-00855",
+        "usage:U-00859",
+        "usage:U-00863",
+        "usage:U-00867",
+        "usage:U-00871",
+        "usage:U-00875",
+        "usage:U-00879",
+        "usage:U-00883",
+        "usage:U-00887",
+        "usage:U-00891",
+        "usage:U-00895",
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907",
+        "usage:U-00816",
+        "usage:U-00820",
+        "usage:U-00824",
+        "usage:U-00828",
+        "usage:U-00832",
+        "usage:U-00836",
+        "usage:U-00840",
+        "usage:U-00844",
+        "usage:U-00848",
+        "usage:U-00852",
+        "usage:U-00856",
+        "usage:U-00860",
+        "usage:U-00864",
+        "usage:U-00868",
+        "usage:U-00872",
+        "usage:U-00876",
+        "usage:U-00880",
+        "usage:U-00884",
+        "usage:U-00888",
+        "usage:U-00892",
+        "usage:U-00896",
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908",
+        "usage:U-00817",
+        "usage:U-00821",
+        "usage:U-00825",
+        "usage:U-00829",
+        "usage:U-00833",
+        "usage:U-00837",
+        "usage:U-00841",
+        "usage:U-00845",
+        "usage:U-00849",
+        "usage:U-00853",
+        "usage:U-00857",
+        "usage:U-00861",
+        "usage:U-00865",
+        "usage:U-00869",
+        "usage:U-00873",
+        "usage:U-00877",
+        "usage:U-00881",
+        "usage:U-00885",
+        "usage:U-00889",
+        "usage:U-00893",
+        "usage:U-00897",
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909",
+        "usage:U-00818",
+        "usage:U-00822",
+        "usage:U-00826",
+        "usage:U-00830",
+        "usage:U-00834",
+        "usage:U-00838",
+        "usage:U-00842",
+        "usage:U-00846",
+        "usage:U-00850",
+        "usage:U-00854",
+        "usage:U-00858",
+        "usage:U-00862",
+        "usage:U-00866",
+        "usage:U-00870",
+        "usage:U-00874",
+        "usage:U-00878",
+        "usage:U-00882",
+        "usage:U-00886",
+        "usage:U-00890",
+        "usage:U-00894",
+        "usage:U-00898",
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910"
+      ]
+    },
+    "opportunities": {
+      "tool": "opportunities",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {
+        "open": [
+          {
+            "cite": "opp:O-0010",
+            "type": "renewal",
+            "product_id": null,
+            "stage": "Proposal",
+            "created": "2026-09-01",
+            "expected_close": "2027-01-15",
+            "owner": "Maya Lindgren",
+            "next_step": "Proposal includes added women's competition coverage",
+            "fact_prefix": "opp.O-0010"
+          }
+        ],
+        "closed_last_12m": []
+      },
+      "rows_used": [
+        "opp:O-0010"
+      ]
+    },
+    "support_summary": {
+      "tool": "support_summary",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {
+        "open_tickets": [],
+        "notable_tickets_12m": [
+          {
+            "cite": "ticket:T-0262",
+            "opened": "2026-09-04",
+            "status": "closed",
+            "priority": "P2",
+            "category": "Data accuracy",
+            "product_id": "STREAM",
+            "subject": "Score correction not propagated",
+            "csat": null
+          }
+        ],
+        "tickets_about_products_not_held": [],
+        "recent_by_category": {
+          "Data accuracy": 2,
+          "Latency": 1
+        }
+      },
+      "rows_used": [
+        "ticket:T-0084",
+        "ticket:T-0132",
+        "ticket:T-0136",
+        "ticket:T-0138",
+        "ticket:T-0173",
+        "ticket:T-0189",
+        "ticket:T-0204",
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ]
+    },
+    "meeting_notes": {
+      "tool": "meeting_notes",
+      "client_id": "C011",
+      "ok": true,
+      "error": null,
+      "data": {
+        "notes": [
+          {
+            "cite": "note:N-012",
+            "date": "2026-08-05",
+            "age_days": 88,
+            "dated": false,
+            "title": "Season review",
+            "author": "Maya Lindgren",
+            "body": "# Season review: Oakhurst Cricket Board\n\nDate: 2026-08-05\nAuthor: Maya Lindgren\n\nAttendees: Oakhurst digital director, Maya Lindgren.\n\n- Record summer season for streaming and fan dashboards.\n- Keen to add the new women's competition to the renewal scope.\n\nActions: Maya to include women's competition in renewal proposal.\n"
+          }
+        ]
+      },
+      "rows_used": [
+        "note:N-012"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "n": 1,
+      "cite": "calc:contract.notice_deadline",
+      "value": "2026-12-02",
+      "description": "Notice deadline (end date minus notice period)",
+      "input_rows": [
+        "contracts:K-0019"
+      ]
+    },
+    {
+      "n": 2,
+      "cite": "calc:contract.days_to_notice_deadline",
+      "value": "31 days",
+      "description": "Days until notice deadline",
+      "input_rows": [
+        "contracts:K-0019"
+      ]
+    },
+    {
+      "n": 3,
+      "cite": "contracts:K-0019",
+      "value": null,
+      "description": "renewal contract, status active, 2025-02-01 to 2027-01-31, auto-renew N, signed 2025-01-22",
+      "input_rows": []
+    },
+    {
+      "n": 4,
+      "cite": "opp:O-0010",
+      "value": null,
+      "description": "renewal opportunity stage Proposal, expected close 2027-01-15: Proposal includes added women's competition coverage",
+      "input_rows": []
+    },
+    {
+      "n": 5,
+      "cite": "calc:contract.renewal_opp.vs_current_arr_pct",
+      "value": "+4.9%",
+      "description": "Proposed renewal ARR vs current ARR",
+      "input_rows": [
+        "opp:O-0010",
+        "contracts:K-0019"
+      ]
+    },
+    {
+      "n": 6,
+      "cite": "calc:usage.STATS_ARCHIVE.utilisation_recent",
+      "value": "63%",
+      "description": "STATS_ARCHIVE: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909"
+      ]
+    },
+    {
+      "n": 7,
+      "cite": "calc:usage.FAN_INSIGHTS.utilisation_recent",
+      "value": "91%",
+      "description": "FAN_INSIGHTS: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907"
+      ]
+    },
+    {
+      "n": 8,
+      "cite": "calc:usage.STATS_ARCHIVE.yoy_pct",
+      "value": "-8.7%",
+      "description": "STATS_ARCHIVE: change vs same months last year",
+      "input_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909",
+        "usage:U-00853",
+        "usage:U-00857",
+        "usage:U-00861"
+      ]
+    },
+    {
+      "n": 9,
+      "cite": "calc:usage.INTEGRITY.yoy_pct",
+      "value": "-4.9%",
+      "description": "INTEGRITY: change vs same months last year",
+      "input_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908",
+        "usage:U-00852",
+        "usage:U-00856",
+        "usage:U-00860"
+      ]
+    },
+    {
+      "n": 10,
+      "cite": "calc:usage.STREAM.yoy_pct",
+      "value": "-1.0%",
+      "description": "STREAM: change vs same months last year",
+      "input_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910",
+        "usage:U-00854",
+        "usage:U-00858",
+        "usage:U-00862"
+      ]
+    },
+    {
+      "n": 11,
+      "cite": "calc:usage.FAN_INSIGHTS.yoy_pct",
+      "value": "+2.1%",
+      "description": "FAN_INSIGHTS: change vs same months last year",
+      "input_rows": [
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907",
+        "usage:U-00851",
+        "usage:U-00855",
+        "usage:U-00859"
+      ]
+    },
+    {
+      "n": 12,
+      "cite": "client:C011",
+      "value": null,
+      "description": "Client record",
+      "input_rows": []
+    },
+    {
+      "n": 13,
+      "cite": "calc:contract.products_held_count",
+      "value": "4",
+      "description": "Products on the contract in force",
+      "input_rows": [
+        "contracts:K-0019",
+        "line:L-00067",
+        "line:L-00068",
+        "line:L-00069",
+        "line:L-00070"
+      ]
+    },
+    {
+      "n": 14,
+      "cite": "calc:contract.days_to_end",
+      "value": "91 days",
+      "description": "Days until contract end",
+      "input_rows": [
+        "contracts:K-0019"
+      ]
+    },
+    {
+      "n": 15,
+      "cite": "calc:contract.renewal_opp.vs_current_arr_eur",
+      "value": "€8,000",
+      "description": "Proposed renewal ARR minus current ARR",
+      "input_rows": [
+        "opp:O-0010",
+        "contracts:K-0019"
+      ]
+    },
+    {
+      "n": 16,
+      "cite": "calc:opp.O-0010.days_to_expected_close",
+      "value": "75 days",
+      "description": "Days until expected close (negative = overdue)",
+      "input_rows": [
+        "opp:O-0010"
+      ]
+    },
+    {
+      "n": 17,
+      "cite": "calc:contract.arr_change_pct_last_renewal",
+      "value": "+4.1%",
+      "description": "ARR change at last renewal (current vs previous contract)",
+      "input_rows": [
+        "contracts:K-0019",
+        "contracts:K-0018"
+      ]
+    },
+    {
+      "n": 18,
+      "cite": "contracts:K-0018",
+      "value": null,
+      "description": "renewal contract, status expired, 2023-02-01 to 2025-01-31, auto-renew N, signed 2023-01-12",
+      "input_rows": []
+    },
+    {
+      "n": 19,
+      "cite": "calc:usage.STATS_ARCHIVE.months_over_included_12m",
+      "value": "0",
+      "description": "STATS_ARCHIVE: months above included volume (last 12 months)",
+      "input_rows": [
+        "usage:U-00865",
+        "usage:U-00869",
+        "usage:U-00873",
+        "usage:U-00877",
+        "usage:U-00881",
+        "usage:U-00885",
+        "usage:U-00889",
+        "usage:U-00893",
+        "usage:U-00897",
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909"
+      ]
+    },
+    {
+      "n": 20,
+      "cite": "calc:usage.STATS_ARCHIVE.est_overage_eur_12m",
+      "value": "€0",
+      "description": "STATS_ARCHIVE: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "input_rows": [
+        "client:C011"
+      ]
+    },
+    {
+      "n": 21,
+      "cite": "calc:usage.INTEGRITY.utilisation_recent",
+      "value": "64%",
+      "description": "INTEGRITY: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908"
+      ]
+    },
+    {
+      "n": 22,
+      "cite": "calc:usage.STREAM.utilisation_recent",
+      "value": "68%",
+      "description": "STREAM: used / included volume, 2026-08 to 2026-10",
+      "input_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910"
+      ]
+    },
+    {
+      "n": 23,
+      "cite": "calc:usage.FAN_INSIGHTS.months_over_included_12m",
+      "value": "0",
+      "description": "FAN_INSIGHTS: months above included volume (last 12 months)",
+      "input_rows": [
+        "usage:U-00863",
+        "usage:U-00867",
+        "usage:U-00871",
+        "usage:U-00875",
+        "usage:U-00879",
+        "usage:U-00883",
+        "usage:U-00887",
+        "usage:U-00891",
+        "usage:U-00895",
+        "usage:U-00899",
+        "usage:U-00903",
+        "usage:U-00907"
+      ]
+    },
+    {
+      "n": 24,
+      "cite": "calc:usage.FAN_INSIGHTS.est_overage_eur_12m",
+      "value": "€0",
+      "description": "FAN_INSIGHTS: estimated overage charges, last 12 months (excess units x contract overage rate)",
+      "input_rows": [
+        "client:C011"
+      ]
+    },
+    {
+      "n": 25,
+      "cite": "calc:usage.STATS_ARCHIVE.vs_prev_pct",
+      "value": "-17.2%",
+      "description": "STATS_ARCHIVE: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00901",
+        "usage:U-00905",
+        "usage:U-00909",
+        "usage:U-00889",
+        "usage:U-00893",
+        "usage:U-00897"
+      ]
+    },
+    {
+      "n": 26,
+      "cite": "calc:usage.INTEGRITY.vs_prev_pct",
+      "value": "-22.4%",
+      "description": "INTEGRITY: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00900",
+        "usage:U-00904",
+        "usage:U-00908",
+        "usage:U-00888",
+        "usage:U-00892",
+        "usage:U-00896"
+      ]
+    },
+    {
+      "n": 27,
+      "cite": "calc:usage.STREAM.vs_prev_pct",
+      "value": "-19.6%",
+      "description": "STREAM: change vs previous 3 months (seasonal, use with care)",
+      "input_rows": [
+        "usage:U-00902",
+        "usage:U-00906",
+        "usage:U-00910",
+        "usage:U-00890",
+        "usage:U-00894",
+        "usage:U-00898"
+      ]
+    },
+    {
+      "n": 28,
+      "cite": "calc:support.tickets_recent",
+      "value": "3",
+      "description": "Tickets opened in the last 90 days",
+      "input_rows": [
+        "ticket:T-0254",
+        "ticket:T-0262",
+        "ticket:T-0263"
+      ]
+    },
+    {
+      "n": 29,
+      "cite": "calc:support.window_days",
+      "value": "90 days",
+      "description": "Support comparison window (days)",
+      "input_rows": [
+        "client:C011"
+      ]
+    },
+    {
+      "n": 30,
+      "cite": "calc:support.tickets_previous",
+      "value": "0",
+      "description": "Tickets opened in the 90 days before that",
+      "input_rows": [
+        "client:C011"
+      ]
+    },
+    {
+      "n": 31,
+      "cite": "calc:support.category.data_accuracy_recent",
+      "value": "2",
+      "description": "Data accuracy tickets in the last 90 days",
+      "input_rows": [
+        "ticket:T-0254",
+        "ticket:T-0262"
+      ]
+    },
+    {
+      "n": 32,
+      "cite": "calc:support.category.latency_recent",
+      "value": "1",
+      "description": "Latency tickets in the last 90 days",
+      "input_rows": [
+        "ticket:T-0263"
+      ]
+    },
+    {
+      "n": 33,
+      "cite": "calc:support.open_count",
+      "value": "0",
+      "description": "Tickets currently open",
+      "input_rows": [
+        "client:C011"
+      ]
+    },
+    {
+      "n": 34,
+      "cite": "ticket:T-0262",
+      "value": null,
+      "description": "P2 Data accuracy ticket on STREAM, opened 2026-09-04, closed: Score correction not propagated",
+      "input_rows": []
+    },
+    {
+      "n": 35,
+      "cite": "calc:support.csat_avg_12m",
+      "value": "4.5",
+      "description": "Average CSAT (1-5), last 12 months",
+      "input_rows": [
+        "ticket:T-0173",
+        "ticket:T-0204"
+      ]
+    },
+    {
+      "n": 36,
+      "cite": "calc:support.csat_n_12m",
+      "value": "2",
+      "description": "CSAT responses, last 12 months",
+      "input_rows": [
+        "ticket:T-0173",
+        "ticket:T-0204"
+      ]
+    },
+    {
+      "n": 37,
+      "cite": "note:N-012",
+      "value": null,
+      "description": "Meeting note: Season review (2026-08-05)",
+      "input_rows": []
+    },
+    {
+      "n": 38,
+      "cite": "calc:notes.latest_age_days",
+      "value": "88 days",
+      "description": "Days since most recent meeting note",
+      "input_rows": [
+        "note:N-012"
+      ]
+    },
+    {
+      "n": 39,
+      "cite": "line:L-00069",
+      "value": null,
+      "description": "Contract line",
+      "input_rows": []
+    }
+  ],
+  "draft_before_verification": {
+    "headline": [
+      {
+        "text": "Notice deadline is {{contract.notice_deadline}}, only {{contract.days_to_notice_deadline}} away, and the contract does not auto-renew ({{contract.auto_renew}}). Without a signed renewal by then the relationship lapses.",
+        "cites": []
+      },
+      {
+        "text": "The proposed renewal of {{contract.renewal_opp.amount_eur}} ({{contract.renewal_opp.vs_current_arr_pct}} vs current ARR) is not supported by usage: all lines are under included volume with zero overage and utilisation of {{usage.STATS_ARCHIVE.utilisation_recent}}–{{usage.FAN_INSIGHTS.utilisation_recent}}.",
+        "cites": []
+      },
+      {
+        "text": "Three of four products are flat-to-down year on year — STATS_ARCHIVE {{usage.STATS_ARCHIVE.yoy_pct}}, INTEGRITY {{usage.INTEGRITY.yoy_pct}}, STREAM {{usage.STREAM.yoy_pct}} — so downsell risk, not uplift, is the live issue; FAN_INSIGHTS is the one bright spot at {{usage.FAN_INSIGHTS.yoy_pct}}.",
+        "cites": []
+      }
+    ],
+    "sections": [
+      {
+        "title": "Renewal position",
+        "bullets": [
+          {
+            "text": "Contract {{contract.id}} is in force through {{contract.end_date}} ({{contract.days_to_end}} from today), on a {{contract.term_months}} term, and it does not auto-renew.",
+            "cites": [
+              "contracts:K-0019"
+            ]
+          },
+          {
+            "text": "The notice period is {{contract.notice_period_days}}, putting the notice deadline at {{contract.notice_deadline}} — {{contract.days_to_notice_deadline}} from today. That is the binding date.",
+            "cites": []
+          },
+          {
+            "text": "Current ARR is {{contract.arr_eur}}; the open renewal opportunity O-0010 is at {{contract.renewal_opp.amount_eur}} ({{contract.renewal_opp.vs_current_arr_pct}}, {{contract.renewal_opp.vs_current_arr_eur}}), stage {{contract.renewal_opp.stage}}, expected close {{opp.O-0010.expected_close_date}}.",
+            "cites": [
+              "opp:O-0010"
+            ]
+          },
+          {
+            "text": "The expected close date is {{opp.O-0010.expected_close_date}}, which is {{opp.O-0010.days_to_expected_close}} away — after the notice deadline, so the close date must move forward.",
+            "cites": [
+              "opp:O-0010"
+            ]
+          },
+          {
+            "text": "Last renewal lifted ARR {{contract.arr_change_pct_last_renewal}} (from {{contract.previous_arr_eur}}); a second consecutive uplift on flat-to-declining usage will be a hard sell.",
+            "cites": [
+              "contracts:K-0018"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage vs contract",
+        "bullets": [
+          {
+            "text": "Every product is below its included volume in the recent window, with zero months over included volume and zero overage charges in the last year across all four lines.",
+            "cites": []
+          },
+          {
+            "text": "STATS_ARCHIVE is the weakest line: {{usage.STATS_ARCHIVE.yoy_pct}} year on year, {{usage.STATS_ARCHIVE.utilisation_recent}} utilisation, {{usage.STATS_ARCHIVE.months_over_included_12m}} months over included volume, {{usage.STATS_ARCHIVE.est_overage_eur_12m}} overage.",
+            "cites": []
+          },
+          {
+            "text": "INTEGRITY is also down {{usage.INTEGRITY.yoy_pct}} year on year at {{usage.INTEGRITY.utilisation_recent}} utilisation, and STREAM is roughly flat at {{usage.STREAM.yoy_pct}} and {{usage.STREAM.utilisation_recent}} utilisation — neither justifies an increase.",
+            "cites": []
+          },
+          {
+            "text": "FAN_INSIGHTS is the tightest line: {{usage.FAN_INSIGHTS.yoy_pct}} year on year at {{usage.FAN_INSIGHTS.utilisation_recent}} utilisation, but still {{usage.FAN_INSIGHTS.months_over_included_12m}} months over included volume and {{usage.FAN_INSIGHTS.est_overage_eur_12m}} overage — the only line where added scope (women's competition) has a usage case.",
+            "cites": []
+          },
+          {
+            "text": "Short-term dips vs the previous window are seasonal and should not be used to argue decline: STATS_ARCHIVE {{usage.STATS_ARCHIVE.vs_prev_pct}}, INTEGRITY {{usage.INTEGRITY.vs_prev_pct}}, STREAM {{usage.STREAM.vs_prev_pct}}.",
+            "cites": []
+          }
+        ]
+      },
+      {
+        "title": "Relationship & support",
+        "bullets": [
+          {
+            "text": "Support activity rose: {{support.tickets_recent}} tickets in the last {{support.window_days}} versus {{support.tickets_previous}} in the window before, including {{support.category.data_accuracy_recent}} data-accuracy and {{support.category.latency_recent}} latency tickets.",
+            "cites": []
+          },
+          {
+            "text": "Nothing is open now ({{support.open_count}} open tickets) and there have been no P1s in the last year; the one P2 was a STREAM score-correction issue, since closed.",
+            "cites": [
+              "ticket:T-0262"
+            ]
+          },
+          {
+            "text": "CSAT is {{support.csat_avg_12m}} over the last year but on only {{support.csat_n_12m}} responses — not a reliable read, and no responses in the last {{support.window_days}}.",
+            "cites": []
+          },
+          {
+            "text": "The most recent note ({{notes.latest_date}}, {{notes.latest_age_days}} days old) says the client wants the new women's competition added to the renewal scope; the opportunity's next step matches that.",
+            "cites": [
+              "note:N-012",
+              "opp:O-0010"
+            ]
+          }
+        ]
+      }
+    ],
+    "check_before_you_go": [],
+    "next_steps": [
+      {
+        "text": "Decide and communicate the renewal path before {{contract.notice_deadline}} ({{contract.days_to_notice_deadline}} away) — either get a signed renewal or confirm in writing they intend to stay past the notice date, since the contract does not auto-renew.",
+        "cites": []
+      },
+      {
+        "text": "Rebuild the proposal before it goes out this month: drop the {{contract.renewal_opp.vs_current_arr_pct}} uplift and reprice around STATS_ARCHIVE and INTEGRITY coming down ({{usage.STATS_ARCHIVE.yoy_pct}} and {{usage.INTEGRITY.yoy_pct}}), holding STREAM flat.",
+        "cites": [
+          "opp:O-0010"
+        ]
+      },
+      {
+        "text": "Pull the FAN_INSIGHTS headroom case forward ({{usage.FAN_INSIGHTS.utilisation_recent}} utilisation) and price the women's competition addition there, with a higher included volume if it pushes past {{contract.line.FAN_INSIGHTS.included_units_monthly}} per month.",
+        "cites": [
+          "note:N-012"
+        ]
+      },
+      {
+        "text": "Move the opportunity close date from {{opp.O-0010.expected_close_date}} to before {{contract.notice_deadline}} so the deal does not sit open past the notice window.",
+        "cites": [
+          "opp:O-0010"
+        ]
+      },
+      {
+        "text": "Ask the client directly about the {{support.category.data_accuracy_recent}} data-accuracy tickets in the last {{support.window_days}} — unresolved accuracy concerns are the most likely thing to stall signature.",
+        "cites": [
+          "ticket:T-0262"
+        ]
+      }
+    ],
+    "appendix": []
+  },
+  "verification": {
+    "summary": "22 statements checked, 21 passed, 1 removed, 0 flagged",
+    "removed": [
+      {
+        "where": "Usage vs contract",
+        "text": "Every product is below its included volume in the recent window, with zero months over included volume and zero overage charges in the last year across all four lines.",
+        "reasons": [
+          "no citation"
+        ]
+      }
+    ],
+    "missing_sections": [],
+    "semantic_flags": []
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "totals": {
+    "seconds": 13.54,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 20464,
+    "output_tokens": 2529,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.277,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.277,
+      "duration_s": 0.004,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Corvane Media",
+        "status": "resolved",
+        "client_id": "C002",
+        "client_name": "Corvane Media",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.282,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "upsell",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.282,
+      "duration_s": 1.679,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.282,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-9_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.283,
+      "duration_s": 0.009,
+      "thread": "ThreadPoolExecutor-9_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.292,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-9_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 24,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.3,
+      "duration_s": 0.027,
+      "thread": "ThreadPoolExecutor-9_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 36,
+        "rows_used": 72,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 0.327,
+      "duration_s": 0.036,
+      "thread": "ThreadPoolExecutor-9_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 35,
+        "rows_used": 5,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.327,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-9_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.328,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-9_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 23,
+        "rows_used": 22,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.363,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-9_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.364,
+      "duration_s": 1.597,
+      "thread": "ThreadPoolExecutor-9_2",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 1000,
+          "output_tokens": 365,
+          "cached": false,
+          "seconds": 1.6,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 6,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.962,
+      "duration_s": 3.229,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5628,
+          "output_tokens": 525,
+          "cached": false,
+          "seconds": 3.23,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with STREAM as the proven growth engine \u2014 heavy overage and strong year-on-year growth mean volume uplift is the strongest-evidenced upsell \u2014 then position WIDGETS as the clear new-product pitch, while noting the missed FAN_INSIGHTS opportunity and no open blockers.",
+          "lead_findings": [
+            "STREAM is heavily over-consumed: 10 of the last 12 months above included volume with recent utilisation at 133%, generating substantial estimated overage charges over the last 12 months (usage.STREAM.utilisation_recent, usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m, contract.line.STREAM.overage_rate_eur)",
+            "STREAM demand is genuinely growing, not seasonal noise: up sharply year on year and vs the prior quarter (usage.STREAM.yoy_pct, usage.STREAM.vs_prev_pct, usage.STREAM.recent_units, usage.STREAM.last_year_units)",
+            "WIDGETS is the standout new-product opportunity: high fit score, sold to 4 of 5 Broadcaster peers, and an inbound feature-request ticket signals existing demand (whitespace.WIDGETS.score, whitespace.WIDGETS.peer_share_pct, whitespace.WIDGETS.peer_count, whitespace.WIDGETS.demand_tickets, whitespace.WIDGETS.list_price_from_eur)",
+            "LIVE_DATA and STATS_ARCHIVE are near but below their included volumes with no overage, so broadening their committed volume is a weaker pitch than STREAM (usage.LIVE_DATA.utilisation_recent, usage.STATS_ARCHIVE.utilisation_recent, usage.LIVE_DATA.est_overage_eur_12m, usage.STATS_ARCHIVE.est_overage_eur_12m)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 5.192,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 132,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 5.193,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-005",
+            "quote": "Corvane plans to launch a second-screen companion app in spring 2027.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-005",
+            "quote": "They asked whether we have embeddable live match visualisations they could use instead of building their own.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-005",
+            "quote": "Previous analytics proposal was declined last year for budget reasons; not a priority now.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-004",
+            "quote": "Streaming is a big success for them, audience growing every month.",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-004",
+            "quote": "They are worried about overage bills on streaming and want predictable costs.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-004",
+            "quote": "Historical stats used heavily by their studio graphics team.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 5.193,
+      "duration_s": 7.449,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 8973,
+          "output_tokens": 1581,
+          "cached": false,
+          "seconds": 7.45,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 12.642,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "24 statements checked, 22 passed, 2 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 12.644,
+      "duration_s": 0.884,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4863,
+          "output_tokens": 58,
+          "cached": false,
+          "seconds": 0.88,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 1
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 13.528,
+      "duration_s": 0.013,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

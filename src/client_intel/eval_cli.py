@@ -1,7 +1,9 @@
-"""Evaluation runner: uv run brief-eval [--sweep] [--no-cache] [--only R1,R3]
+"""Evaluation runner: uv run brief-eval [--run NAME] [--sweep] [--no-cache] [--only R1,R3]
 
 Runs the cases in eval/cases.yaml (or, with --sweep, every client x every trigger with generic checks
-only), then writes eval/results.md and eval/results.json.
+only), then writes eval/results.md and eval/results.json. With --run NAME, everything goes to
+eval/runs/NAME/ instead: results.md, results.json and the briefings under out/, so runs on different models
+sit side by side.
 
 Checks per run
   numbers     independent scan (eval/number_scan.py, no shared code): every number in briefing.md is in evidence.json
@@ -20,6 +22,7 @@ import json
 import re
 import sys
 import time
+from functools import cache
 from pathlib import Path
 
 import yaml
@@ -30,15 +33,24 @@ from .loader import load
 from .orchestrator import run
 
 EVAL_DIR = REPO_ROOT / "eval"
-CODE_SECTIONS = {"Account snapshot", "Data gaps & confidence", "Verification notes"}
-CITE = re.compile(r"\[([a-z_]+:[^\]]+|rep_context)\]")
+CODE_SECTIONS = {"Account snapshot", "Data gaps & confidence", "Verification notes", "Sources"}
+CITE = re.compile(r"\[([a-z_]+:[^\]]+|rep_context)\]")  # old-style inline citation
 
 
+@cache
 def _number_scan():
+    """The independent scanner module (eval/number_scan.py): scan() and parse_sources()."""
     spec = importlib.util.spec_from_file_location("number_scan", EVAL_DIR / "number_scan.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.scan
+    return mod
+
+
+def line_cites(line: str, sources: dict[int, str]) -> list[str]:
+    """Citations on a line: [n] markers resolved through the Sources table (an unmatched marker comes back as
+    "[n]", which is never a valid citation), plus any old-style inline citations."""
+    marker = _number_scan().MARKER
+    return [sources.get(int(n), f"[{n}]") for n in marker.findall(line)] + CITE.findall(line)
 
 
 def split_sections(md: str) -> dict[str, str]:
@@ -69,13 +81,14 @@ def check_run(run_dir: Path, case: dict, trigger_sections: list[str]) -> dict:
     written_text = "\n".join(written.values())
     checks: dict[str, dict] = {}
 
-    bad_nums = _number_scan()(md, ev)
+    bad_nums = _number_scan().scan(md, ev)
     checks["numbers"] = {
         "pass": not bad_nums,
         "detail": [f"{b['token']} in: {b['line'][:100]}" for b in bad_nums],
     }
 
     valid = valid_citations(ev)
+    sources = _number_scan().parse_sources(md)
     uncited, invalid = [], []
     for title, body in written.items():
         for line in body.splitlines():
@@ -84,7 +97,7 @@ def check_run(run_dir: Path, case: dict, trigger_sections: list[str]) -> dict:
                 and "No conflicts found" not in line
                 and "nothing verifiable" not in line
             ):
-                cites = CITE.findall(line)
+                cites = line_cites(line, sources)
                 if not cites:
                     uncited.append(f"{title}: {line[:90]}")
                 invalid += [c for c in cites if c not in valid]
@@ -101,12 +114,13 @@ def check_run(run_dir: Path, case: dict, trigger_sections: list[str]) -> dict:
         "Recommended next steps",
         "Data gaps & confidence",
         "Verification notes",
+        "Sources",
     ]
     missing = [r for r in required if r not in secs]
     checks["sections"] = {"pass": not missing, "detail": missing}
 
     if case.get("must_cite_any"):
-        cited = set(CITE.findall(written_text))
+        cited = {c for line in written_text.splitlines() for c in line_cites(line, sources)}
         miss = [g for g in case["must_cite_any"] if not cited & set(g)]
         checks["must_cite"] = {"pass": not miss, "detail": [f"none of {g}" for g in miss]}
     if case.get("headline_any"):
@@ -129,6 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", default="", help="comma-separated case ids")
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--no-semantic", action="store_true")
+    ap.add_argument(
+        "--run", default="", help="write results and briefings to eval/runs/<name>/, e.g. deepseek"
+    )
     a = ap.parse_args(argv)
 
     try:
@@ -149,6 +166,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         cases = yaml.safe_load((EVAL_DIR / "cases.yaml").read_text())["cases"]
         out_root, results_name = OUT_DIR, "results"
+    results_dir = EVAL_DIR
+    if a.run:
+        results_dir = EVAL_DIR / "runs" / a.run
+        out_root = results_dir / ("out_sweep" if a.sweep else "out")
+        results_dir.mkdir(parents=True, exist_ok=True)
     if a.only:
         keep = set(a.only.split(","))
         cases = [c for c in cases if c["id"] in keep]
@@ -196,12 +218,13 @@ def main(argv: list[str] | None = None) -> int:
         )
         rows.append(row)
 
-    (EVAL_DIR / f"{results_name}.json").write_text(
+    (results_dir / f"{results_name}.json").write_text(
         json.dumps({"provider": llm.label, "rows": rows}, indent=2, default=str)
     )
-    (EVAL_DIR / f"{results_name}.md").write_text(render_results(rows, llm.label, a.sweep))
+    results_md = results_dir / f"{results_name}.md"
+    results_md.write_text(render_results(rows, llm.label, a.sweep))
     n_pass = sum(1 for r in rows if r["ok"] and all(c["pass"] for c in r["checks"].values()))
-    print(f"{n_pass}/{len(rows)} runs passed all checks -> eval/{results_name}.md")
+    print(f"{n_pass}/{len(rows)} runs passed all checks -> {results_md.relative_to(REPO_ROOT)}")
     return 0 if n_pass == len(rows) else 1
 
 

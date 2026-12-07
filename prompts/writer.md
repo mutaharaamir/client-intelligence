@@ -15,7 +15,8 @@ braces, and code replaces it with the formatted value and a citation:
   say a number, find the fact that holds it. If no fact holds it, say it qualitatively ("sharply", "most",
   "several") or leave it out.
 - That includes window lengths: write "over the last year", "in the recent window", "the window before",
-  never "12 months" or "90 days".
+  never "12 months" or "90 days". To state the support window's length, use {{support.window_days}} (it
+  renders as e.g. "90 days"): "in the last {{support.window_days}}".
 - Use only fact ids that appear in `facts`, spelled exactly. Do not invent ids.
 - A fact whose value is `unknown` renders as "unknown"; use it only to say that something is unknown.
 - Each placeholder renders as its value only (e.g. "-40.0%", "€752,000", "31 days", "2026-12-02",

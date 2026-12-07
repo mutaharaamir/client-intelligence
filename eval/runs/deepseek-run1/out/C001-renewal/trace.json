@@ -1,0 +1,363 @@
+{
+  "totals": {
+    "seconds": 14.35,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 20197,
+    "output_tokens": 2974,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.348,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.348,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "C001",
+        "status": "resolved",
+        "client_id": "C001",
+        "client_name": "Halden Bet",
+        "score": 1.0,
+        "method": "id",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.35,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "renewal",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.35,
+      "duration_s": 1.932,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.35,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-1_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.352,
+      "duration_s": 0.009,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.36,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 31,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.369,
+      "duration_s": 0.028,
+      "thread": "ThreadPoolExecutor-1_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 47,
+        "rows_used": 96,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.372,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.397,
+      "duration_s": 0.009,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 22,
+        "rows_used": 14,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.406,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 3,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.407,
+      "duration_s": 1.875,
+      "thread": "ThreadPoolExecutor-1_1",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 1156,
+          "output_tokens": 563,
+          "cached": false,
+          "seconds": 1.87,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 10,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 2.284,
+      "duration_s": 2.808,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4968,
+          "output_tokens": 472,
+          "cached": false,
+          "seconds": 2.8,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with the imminent auto-renew notice deadline (31 days out) and the mismatch between the proposed renewal ARR and current ARR \u2014 usage is falling across most lines, so the -28% proposal needs to be justified line by line rather than uplifted.",
+          "lead_findings": [
+            "Notice deadline of 2026-12-02 is only 31 days away; contract auto-renews unless notice is given, so the rep must confirm intent with the client before then or the renewal locks at the current \u20ac752k ARR (contract.notice_deadline, contract.days_to_notice_deadline, contract.auto_renew, contract.arr_eur)",
+            "Proposed renewal ARR of \u20ac541,500 is -28% (-\u20ac210,500) below the current \u20ac752,000 ARR and sits in Negotiation stage; this is a downsell, not an uplift, and must be reconciled against usage before it is presented (contract.renewal_opp.amount_eur, contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, contract.renewal_opp.stage)",
+            "Usage does not support a price uplift: LIVE_DATA and ODDS_LIVE are down sharply year on year (-36.3% and -40.0%) at ~58-59% utilisation, STREAM down -9.7% at 56% utilisation; only ODDS_PRE is steady (-1.2%, 85% utilisation) with no overage (usage.LIVE_DATA.yoy_pct, usage.ODDS_LIVE.yoy_pct, usage.LIVE_DATA.utilisation_recent, usage.ODDS_LIVE.utilisation_recent, usage.STREAM.yoy_pct, usage.ODDS_PRE.utilisation_recent)",
+            "Support health is a renewal risk: tickets up +250% vs prior 90 days with 4 P1s and 2 open, CSAT averaging 1.25 over the last 90 days (support.tickets_change_pct, support.p1_recent, support.open_count, support.csat_avg_recent, support.csat_n_recent)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 5.091,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 115,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 5.092,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-003",
+            "quote": "trialling another in-play odds supplier \"for two leagues\" since the summer",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-003",
+            "quote": "Procurement wants pricing for a reduced in-play scope at renewal",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-003",
+            "quote": "Budget pressure from their finance team.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-003",
+            "quote": "Still positive about the live data feed and pre-match odds.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-002",
+            "quote": "Complaints about in-play price delays during the busy June fixtures.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-002",
+            "quote": "Asked for a written explanation and service credits.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-002",
+            "quote": "Tone noticeably cooler than last quarter.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "Trading team happy with in-play coverage and pre-match pricing.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "They raised the price increase at the last renewal again but accepted it \"for now\".",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "Interest in more streaming for lower leagues next year, nothing concrete.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 5.092,
+      "duration_s": 8.08,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 8627,
+          "output_tokens": 1898,
+          "cached": false,
+          "seconds": 8.08,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 13.172,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "22 statements checked, 19 passed, 3 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 13.173,
+      "duration_s": 1.16,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5446,
+          "output_tokens": 41,
+          "cached": false,
+          "seconds": 1.16,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 1
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 14.333,
+      "duration_s": 0.014,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

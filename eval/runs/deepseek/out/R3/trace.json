@@ -1,0 +1,373 @@
+{
+  "totals": {
+    "seconds": 14.48,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 19415,
+    "output_tokens": 2553,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.288,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.288,
+      "duration_s": 0.004,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Brenmoor League",
+        "status": "resolved",
+        "client_id": "C003",
+        "client_name": "Brenmoor Football League",
+        "score": 0.95,
+        "method": "fuzzy",
+        "candidates": [
+          [
+            "C003",
+            "Brenmoor Football League",
+            0.95
+          ],
+          [
+            "C012",
+            "Redfern Wagers",
+            0.483
+          ],
+          [
+            "C018",
+            "Yarrowby Basketball League",
+            0.475
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.292,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "meeting_prep",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.292,
+      "duration_s": 1.748,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.292,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.293,
+      "duration_s": 0.015,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.3,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-2_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 29,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.308,
+      "duration_s": 0.031,
+      "thread": "ThreadPoolExecutor-2_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 47,
+        "rows_used": 96,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.308,
+      "duration_s": 0.012,
+      "thread": "ThreadPoolExecutor-2_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 20,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.312,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.32,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.321,
+      "duration_s": 1.719,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 963,
+          "output_tokens": 342,
+          "cached": false,
+          "seconds": 1.7,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "claims": 6,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 2.041,
+      "duration_s": 3.176,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4851,
+          "output_tokens": 486,
+          "cached": false,
+          "seconds": 3.17,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with the hard timing problem: the renewal notice deadline has already passed and the contract ends in 60 days, so the lunch is about closing the proposed +10% renewal \u2014 not a routine renewal decision \u2014 and flag that STREAM usage is down sharply year on year while the rep's framing is purely about closing.",
+          "lead_findings": [
+            "Notice deadline has already passed (contract.notice_deadline, contract.days_to_notice_deadline) and the contract ends in 60 days (contract.end_date, contract.days_to_end) with no auto-renew (contract.auto_renew) \u2014 the renewal is time-critical and the client's commercial director holds the leverage",
+            "Proposed renewal ARR is +10% above current ARR on a proposal-stage opportunity closing 2026-12-15 (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, opp.O-0003.stage, opp.O-0003.days_to_expected_close) \u2014 the rep must be ready to justify the uplift",
+            "STREAM usage is down sharply year on year (usage.STREAM.yoy_pct, usage.STREAM.recent_units, usage.STREAM.last_year_units) with one overage month (usage.STREAM.months_over_included_12m, usage.STREAM.est_overage_eur_12m) \u2014 expect the client to push back on the STREAM line",
+            "Support is quiet \u2014 zero open tickets, no P1/P2 in 90 days, CSAT modest but on few responses (support.open_count, support.p1_recent, support.csat_avg_12m, support.csat_n_12m) \u2014 so service quality is not the risk; the commercial terms are"
+          ],
+          "rep_claims": [
+            {
+              "source": "rep_context",
+              "topic": "intent",
+              "product_id": null,
+              "direction": null,
+              "stated_magnitude_pct": null,
+              "quote": "to close the renewal"
+            }
+          ],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 5.217,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 110,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 5.219,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-006",
+            "quote": "streaming usage is \"up massively\" since they moved all second-division matches onto our streams this season",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "they are delighted",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Renewal \"basically agreed\" at around +10%, pending their board.",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Integrity alerts continue to be valued by the league.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-007",
+            "quote": "Reviewed alert volumes for the season; two cases escalated to the league disciplinary panel.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-007",
+            "quote": "League happy with reporting format.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "rep_context",
+            "quote": "to close the renewal",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 5.219,
+      "duration_s": 8.015,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 7442,
+          "output_tokens": 1677,
+          "cached": false,
+          "seconds": 8.01,
+          "cost_usd": null
+        }
+      ],
+      "info": {},
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 13.233,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "19 statements checked, 18 passed, 1 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 13.235,
+      "duration_s": 1.225,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6159,
+          "output_tokens": 48,
+          "cached": false,
+          "seconds": 1.22,
+          "cost_usd": null
+        }
+      ],
+      "info": {
+        "flags": 1
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 14.46,
+      "duration_s": 0.017,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

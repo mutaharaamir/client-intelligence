@@ -47,7 +47,7 @@ uv run pytest -q                          # unit + guard + e2e (fake LLM) tests
 uv run ruff check . && uv run ruff format --check .
 uv run brief "Halden Bet" at_risk --context "Usage feels down"   # needs a provider key in .env
 LLM_PROVIDER=fake uv run brief C001 renewal                       # offline run
-uv run brief-eval                         # eval matrix -> eval/results.md
+uv run brief-eval --run <name>            # eval matrix -> eval/runs/<name>/ (results + briefings)
 ```
 
 ## Definition of done for any change

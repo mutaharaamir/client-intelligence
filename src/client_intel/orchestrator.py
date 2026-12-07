@@ -167,7 +167,7 @@ def run(
             s.info["flags"] = len(report.flags)
 
     with tr.stage("render") as s:
-        md = render_markdown(
+        md, sources = render_markdown(
             client_id=cid,
             client_name=cname,
             trigger=trigger,
@@ -178,6 +178,7 @@ def run(
             results=results,
             rep=report,
             rep_context=rep_context,
+            row_text=row_text,
         )
         out = out_dir or (OUT_DIR / f"{cid}_{trigger}")
         out.mkdir(parents=True, exist_ok=True)
@@ -194,6 +195,7 @@ def run(
             "claim_checks": [c.model_dump() for c in checks],
             **facts.to_evidence(),
             "tool_outputs": {k: v.model_dump(exclude={"facts", "issues"}) for k, v in results.items()},
+            "sources": sources,  # [n] markers in briefing.md -> citation, value, description, input rows
             "draft_before_verification": draft.model_dump(),
             "verification": {
                 "summary": report.summary(),

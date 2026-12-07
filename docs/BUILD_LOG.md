@@ -63,8 +63,56 @@ note-citation removals gone.
 - **Semantic check also lacked `as_of`.** Three run-2 flags said C001's notice deadline, 31 days away, "has
   already passed", because the checker assumed today is the real date. Same fix as the planner and writer.
   Run 3: 11/11, 6 removals, flags 31 → 24 with no date flags. The remaining flags are listed and grouped in
-  the README failure analysis. Two patterns are left as next steps rather than fixed: cross-product
+  the failure analysis in `eval/runs/haiku/README.md`. Two patterns are left as next steps rather than fixed: cross-product
   comparisons, and white-space reasons that aren't citable as a single record.
 - **Removed the `claude_cli` provider after the eval.** It was a stopgap for having no key. The submission
   keeps only the API adapters plus `fake`. The committed real-model outputs and results were produced with it,
   and their headers still say `claude_cli (haiku)`.
+
+## First run through a live API (DeepSeek)
+- **Tried Gemini first.** With a Gemini key, the repo's default `gemini-2.5-flash` returned 404 (it still
+  appears in the model list, but calls to it fail). The newer `gemini-4-hydrogen` and `gemini-3.8-flash` both returned 503
+  ("currently experiencing high demand") on every attempt, so the requests didn't go through.
+- **Switched to DeepSeek and it worked.** No code change was needed. DeepSeek's API is OpenAI-compatible, so
+  it runs through the existing `openai` adapter, configured only in `.env`: `OPENAI_API_KEY=<deepseek key>`,
+  `LLM_BASE_URL=https://api.deepseek.com`, `LLM_MODEL=deepseek-chat`.
+- First run: `uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been complaining."
+  --no-cache`. Preflight passed, then 4 uncached LLM calls, 20,562 input and 3,005 output tokens, 14 s.
+  Verification: 21 statements checked, 20 passed, 1 removed, 1 flagged. The cost shows as blank because
+  `config/providers.yaml` has no DeepSeek prices.
+- This is the first time the SDK adapter path (`_openai` in `llm/client.py`) has run against a live API.
+  Before this, only the fake provider and the removed `claude_cli` stopgap had been used.
+- **Next, with more time: compare models.** I'd like to run the same cases through several models (e.g.
+  DeepSeek, Gemini, Claude Haiku, GPT) and compare the briefings: what each one leads with, how many
+  bullets the verifier removes or flags, and whether the key signals are surfaced. `brief-eval` already
+  scores this per run, so the comparison is mainly a matter of running it once per `LLM_MODEL`.
+
+## Numbered citations
+- **Why:** inline citations after every value (`**-22.6%** [calc:usage.STREAM.yoy_pct]`) made the briefing hard
+  to read. The brief only asks for a source for every figure and claim, and the starter pack's tool catalogue
+  allows "any consistent citation style", so the IDs moved to a footer.
+- **What changed:** `render.py` now numbers citations `[1]`, `[2]`… in order of first appearance, and the same
+  source always gets the same number. A Sources table at the end maps each number to its citation, with the
+  value, label and input rows for computed facts. The map is also saved in `evidence.json → sources`. The
+  verifier is unchanged, because it checks the writer's draft before rendering. The semantic check still sees
+  raw citations inline.
+- **Eval:** `number_scan.py` (still independent of the agent) reads the Sources table from the Markdown and
+  skips a marker only if the table lists its number, so an unmatched `[n]` is still caught as a number.
+  `eval_cli.py` resolves markers through the same table for the citations and must_cite checks, and requires a
+  Sources section.
+- **Checked:** new unit tests for numbering, reuse and marker resolution; 61 tests pass. An offline (fake
+  model) run of all 25 clients × 4 triggers passes numbers, citations and sections 100/100. Not re-run with a
+  real model, and the committed sample outputs in `eval/runs/haiku/out/` still use the old inline style.
+
+## Eval matrix on DeepSeek
+- **Run 1** (`eval/runs/deepseek-run1/`): 10/11. Every run passed numbers, citations and sections, and R3 and R4
+  still caught their note/data contradictions. But the verifier removed 25 bullets (Haiku: 6), and 12 of those
+  were the writer typing the support window as "last 90 days". The prompt already said never to write "90
+  days", but gave no alternative. R1 failed headline because its "Risk level: HIGH" bullet had no citation and
+  was removed.
+- **Fix:** one line in `prompts/writer.md`: to state the support window's length, use `{{support.window_days}}`
+  (the fact already existed).
+- **Run 2** (`eval/runs/deepseek/`): 11/11. "90" removals 12 → 0; total removals 25 → 18; flags 14 → 18.
+  The other removals moved around between runs (uncited sentences 11 → 8; a few typed numbers such as "12"
+  months, "€200,000", "+10%"), which is run-to-run variance rather than the fix. "12 months" is the same
+  pattern as "90 days", with no placeholder to point to yet.
