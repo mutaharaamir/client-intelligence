@@ -30,6 +30,7 @@ Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is fetched automatically.
 uv sync
 cp .env.example .env        # then set ONE key: ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY or OPENROUTER_API_KEY
 uv run brief "<client name or ID>" <renewal|meeting_prep|upsell|at_risk> [--context "..."]
+uv run brief-ui              # or: a local web page at http://127.0.0.1:8765
 ```
 
 - **Bring any key.** The provider is detected from whichever key variable is set, and a cheap default model
@@ -41,6 +42,14 @@ uv run brief "<client name or ID>" <renewal|meeting_prep|upsell|at_risk> [--cont
   "no credit left", or "model not found: set LLM_MODEL".
 - **No key?** `LLM_PROVIDER=fake uv run brief C001 renewal` runs the whole pipeline offline with a deterministic
   stand-in model. Useful for checking the plumbing; the writing is deliberately dumb.
+- **Web page.** `uv run brief-ui` opens a small local page for reps ([`ui.py`](src/client_intel/ui.py),
+  [`ui_page.html`](src/client_intel/ui_page.html)): pick a client (with suggestions) and a trigger, and add
+  optional context. Reps can also paste meeting notes: they are added for that briefing only, as
+  `note:PASTED-n`, and go through the same extractor, claim checks and citations as stored notes
+  (`loader.with_extra_notes`, which copies the cached data and never changes it). The briefing appears below the form, with hoverable `[n]` citations and a second tab
+  showing what the checks removed or flagged. An ambiguous name shows the candidate clients to pick from. It
+  calls the same `orchestrator.run()` as the CLI and writes the same files to `out/`. Python's built-in HTTP
+  server, bound to 127.0.0.1, no new dependencies. Works offline with `LLM_PROVIDER=fake`.
 - Other commands:
   - `uv run pytest -q` runs the unit, guard and end-to-end tests (no key needed).
   - `uv run brief-eval` runs the evaluation matrix.
@@ -335,7 +344,8 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
    - the loader's cleaning rules
    - the orchestrator's error handling
 6. **Product:**
-   - a thin UI or CRM integration (button on the account page)
+   - CRM integration (a button on the account page). The local web page is a single-user demo, with no login
+     and no job queue
    - caching tool outputs per day
    - a portfolio view ranking accounts by risk or growth from the same tools
 7. **Ops:**
@@ -365,7 +375,7 @@ I built this with Claude Code, in this order:
    The tests assert these hand-checked values, not whatever the code happened to output.
 3. **Interview, then rules.** Claude interviewed me one question at a time (stack, keys, planner shape,
    placeholders vs literal numbers, verifier failure policy, eval). I overrode several of its suggestions:
-   no repair loop, no LLM judge, CLI only, "bring one key". The decisions went into
+   no repair loop, no LLM judge, CLI first (a small local web page came last), "bring one key". The decisions went into
    [`CLAUDE.md`](CLAUDE.md): hard rules, an architecture map and a definition of done.
 4. **Checks over instructions.** A guard test enforces generality, and it caught real record IDs in
    Claude's own docstrings. A `fake` provider let the whole pipeline run in tests without a key from day

@@ -154,3 +154,21 @@ note-citation removals gone.
   `test_malformed_writer_items_reported_and_raw_reply_traced` (68 pass).
 - DeepSeek run 4 (`eval/runs/deepseek-run4/`, R2 and C005 only): both pass. Neither reply needed salvaging, so
   this shows variance, not the fix working; the unit tests cover the salvage.
+
+## Local web page (`brief-ui`)
+- Added `uv run brief-ui`: one HTML page (`src/client_intel/ui_page.html`) and a small JSON API (`ui.py`) on
+  Python's built-in HTTP server, bound to 127.0.0.1. It calls the same `orchestrator.run()` as the CLI, so the
+  pipeline, verifier and output files don't change. No new dependency: `ui.py` has a small Markdown-to-HTML
+  converter for the subset the briefing uses, and turns `[n]` markers into links to their Sources row.
+- Client resolution runs first, so an ambiguous or unknown name returns the candidates as clickable buttons
+  instead of an error.
+- Tests (`tests/test_ui.py`): page and API served, a full run through the fake model writes the four files,
+  ambiguous name returns candidates, bad trigger is an error not a crash, converter subset. The converter was
+  also checked on all 22 DeepSeek output files: every `[n]` link has a Sources row.
+- Pasted meeting notes: the page can send notes with a request. `run(extra_notes=...)` adds them through
+  `loader.with_extra_notes`, which returns a copy of the cached data with rows `PASTED-1`, `PASTED-2`, ... for that
+  client (date defaults to `as_of`; a later date is refused). They are then just notes: cited as
+  `note:PASTED-n`, read by the extractor, checked by the comparator. Tests cover the cache staying untouched, a
+  future date being refused, and a pasted note's usage claim coming out "contradicted" and listed under Sources.
+- Rep-focused design: removed the run trace and token/cost bar (not useful to a rep), colour per trigger, the
+  headline / "Check before you go" / next steps shown as coloured boxes.

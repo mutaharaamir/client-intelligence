@@ -16,6 +16,7 @@ dependencies = [
 [project.scripts]
 brief = "client_intel.cli:main"
 brief-eval = "client_intel.eval_cli:main"
+brief-ui = "client_intel.ui:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]

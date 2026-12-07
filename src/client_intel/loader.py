@@ -158,3 +158,40 @@ def load_from(data_dir: Path) -> Data:
 @cache
 def load() -> Data:
     return load_from(DATA_DIR)
+
+
+PASTED_PREFIX = "PASTED-"
+
+
+def with_extra_notes(data: Data, client_id: str, notes: list[dict], as_of) -> Data:
+    """A copy of `data` with notes supplied at request time (e.g. pasted in the web page) added for one client.
+
+    Each note needs `body`; `title` and `date` (ISO, not after as_of; default as_of) are optional. They get IDs
+    PASTED-1, PASTED-2, ... so they are cited as note:PASTED-n, and go through the same tool, extractor and
+    checks as stored notes. The cached `data` is never modified.
+    """
+    rows, bodies = [], dict(data.note_bodies)
+    for i, n in enumerate(notes, 1):
+        body = str(n.get("body", "")).strip()
+        if not body:
+            continue
+        when = pd.to_datetime(n.get("date") or as_of, errors="coerce")
+        if pd.isna(when) or when > pd.Timestamp(as_of):
+            raise ValueError(f"note {i}: date must be a valid date on or before {as_of}")
+        note_id = f"{PASTED_PREFIX}{i}"
+        rows.append(
+            {
+                "note_id": note_id,
+                "client_id": client_id,
+                "meeting_date": when,
+                "author": "pasted by rep",
+                "title": str(n.get("title") or "").strip() or "Pasted note",
+                "file": "",
+            }
+        )
+        bodies[note_id] = body
+    if not rows:
+        return data
+    frames = dict(data.frames)
+    frames["notes"] = pd.concat([data.frames["notes"], pd.DataFrame(rows)], ignore_index=True)
+    return Data(frames=frames, cleaning_log=data.cleaning_log, note_bodies=bodies)

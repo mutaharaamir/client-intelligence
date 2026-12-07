@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Briefing Assistant</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1b2333; --muted:#5f6b80; --line:#e2e7f0;
+    --renewal:#2563eb; --meeting_prep:#2f7d9a; --upsell:#059669; --at_risk:#dc2626;
+    --t:var(--renewal);
+    --warn-bg:#fff4d6; --warn:#8a5a00; --bad-bg:#fdecec; --bad:#b42318;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:linear-gradient(120deg,#1f5f4f 0%,#2f7d64 50%,#5aa58a 100%);color:#fff;padding:36px 20px 80px;text-align:center}
+  header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}
+  .err-banner{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:13px}
+  [hidden]{display:none !important}
+  .wrap{max-width:900px;margin:-50px auto 0;padding:0 20px 60px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(30,40,80,.07)}
+  #form{margin-bottom:24px}
+  label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+  .field{margin-bottom:18px}
+  input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}
+  input[type=text]:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--t) 18%,transparent);border-color:var(--t);background:#fff}
+  textarea{min-height:76px;resize:vertical}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .triggers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:560px){.triggers{grid-template-columns:1fr 1fr}}
+  .triggers button{--c:var(--renewal);font:inherit;font-size:14px;font-weight:600;padding:10px 8px;border:2px solid color-mix(in srgb,var(--c) 25%,#fff);border-radius:10px;background:color-mix(in srgb,var(--c) 6%,#fff);color:var(--c);cursor:pointer;transition:all .15s}
+  .triggers button:hover{border-color:var(--c)}
+  .triggers button.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+  .question{margin-top:8px;font-size:13px;color:var(--t);font-style:italic}
+  .notes .note{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#fbfcfe}
+  .notes .row{display:grid;grid-template-columns:1fr 170px 32px;gap:8px;margin-bottom:8px}
+  .notes input[type=date]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .notes .rm{font:inherit;font-size:18px;line-height:1;border:0;background:none;color:var(--muted);cursor:pointer}
+  .notes .rm:hover{color:var(--bad)}
+  .add{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:1px dashed color-mix(in srgb,var(--t) 45%,#fff);border-radius:9px;background:none;color:var(--t);cursor:pointer}
+  .add:hover{background:color-mix(in srgb,var(--t) 6%,#fff)}
+  .go{width:100%;font:inherit;font-size:16px;font-weight:650;padding:13px;border:0;border-radius:10px;background:var(--t);color:#fff;cursor:pointer;box-shadow:0 6px 16px color-mix(in srgb,var(--t) 30%,transparent);transition:filter .15s}
+  .go:hover{filter:brightness(1.08)}
+  .go:disabled{opacity:.6;cursor:default}
+  .loading{padding:42px 20px;text-align:center;color:var(--muted)}
+  .spinner{width:34px;height:34px;border:4px solid color-mix(in srgb,var(--t) 15%,#fff);border-top-color:var(--t);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 14px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .alert{padding:12px 14px;border-radius:9px;background:var(--bad-bg);color:var(--bad)}
+  .cands{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .cands button{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+  .cands button:hover{border-color:var(--t);color:var(--t)}
+  .tabs{display:flex;gap:4px;margin-bottom:-1px;padding-left:4px}
+  .tabs button{font:inherit;font-size:14px;padding:9px 16px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:var(--card);border-color:var(--line);color:var(--t);font-weight:650}
+  .tabpane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;box-shadow:0 6px 24px rgba(30,40,80,.07);border-top:4px solid var(--t)}
+  /* rendered briefing */
+  .doc h1{font-size:23px;margin:0 0 4px;color:var(--t)}
+  .doc h1 + p{color:var(--muted);font-size:12.5px;margin-top:0}
+  .doc h2{font-size:17px;margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--t)}
+  .doc ul{padding-left:20px;margin:6px 0}
+  .doc li{margin:6px 0}
+  .doc blockquote{margin:14px 0;padding:11px 15px;background:color-mix(in srgb,var(--t) 7%,#fff);border-left:4px solid var(--t);border-radius:0 9px 9px 0;font-size:14px}
+  .doc ul.box{list-style:none;padding:14px 18px;border-radius:11px}
+  .doc ul.box li{position:relative;padding-left:18px}
+  .doc ul.box li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
+  .doc ul.headline{background:color-mix(in srgb,var(--t) 8%,#fff);border:1px solid color-mix(in srgb,var(--t) 22%,#fff);font-size:15.5px}
+  .doc ul.check{background:var(--warn-bg);border:1px solid #f3dc9a}
+  .doc ul.next{background:#e8f7ef;border:1px solid #b9e6cc}
+  .doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+  .doc th,.doc td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  .doc th{background:color-mix(in srgb,var(--t) 7%,#fff)}
+  .doc tbody tr:nth-child(even) td{background:#fafbfd}
+  .doc code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f3f8;padding:1px 5px;border-radius:4px}
+  .doc hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+  .doc .flag{display:inline;background:var(--warn-bg);color:var(--warn);padding:1px 7px;border-radius:6px;font-size:13px}
+  .doc a.cite{color:var(--t);text-decoration:none;font-size:11.5px;font-weight:700;vertical-align:super;margin-left:1px}
+  .doc a.cite:hover{text-decoration:underline}
+  .doc tr.hit td{background:#fff1b8 !important;transition:background .2s}
+  #tip{position:fixed;z-index:20;max-width:420px;background:#1b2333;color:#fff;font-size:12.5px;line-height:1.45;padding:8px 11px;border-radius:8px;pointer-events:none;display:none}
+  #tip code{background:rgba(255,255,255,.14);color:#fff;padding:0 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Client Briefing Assistant</h1>
+  <div id="provider-error" class="err-banner" hidden></div>
+</header>
+
+<div class="wrap">
+  <form class="panel" id="form" autocomplete="off">
+    <div class="field">
+      <label for="client">Client</label>
+      <input type="text" id="client" list="clientlist" placeholder="Name or ID, e.g. Halden Bet">
+      <datalist id="clientlist"></datalist>
+      <div class="hint">Typos and partial names are fine.</div>
+    </div>
+    <div class="field">
+      <label>What's coming up?</label>
+      <div class="triggers" id="triggers"></div>
+      <div class="question" id="question"></div>
+    </div>
+    <div class="field">
+      <label for="context">Anything you already know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="context" placeholder="e.g. Usage feels down and they have been complaining."></textarea>
+      <div class="hint">We check what you write here against the data.</div>
+    </div>
+    <div class="field">
+      <label>Meeting notes <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <div class="notes" id="notes"></div>
+      <button type="button" class="add" id="addnote">+ Paste a meeting note</button>
+      <div class="hint">Added to the notes we already hold for this client, for this briefing only. Each one is cited like any other note, and anything it claims about usage is checked against the data.</div>
+    </div>
+    <button class="go" id="go" type="submit">Generate briefing</button>
+  </form>
+
+  <main id="main"></main>
+</div>
+<div id="tip"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tip = $("#tip");
+let trigger = null, busy = false, asOf = "";
+
+async function init() {
+  const m = await (await fetch("/api/meta")).json();
+  asOf = m.as_of;
+  if (!m.provider) {
+    const e = $("#provider-error");
+    e.textContent = "No AI model is set up, so briefings can't be generated. " + (m.provider_error || "");
+    e.hidden = false;
+  }
+  $("#clientlist").innerHTML = m.clients.map(c => `<option value="${esc(c.name)}">${esc(c.id)}</option>`).join("");
+  $("#triggers").innerHTML = m.triggers.map(t =>
+    `<button type="button" data-t="${esc(t.name)}" data-q="${esc(t.question)}" style="--c:var(--${esc(t.name)}, var(--renewal))">${esc(t.name.replace("_", " "))}</button>`).join("");
+  $("#triggers").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTrigger(b.dataset.t); });
+  if (m.triggers.length) setTrigger(m.triggers[0].name);
+}
+
+function setTrigger(t) {
+  trigger = t;
+  document.documentElement.style.setProperty("--t", `var(--${t}, var(--renewal))`);
+  document.querySelectorAll("#triggers button").forEach(b => {
+    b.classList.toggle("on", b.dataset.t === t);
+    if (b.dataset.t === t) $("#question").textContent = b.dataset.q;
+  });
+}
+
+async function submit(ev) {
+  if (ev) ev.preventDefault();
+  if (busy) return;
+  const client = $("#client").value.trim();
+  if (!client || !trigger) { $("#client").focus(); return; }
+  busy = true; $("#go").disabled = true; tip.style.display = "none";
+  $("#main").innerHTML = `<div class="panel loading"><div class="spinner"></div>
+    Pulling together contracts, usage, support and meeting notes, then checking every point.<br>
+    <span style="font-size:13px">This usually takes 15–25 seconds.</span></div>`;
+  let r;
+  try {
+    r = await (await fetch("/api/brief", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({client, trigger, context: $("#context").value, notes: collectNotes()})})).json();
+  } catch (e) { r = {status: "error", error: "Could not reach the server: " + e}; }
+  busy = false; $("#go").disabled = false;
+  r.status === "ok" ? showResult(r) : showError(r);
+}
+
+function showError(r) {
+  const cands = (r.candidates || []).map(c => `<button type="button" data-n="${esc(c.name)}">${esc(c.name)}</button>`).join("");
+  $("#main").innerHTML = `<div class="panel"><div class="alert">${esc(r.error || "Something went wrong.")}</div>
+    ${cands ? `<div class="cands">${cands}</div>` : ""}</div>`;
+  $("#main").querySelectorAll(".cands button").forEach(b => b.onclick = () => { $("#client").value = b.dataset.n; submit(); });
+}
+
+// Give the key sections their own colour: headline, "Check before you go", next steps.
+function decorate(root) {
+  const cls = {"Headline": "headline", "Check before you go": "check", "Recommended next steps": "next"};
+  root.querySelectorAll("h2").forEach(h => {
+    const c = cls[h.textContent.trim()], ul = h.nextElementSibling;
+    if (c && ul && ul.tagName === "UL") ul.classList.add("box", c);
+  });
+}
+
+function showResult(r) {
+  $("#main").innerHTML = `
+    <div class="tabs">
+      <button class="on" data-p="b">Briefing</button>
+      <button data-p="v">What was checked</button>
+    </div>
+    <div class="tabpane doc" id="p-b">${r.briefing_html}</div>
+    <div class="tabpane doc" id="p-v" hidden>${r.verification_html}</div>`;
+  decorate($("#p-b"));
+  $("#main").querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    $("#main").querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+    ["b", "v"].forEach(p => $("#p-" + p).hidden = p !== b.dataset.p);
+    tip.style.display = "none";
+  });
+  $("#main").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+// Citation tooltips: hovering [n] shows that row of the Sources table; clicking jumps to it.
+document.addEventListener("mouseover", e => {
+  const a = e.target.closest("a.cite"); if (!a) { tip.style.display = "none"; return; }
+  const row = document.getElementById("src-" + a.dataset.n); if (!row) return;
+  const [n, cite, value, label] = [...row.cells].map(td => td.innerHTML);
+  tip.innerHTML = `<b>[${n}]</b> ${label || cite}${value ? ` · <b>${value}</b>` : ""}<br><span style="opacity:.7">${cite}</span>`;
+  tip.style.display = "block";
+});
+document.addEventListener("mousemove", e => {
+  if (tip.style.display !== "block") return;
+  tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 440) + "px";
+  tip.style.top = (e.clientY + 16) + "px";
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.cite"); if (!a) return;
+  e.preventDefault();
+  const row = document.getElementById("src-" + a.dataset.n); if (!row) return;
+  row.scrollIntoView({behavior: "smooth", block: "center"});
+  row.classList.add("hit"); setTimeout(() => row.classList.remove("hit"), 1600);
+});
+
+function addNote() {
+  const d = document.createElement("div");
+  d.className = "note";
+  d.innerHTML = `<div class="row">
+      <input type="text" class="n-title" placeholder="Title, e.g. Call with head of digital">
+      <input type="date" class="n-date" value="${asOf}" max="${asOf}" title="Meeting date">
+      <button type="button" class="rm" title="Remove this note">×</button></div>
+    <textarea class="n-body" placeholder="Paste the meeting note here."></textarea>`;
+  d.querySelector(".rm").onclick = () => d.remove();
+  $("#notes").appendChild(d);
+  d.querySelector(".n-body").focus();
+}
+function collectNotes() {
+  return [...document.querySelectorAll("#notes .note")].map(n => ({
+    title: n.querySelector(".n-title").value, date: n.querySelector(".n-date").value, body: n.querySelector(".n-body").value,
+  })).filter(n => n.body.trim());
+}
+$("#addnote").onclick = addNote;
+$("#form").addEventListener("submit", submit);
+init();
+</script>
+</body>
+</html>

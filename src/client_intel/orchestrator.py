@@ -20,7 +20,7 @@ from .config import AS_OF, OUT_DIR
 from .extractor import extract_claims
 from .facts import FactTable
 from .llm import LLM
-from .loader import load
+from .loader import load, with_extra_notes
 from .models import Draft, ToolResult
 from .planner import llm_plan, static_plan
 from .render import build_row_text, conflict_bullets, render_markdown, render_value, render_verification
@@ -59,6 +59,7 @@ def run(
     out_dir: Path | None = None,
     semantic: bool = True,
     log=print,
+    extra_notes: list[dict] | None = None,
 ) -> RunResult:
     llm = llm or LLM(use_cache=use_cache)
     tr = Tracer(llm.cfg)
@@ -77,6 +78,8 @@ def run(
     cid, cname = res.client_id, res.client_name
     if res.method == "fuzzy":
         log(f"  Resolved {client!r} -> {cid} {cname} (match {res.score:.2f})")
+    if extra_notes:  # notes supplied with the request (web page); a copy, the cached data is untouched
+        data = with_extra_notes(data, cid, extra_notes, AS_OF)
 
     with tr.stage("trigger_config", trigger=trigger) as s:
         sp = static_plan(trigger)

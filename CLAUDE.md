@@ -48,6 +48,7 @@ uv run ruff check . && uv run ruff format --check .
 uv run brief "Halden Bet" at_risk --context "Usage feels down"   # needs a provider key in .env
 LLM_PROVIDER=fake uv run brief C001 renewal                       # offline run
 uv run brief-eval --run <name>            # eval matrix -> eval/runs/<name>/ (results + briefings)
+uv run brief-ui                           # local web page (ui.py + ui_page.html) over orchestrator.run()
 ```
 
 ## Definition of done for any change
