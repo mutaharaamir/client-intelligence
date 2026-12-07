@@ -1,5 +1,5 @@
 # Pellucid Odds — upsell briefing
-*As of 2026-11-01 · client C009 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 17 statements checked, 17 passed, 0 removed, 1 flagged*
+*As of 2026-11-01 · client C009 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 17 statements checked, 17 passed, 0 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** Where can we grow this account (more volume or new products)?  
 > **Rep's context:** They are growing fast. What should I pitch?
@@ -58,10 +58,6 @@
 | White space | High | history truncated |
 
 - **info** · history truncated: customer since 2022-01-01 but earliest contract on file starts 2023-01-01; earlier contract history not available [11][32]
-
-## Verification notes
-17 statements checked, 17 passed, 0 removed, 1 flagged.
-- ⚠ Flagged in *Headline* (not removed): Says there's an 'open opportunity already' with 'peer majority hold it,' but the cited opportunity is at Qualification stage (not open/won) and the peer share fact is +60.0%, which is not shown in this evidence.
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

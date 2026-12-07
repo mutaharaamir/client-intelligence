@@ -1,5 +1,5 @@
 # Marrowfield Sports Network — meeting prep briefing
-*As of 2026-11-01 · client C005 · generated with claude_cli (haiku) · verification: 21 statements checked, 21 passed, 0 removed, 1 flagged*
+*As of 2026-11-01 · client C005 · generated with claude_cli (haiku) · verification: 21 statements checked, 21 passed, 0 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** I am meeting the client soon. What do I need to know?
 
@@ -66,9 +66,3 @@
 - **warn** · missing month: WIDGETS: no usage rows for 2026-03 (unknown, not zero) 
 - **info** · history truncated: customer since 2019-11-01 but earliest contract on file starts 2023-12-01; earlier contract history not available [client:C005] [contracts:K-0007]
 
-## Verification notes
-21 statements checked, 21 passed, 0 removed, 1 flagged.
-- ⚠ Flagged in *Usage and support* (not removed): The cited missing-months fact covers only LIVE_DATA, so the claim that March is unknown across all four products is not supported by that evidence.
-
----
-*Citations: `[calc:…]` = value computed by a tool (inputs listed in evidence.json → facts); `[table:ID]` = source row in the starter data; `[rep_context]` = the rep's own request.*

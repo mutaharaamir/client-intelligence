@@ -1,5 +1,5 @@
 # Halden Bet — at risk briefing
-*As of 2026-11-01 · client C001 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 23 statements checked, 20 passed, 3 removed, 0 flagged*
+*As of 2026-11-01 · client C001 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 23 statements checked, 20 passed, 3 removed, 0 flagged (details in verification.md)*
 
 > **Rep's question:** Is this account at risk, why, and what should I do?  
 > **Rep's context:** Usage feels down and they have been complaining. How worried should I be?
@@ -60,12 +60,6 @@
 | Relationship (notes) | High | no issues found |
 
 - **info** · history truncated: customer since 2021-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [10][32]
-
-## Verification notes
-23 statements checked, 20 passed, 3 removed, 0 flagged.
-- Removed from *Risk assessment*: "Support pressure has tripled: {{support.tickets_recent}} tickets in the last {{support.window_days}} versus {{support.tickets_previous}} before, with {{support.p1_recent}} P1s and recent CSAT at {{support.csat_avg_recent}} against a 12-month average of {{support.csat_avg_12m}}." — number(s) not from a fact: 12
-- Removed from *Risk assessment*: "Overage fees on ODDS_LIVE are accruing despite falling usage: an estimated {{usage.ODDS_LIVE.est_overage_eur_12m}} over the last 12 months across {{usage.ODDS_LIVE.months_over_included_12m}} months, a likely friction point given the billing ticket." — number(s) not from a fact: 12
-- Removed from *Support & relationship*: "CSAT in the recent window is {{support.csat_avg_recent}} from {{support.csat_n_recent}} responses, well below the 12-month average of {{support.csat_avg_12m}}." — number(s) not from a fact: 12
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

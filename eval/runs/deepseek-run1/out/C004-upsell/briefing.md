@@ -1,5 +1,5 @@
 # Quillon Esports — upsell briefing
-*As of 2026-11-01 · client C004 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 19 statements checked, 19 passed, 0 removed, 1 flagged*
+*As of 2026-11-01 · client C004 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 19 statements checked, 19 passed, 0 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** Where can we grow this account (more volume or new products)?
 
@@ -60,10 +60,6 @@
 
 - **warn** · short history: LIVE_DATA: only 2 months of usage; year-on-year trend not available 
 - **info** · no notes: no meeting notes on record; relationship context unknown 
-
-## Verification notes
-19 statements checked, 19 passed, 0 removed, 1 flagged.
-- ⚠ Flagged in *New products (white space)* (not removed): Evidence only shows WIDGETS fit score, peer counts, and product name; 'commonly bought alongside LIVE_DATA' is not supported by the cited evidence.
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

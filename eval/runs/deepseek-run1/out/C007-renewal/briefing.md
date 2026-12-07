@@ -1,5 +1,5 @@
 # Varrow Racing Authority — renewal briefing
-*As of 2026-11-01 · client C007 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 18 statements checked, 16 passed, 2 removed, 0 flagged*
+*As of 2026-11-01 · client C007 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 18 statements checked, 16 passed, 2 removed, 0 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?
 
@@ -60,11 +60,6 @@
 - **high** · usage without contract: STATS_ARCHIVE: usage recorded with no contract line covering 2026-10 [26]
 - **info** · history truncated: customer since 2021-10-01 but earliest contract on file starts 2024-10-01; earlier contract history not available [11][4]
 - **info** · overdue opportunity: O-0005 still Negotiation but expected close date passed [14]
-
-## Verification notes
-18 statements checked, 16 passed, 2 removed, 0 flagged.
-- Removed from *Usage vs contract*: "Utilisation can't be quoted: included volume is unknown for recent months because no signed contract line covered them." — no citation
-- Removed from *Relationship & support*: "Recent activity is light — {{support.tickets_recent}} ticket in the last 90 days, an access issue, closed in {{support.avg_resolution_days_recent}} on average." — number(s) not from a fact: 90
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

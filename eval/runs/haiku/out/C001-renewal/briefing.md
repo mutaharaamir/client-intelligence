@@ -1,5 +1,5 @@
 # Halden Bet — renewal briefing
-*As of 2026-11-01 · client C001 · generated with claude_cli (haiku) · verification: 22 statements checked, 22 passed, 0 removed, 1 flagged*
+*As of 2026-11-01 · client C001 · generated with claude_cli (haiku) · verification: 22 statements checked, 22 passed, 0 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?
 
@@ -63,9 +63,3 @@
 
 - **info** · history truncated: customer since 2021-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [client:C001] [contracts:K-0001]
 
-## Verification notes
-22 statements checked, 22 passed, 0 removed, 1 flagged.
-- ⚠ Flagged in *Usage vs contract* (not removed): The statement says live streaming has no overage, but the cited facts cover only utilisation and year-on-year change, with no overage figure.
-
----
-*Citations: `[calc:…]` = value computed by a tool (inputs listed in evidence.json → facts); `[table:ID]` = source row in the starter data; `[rep_context]` = the rep's own request.*

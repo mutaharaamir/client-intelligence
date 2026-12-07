@@ -1,5 +1,5 @@
 # Pellucid Odds — upsell briefing
-*As of 2026-11-01 · client C009 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 22 statements checked, 20 passed, 2 removed, 2 flagged*
+*As of 2026-11-01 · client C009 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 22 statements checked, 20 passed, 2 removed, 2 flagged (details in verification.md)*
 
 > **Rep's question:** Where can we grow this account (more volume or new products)?  
 > **Rep's context:** They are growing fast. What should I pitch?
@@ -61,13 +61,6 @@
 | White space | High | history truncated |
 
 - **info** · history truncated: customer since 2022-01-01 but earliest contract on file starts 2023-01-01; earlier contract history not available [12][42]
-
-## Verification notes
-22 statements checked, 20 passed, 2 removed, 2 flagged.
-- Removed from *Also worth a look*: "The only data gap is history: customer since {{profile.customer_since}} but the earliest contract on file starts 2023-01-01, so pre-2023 contract history is missing." — number(s) not from a fact: 2023
-- Removed from *New products (white space)*: "There are no recent lost deals blocking STREAM or any other product, and no demand tickets about products they do not hold." — no citation
-- ⚠ Flagged in *New products (white space)* (not removed): It claims both STATS_ARCHIVE and FAN_INSIGHTS score 1 and have +0.0% peer adoption, but the evidence provides those facts only for STATS_ARCHIVE and no data for FAN_INSIGHTS.
-- ⚠ Flagged in *Recommended next steps* (not removed): It asserts no segment fit and no peer adoption for STATS_ARCHIVE and FAN_INSIGHTS, but the evidence only contains product names, not any fit or adoption data.
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

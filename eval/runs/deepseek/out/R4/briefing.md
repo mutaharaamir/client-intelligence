@@ -1,5 +1,5 @@
 # Oakhurst Cricket Board — renewal briefing
-*As of 2026-11-01 · client C011 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 22 statements checked, 21 passed, 1 removed, 0 flagged*
+*As of 2026-11-01 · client C011 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 22 statements checked, 21 passed, 1 removed, 0 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?  
 > **Rep's context:** Renewal proposal goes out this month.
@@ -62,10 +62,6 @@
 | Relationship (notes) | High | no issues found |
 
 - **info** · history truncated: customer since 2022-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [12][18]
-
-## Verification notes
-22 statements checked, 21 passed, 1 removed, 0 flagged.
-- Removed from *Usage vs contract*: "Every product is below its included volume in the recent window, with zero months over included volume and zero overage charges in the last year across all four lines." — no citation
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

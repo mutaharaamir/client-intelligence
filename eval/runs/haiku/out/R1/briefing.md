@@ -1,5 +1,5 @@
 # Halden Bet — at risk briefing
-*As of 2026-11-01 · client C001 · generated with claude_cli (haiku) · verification: 23 statements checked, 23 passed, 0 removed, 0 flagged*
+*As of 2026-11-01 · client C001 · generated with claude_cli (haiku) · verification: 23 statements checked, 23 passed, 0 removed, 0 flagged (details in verification.md)*
 
 > **Rep's question:** Is this account at risk, why, and what should I do?  
 > **Rep's context:** Usage feels down and they have been complaining. How worried should I be?
@@ -64,9 +64,3 @@
 
 - **info** · history truncated: customer since 2021-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [client:C001] [contracts:K-0001]
 
-## Verification notes
-23 statements checked, 23 passed, 0 removed, 0 flagged.
-- All statements passed.
-
----
-*Citations: `[calc:…]` = value computed by a tool (inputs listed in evidence.json → facts); `[table:ID]` = source row in the starter data; `[rep_context]` = the rep's own request.*

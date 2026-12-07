@@ -1,5 +1,5 @@
 # Oakhurst Cricket Board — renewal briefing
-*As of 2026-11-01 · client C011 · generated with claude_cli (haiku) · verification: 24 statements checked, 24 passed, 0 removed, 2 flagged*
+*As of 2026-11-01 · client C011 · generated with claude_cli (haiku) · verification: 24 statements checked, 24 passed, 0 removed, 2 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?  
 > **Rep's context:** Renewal proposal goes out this month.
@@ -65,10 +65,3 @@
 
 - **info** · history truncated: customer since 2022-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [client:C011] [contracts:K-0018]
 
-## Verification notes
-24 statements checked, 24 passed, 0 removed, 2 flagged.
-- ⚠ Flagged in *Relationship & support* (not removed): The 6-day figure is the average close time across all tickets opened in the last 90 days, not the close time of the STREAM ticket T-0262, but the sentence attributes it to that ticket.
-- ⚠ Flagged in *Relationship & support* (not removed): The evidence gives only the age of the most recent note and does not show that it is the only meeting note on record.
-
----
-*Citations: `[calc:…]` = value computed by a tool (inputs listed in evidence.json → facts); `[table:ID]` = source row in the starter data; `[rep_context]` = the rep's own request.*

@@ -1,9 +1,9 @@
 """Verifier.
 
-Deterministic checks (gate): a bullet that fails is REMOVED from the briefing and listed under
-"Verification notes". There is no repair loop: removal keeps the briefing safe (nothing unsupported reaches
-the rep), listing keeps it honest (nothing is hidden), and no second LLM round keeps runs cheap and
-deterministic.
+Deterministic checks (gate): a bullet that fails is REMOVED from the briefing and listed in verification.md,
+a separate file next to the briefing. There is no repair loop: removal keeps the briefing safe (nothing
+unsupported reaches the rep), listing keeps it honest (nothing is hidden), and no second LLM round keeps runs
+cheap and deterministic.
   1. every {{placeholder}} resolves to a fact in the evidence
   2. no literal numbers in the prose. Allowed: P1-P4 priority labels, cited record IDs, dates that appear in
      the evidence, and numbers that appear verbatim in the text of a record the bullet cites (e.g. a quote)

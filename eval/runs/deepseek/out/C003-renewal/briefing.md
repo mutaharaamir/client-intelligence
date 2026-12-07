@@ -1,5 +1,5 @@
 # Brenmoor Football League — renewal briefing
-*As of 2026-11-01 · client C003 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 21 statements checked, 19 passed, 2 removed, 1 flagged*
+*As of 2026-11-01 · client C003 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 21 statements checked, 19 passed, 2 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?
 
@@ -58,12 +58,6 @@
 | Relationship (notes) | High | no issues found |
 
 - **info** · history truncated: customer since 2020-08-01 but earliest contract on file starts 2024-01-01; earlier contract history not available [5][3]
-
-## Verification notes
-21 statements checked, 19 passed, 2 removed, 1 flagged.
-- Removed from *Headline*: "The proposed +10% uplift is not supported by usage: no product is over its included volume, and STREAM — the largest line — fell sharply year on year, the strongest downsell argument." — number(s) not from a fact: +10%
-- Removed from *Headline*: "Service is not the risk: ticket volume is down sharply, there are no open tickets and no P1s, and CSAT is holding around 4." — number(s) not from a fact: 4
-- ⚠ Flagged in *Relationship & support* (not removed): Evidence does not show the earlier integrity note being 'explicitly flagged as dated'; this is an unsupported claim.
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

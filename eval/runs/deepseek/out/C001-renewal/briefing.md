@@ -1,5 +1,5 @@
 # Halden Bet — renewal briefing
-*As of 2026-11-01 · client C001 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 20 statements checked, 20 passed, 0 removed, 3 flagged*
+*As of 2026-11-01 · client C001 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 20 statements checked, 20 passed, 0 removed, 3 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?
 
@@ -59,12 +59,6 @@
 | Relationship (notes) | High | no issues found |
 
 - **info** · history truncated: customer since 2021-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [13][37]
-
-## Verification notes
-20 statements checked, 20 passed, 0 removed, 3 flagged.
-- ⚠ Flagged in *Usage vs contract* (not removed): Calls 85% utilisation 'over-used' / 'nearly exhausted' while the cited evidence shows overage not charged and no overage fact.
-- ⚠ Flagged in *Usage vs contract* (not removed): Calls 58% utilisation a downsell risk alongside '5 months above included volume', but 58% is under-use; framing mixes signals incorrectly.
-- ⚠ Flagged in *Headline* (not removed): 'Service health is the main derail risk' is judgement, but the statement lists open count 2 as if derail metric; framing ok — no flag.
 
 ## Appendix: also worth a look
 - The June service note records a request for a written explanation and service credits on the in-play delays; CSAT has since fallen to **1.25** [11], so check whether credits were issued before the renewal conversation. [38]

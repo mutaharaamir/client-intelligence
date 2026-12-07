@@ -226,9 +226,10 @@ def test_end_to_end_fake(fake_llm, tmp_path, cid, trigger):
         "## Check before you go",
         "## Recommended next steps",
         "## Data gaps & confidence",
-        "## Verification notes",
     ]:
         assert heading in md
+    assert "## Verification notes" not in md  # kept out of the rep-facing briefing
+    assert r.verification_path.read_text().startswith("# Verification report")
     ev = json.loads(r.evidence_path.read_text())
     assert ev["facts"] and "issues" in ev
     trace = json.loads(r.trace_path.read_text())

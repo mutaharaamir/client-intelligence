@@ -1,5 +1,5 @@
 # Brenmoor Football League — renewal briefing
-*As of 2026-11-01 · client C003 · generated with claude_cli (haiku) · verification: 22 statements checked, 20 passed, 2 removed, 0 flagged*
+*As of 2026-11-01 · client C003 · generated with claude_cli (haiku) · verification: 22 statements checked, 20 passed, 2 removed, 0 flagged (details in verification.md)*
 
 > **Rep's question:** The contract is coming up for renewal. What is the position and what should I propose?
 
@@ -60,10 +60,3 @@
 
 - **info** · history truncated: customer since 2020-08-01 but earliest contract on file starts 2024-01-01; earlier contract history not available [client:C003] [contracts:K-0005]
 
-## Verification notes
-22 statements checked, 20 passed, 2 removed, 0 flagged.
-- Removed from *Recommended next steps*: "Anchor the uplift on INTEGRITY and FAN_INSIGHTS, where usage is growing and utilisation is high, and frame the increase around that growth." — no citation
-- Removed from *Renewal position*: "The notice deadline has passed and the contract does not auto-renew, so a signed renewal is the only way to continue beyond the end date." — no citation
-
----
-*Citations: `[calc:…]` = value computed by a tool (inputs listed in evidence.json → facts); `[table:ID]` = source row in the starter data; `[rep_context]` = the rep's own request.*

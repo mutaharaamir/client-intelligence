@@ -23,7 +23,7 @@ from .llm import LLM
 from .loader import load
 from .models import Draft, ToolResult
 from .planner import llm_plan, static_plan
-from .render import build_row_text, conflict_bullets, render_markdown, render_value
+from .render import build_row_text, conflict_bullets, render_markdown, render_value, render_verification
 from .tools import resolve_client, run_tool
 from .trace import Tracer
 from .verifier import semantic_check, verify
@@ -43,6 +43,7 @@ class RunResult:
     briefing_path: Path
     evidence_path: Path
     trace_path: Path
+    verification_path: Path
     summary: str
     totals: dict
     verification: dict
@@ -205,6 +206,7 @@ def run(
             },
         }
         (out / "briefing.md").write_text(md)
+        (out / "verification.md").write_text(render_verification(cname, cid, trigger, report))
         (out / "evidence.json").write_text(json.dumps(evidence, indent=2, default=str, ensure_ascii=False))
     (out / "trace.json").write_text(json.dumps(tr.to_dict(), indent=2, default=str))
 
@@ -222,6 +224,7 @@ def run(
         out / "briefing.md",
         out / "evidence.json",
         out / "trace.json",
+        out / "verification.md",
         summary,
         t,
         evidence["verification"],

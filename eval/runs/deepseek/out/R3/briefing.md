@@ -1,5 +1,5 @@
 # Brenmoor Football League — meeting prep briefing
-*As of 2026-11-01 · client C003 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 19 statements checked, 18 passed, 1 removed, 1 flagged*
+*As of 2026-11-01 · client C003 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 19 statements checked, 18 passed, 1 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** I am meeting the client soon. What do I need to know?  
 > **Rep's context:** Lunch with their commercial director to close the renewal.
@@ -58,11 +58,6 @@
 | Relationship (notes) | High | no issues found |
 
 - **info** · history truncated: customer since 2020-08-01 but earliest contract on file starts 2024-01-01; earlier contract history not available [10][2]
-
-## Verification notes
-19 statements checked, 18 passed, 1 removed, 1 flagged.
-- Removed from *Where things stand*: "There are no other open opportunities and no drafted-but-unsigned contracts in flight, so this renewal is the whole commercial picture for the account." — no citation
-- ⚠ Flagged in *Usage and support* (not removed): Statement swaps the CSAT figures: evidence shows 1 response with average 4, but the text says a CSAT 1 response rated 4.
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

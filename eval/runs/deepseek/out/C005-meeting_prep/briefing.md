@@ -1,5 +1,5 @@
 # Marrowfield Sports Network — meeting prep briefing
-*As of 2026-11-01 · client C005 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 18 statements checked, 17 passed, 1 removed, 1 flagged*
+*As of 2026-11-01 · client C005 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 18 statements checked, 17 passed, 1 removed, 1 flagged (details in verification.md)*
 
 > **Rep's question:** I am meeting the client soon. What do I need to know?
 
@@ -58,11 +58,6 @@
 - **warn** · missing month: STREAM: no usage rows for 2026-03 (unknown, not zero) 
 - **warn** · missing month: WIDGETS: no usage rows for 2026-03 (unknown, not zero) 
 - **info** · history truncated: customer since 2019-11-01 but earliest contract on file starts 2023-12-01; earlier contract history not available [8][12]
-
-## Verification notes
-18 statements checked, 17 passed, 1 removed, 1 flagged.
-- Removed from *Usage and support*: "Support is clean: {{support.open_count}} open tickets, {{support.p1_recent}} P1 and {{support.p2_recent}} P2 in the last {{support.window_days}}, CSAT averaging {{support.csat_avg_12m}} over the last year. The one P1 on record was a LIVE_DATA outage in March, closed at CSAT 5." — number(s) not from a fact: 5
-- ⚠ Flagged in *Also worth a look* (not removed): The cited note says only that they could not find their March usage statement in the portal; it does not show March usage data is missing for all four products.
 
 ## Appendix: also worth a look
 - March usage data is missing for all four products, which fits their note about not finding the March statement. If they raise billing for that month, say it's being checked rather than reconstructing it in the room. [21] ⚠ *The cited note says only that they could not find their March usage statement in the portal; it does not show March usage data is missing for all four products.*

@@ -1,5 +1,6 @@
 """Rendering: placeholders -> values + citations, code-built sections (snapshot, gaps & confidence,
-verification notes, sources), and confidence levels computed from data issues.
+sources), confidence levels computed from data issues, and the separate verification report
+(verification.md), which lists what the verifier removed or flagged so the briefing itself stays rep-facing.
 
 Citations in the briefing are numbered markers ([1], [2], ...) assigned in order of first appearance; the same
 source always gets the same number. The Sources section at the end maps each number to its citation
@@ -318,8 +319,17 @@ def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict, c
     return "\n".join(lines)
 
 
-def verification_section(rep: VerificationReport) -> str:
-    lines = [f"{rep.summary()}."]
+def render_verification(client_name: str, client_id: str, trigger: str, rep: VerificationReport) -> str:
+    """verification.md: what the verifier removed or flagged, kept out of the rep-facing briefing."""
+    lines = [
+        f"# Verification report: {client_name} — {trigger.replace('_', ' ')}",
+        f"*As of {AS_OF.isoformat()} · client {client_id} · companion to briefing.md*",
+        "",
+        "Removed statements never reach the briefing. Flagged statements stay in it, marked ⚠.",
+        "",
+        f"{rep.summary()}.",
+        "",
+    ]
     for r in rep.removed:
         lines.append(f'- Removed from *{r.where}*: "{r.text}" — {"; ".join(r.reasons)}')
     for s in rep.missing_sections:
@@ -328,7 +338,7 @@ def verification_section(rep: VerificationReport) -> str:
         lines.append(f"- ⚠ Flagged in *{f['where']}* (not removed): {f['problem']}")
     if not (rep.removed or rep.missing_sections or rep.flags):
         lines.append("- All statements passed.")
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n"
 
 
 def render_markdown(
@@ -352,7 +362,7 @@ def render_markdown(
     conf = confidence(results, facts)
     out = [
         f"# {client_name} — {trigger.replace('_', ' ')} briefing",
-        f"*As of {AS_OF.isoformat()} · client {client_id} · generated with {model_label} · verification: {rep.summary()}*",
+        f"*As of {AS_OF.isoformat()} · client {client_id} · generated with {model_label} · verification: {rep.summary()} (details in verification.md)*",
         "",
         f"> **Rep's question:** {question}"
         + (f"  \n> **Rep's context:** {rep_context}" if rep_context else ""),
@@ -383,7 +393,6 @@ def render_markdown(
         "",
     ]
     out += ["## Data gaps & confidence", gaps_section(results, facts, conf, cit), ""]
-    out += ["## Verification notes", verification_section(rep), ""]
     if draft.appendix:
         out += [
             "## Appendix: also worth a look",

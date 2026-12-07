@@ -1,5 +1,5 @@
 # Brenmoor Football League — meeting prep briefing
-*As of 2026-11-01 · client C003 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 19 statements checked, 16 passed, 3 removed, 2 flagged*
+*As of 2026-11-01 · client C003 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 19 statements checked, 16 passed, 3 removed, 2 flagged (details in verification.md)*
 
 > **Rep's question:** I am meeting the client soon. What do I need to know?  
 > **Rep's context:** Lunch with their commercial director to close the renewal.
@@ -57,14 +57,6 @@
 | White space | High | history truncated |
 
 - **info** · history truncated: customer since 2020-08-01 but earliest contract on file starts 2024-01-01; earlier contract history not available [11][3]
-
-## Verification notes
-19 statements checked, 16 passed, 3 removed, 2 flagged.
-- Removed from *Where things stand*: "Because the notice deadline passed and nothing is signed, the renewal is contractually late — ask whether notice was waived or a term is already agreed in principle before you treat this as a casual close." — citation(s) not in evidence: contracts:O-0003; no citation
-- Removed from *Usage and support*: "Support is not a lever for the client: {{support.tickets_recent}} ticket in the last 90 days ({{support.tickets_change_pct}} vs the prior window), no open tickets, no P1s in a year, and CSAT {{support.csat_avg_12m}} across {{support.csat_n_12m}} responses." — number(s) not from a fact: 90
-- Removed from *What they told us*: "The +10% claim checks out against the CRM renewal opportunity ({{contract.renewal_opp.vs_current_arr_pct}}), but the next step 'awaiting board approval' is still outstanding." — number(s) not from a fact: +10%
-- ⚠ Flagged in *Headline* (not removed): Support is not 'quiet' as claimed: the evidence shows a recent ticket was an integration issue (s8 references one recent ticket) and earlier statements cite closed outage tickets, so '0 open tickets / 0 P1s' alone doesn't support 'service is not a risk' framing.
-- ⚠ Flagged in *Usage and support* (not removed): Evidence shows no 'one recent ticket was an integration issue' record; the cited tickets are a STATS_ARCHIVE feed outage and STREAM mobile buffering, neither described as an integration issue.
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

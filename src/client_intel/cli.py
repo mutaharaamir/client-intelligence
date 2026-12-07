@@ -30,7 +30,9 @@ def main(argv: list[str] | None = None) -> int:
         print(str(e), file=sys.stderr)
         return 2
     print(f"✓ {r.summary}")
-    print(f"  briefing: {r.briefing_path}\n  evidence: {r.evidence_path}\n  trace:    {r.trace_path}")
+    print(
+        f"  briefing: {r.briefing_path}\n  evidence: {r.evidence_path}\n  trace:    {r.trace_path}\n  verification: {r.verification_path}"
+    )
     return 0
 
 

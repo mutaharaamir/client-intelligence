@@ -33,7 +33,7 @@ from .loader import load
 from .orchestrator import run
 
 EVAL_DIR = REPO_ROOT / "eval"
-CODE_SECTIONS = {"Account snapshot", "Data gaps & confidence", "Verification notes", "Sources"}
+CODE_SECTIONS = {"Account snapshot", "Data gaps & confidence", "Sources"}
 CITE = re.compile(r"\[([a-z_]+:[^\]]+|rep_context)\]")  # old-style inline citation
 
 
@@ -113,7 +113,6 @@ def check_run(run_dir: Path, case: dict, trigger_sections: list[str]) -> dict:
         "Check before you go",
         "Recommended next steps",
         "Data gaps & confidence",
-        "Verification notes",
         "Sources",
     ]
     missing = [r for r in required if r not in secs]

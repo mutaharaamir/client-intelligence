@@ -10,13 +10,16 @@ uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been
 #   briefing: out/C001_at_risk/briefing.md   evidence: .../evidence.json   trace: .../trace.json
 ```
 
-Eval runs are kept per model under [`eval/runs/`](eval/runs/). The [Haiku run](eval/runs/haiku/) has its
-write-up, results and all 11 sample briefings. **It was produced by Claude Haiku via the Claude Code CLI**, using
-a temporary test provider (since removed) because no API key was available while building. Separately,
-[`out/C001_at_risk/`](out/C001_at_risk/) came from a later run of DeepSeek (`deepseek-chat`) through the
-API adapter. That was the adapter's first live run. See [Evaluation](#evaluation). The sample briefings predate
-numbered citations, so they show the older inline style (`**-22.6%** [calc:usage.STREAM.yoy_pct]`); a new run
-produces `[n]` markers and a Sources table.
+Eval runs are kept per model under [`eval/runs/`](eval/runs/), each with a write-up, results and all 11 sample
+briefings:
+- **[DeepSeek](eval/runs/deepseek/)** (`deepseek-chat` through the `openai` API adapter): the current run, with
+  numbered `[n]` citations and a Sources table.
+- **[Haiku](eval/runs/haiku/)**, via the Claude Code CLI, using a temporary test provider (since removed)
+  because no API key was available while building. These briefings predate numbered citations, so they show
+  the older inline style (`**-22.6%** [calc:usage.STREAM.yoy_pct]`).
+
+[`out/C001_at_risk/`](out/C001_at_risk/) is the adapter's first live run, a single DeepSeek briefing. See
+[Evaluation](#evaluation).
 
 ## How to run it (clean checkout)
 
@@ -47,7 +50,8 @@ Each run writes `out/<client_id>_<trigger>/` containing:
 
 | File | Contents |
 |---|---|
-| `briefing.md` | The briefing |
+| `briefing.md` | The briefing, for the rep |
+| `verification.md` | What the verifier removed (with the reason) and what the semantic check flagged. Kept out of the briefing so the rep reads only what passed; the briefing's header line gives the counts |
 | `evidence.json` | Every fact with its value, display string, label and source rows. Also data issues, claim checks, raw tool outputs, the citation-number map (`sources`), the writer's draft *before* verification, and what the verifier removed or flagged |
 | `trace.json` | Every stage, with start offset, duration, thread, LLM tokens and cost, and stage-specific info |
 
@@ -134,7 +138,7 @@ Deterministic checks, run on every bullet:
 3. Every bullet has a citation, and every citation exists in the evidence.
 4. All required sections are present.
 
-**A failing bullet is removed and listed under "Verification notes"**, with the reason. There is no repair
+**A failing bullet is removed and listed in `verification.md`**, with the reason. There is no repair
 loop. The reasons:
 - **Safe:** nothing unsupported reaches the rep.
 - **Honest:** removals are shown, not hidden.
@@ -144,7 +148,7 @@ The cost is that a removed point is lost from that briefing. The removal rate is
 
 The **semantic check** is one cheap LLM call. It asks whether each statement's wording is supported by the
 facts and records it cites, catching things like "growing" next to a negative number or a fact from the wrong
-product. It **only flags** (⚠ inline, plus a verification note), because an LLM judge can also be wrong.
+product. It **only flags** (⚠ inline, plus an entry in `verification.md`), because an LLM judge can also be wrong.
 
 A deterministic safety net also sits in front of the verifier. If the claim checks found a contradiction
 that the writer didn't raise, code adds a templated "Check before you go" bullet.
@@ -205,7 +209,14 @@ OpenAI-compatible API. Gemini was tried first: the default `gemini-2.5-flash` re
 models returned 503 (high demand). The run was `Halden Bet at_risk` with `deepseek-chat`: preflight passed,
 4 uncached LLM calls, 14 s. 21 statements were checked: 20 passed, 1 was removed and 1 was flagged. This
 confirms the `openai` adapter works end to end. The `anthropic` adapter still hasn't run against a live
-API, and the eval matrix below has not been re-run on DeepSeek.
+API.
+
+**DeepSeek case matrix**: full write-up in [`eval/runs/deepseek/`](eval/runs/deepseek/). Run 1 passed 10/11,
+but the verifier removed 25 bullets, 12 of them because the writer typed "last 90 days". One line in the writer
+prompt (use `{{support.window_days}}`) fixed that: run 2 passes **11/11**, with 18 removals and 18 flags, and
+still no unsupported number in any briefing. R4's note/data contradiction was caught in run 1 but missed in
+run 2, because the extractor didn't read "record season" as a direction. That is run-to-run variance in an LLM
+step, and it's documented in the write-up.
 
 **Case matrix (11 runs)**: full write-up in [`eval/runs/haiku/`](eval/runs/haiku/), raw output in
 [`eval/runs/haiku/results.md`](eval/runs/haiku/results.md). There were three rounds, with fixes in between. The final run:
@@ -254,8 +265,8 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
 - **Thresholds are judgement calls** (±5% flat band, 90-day support window, 3-month usage window). They are
   global and in config, not tuned per segment.
 - **Prices in `providers.yaml` are approximate**, so the cost figures in traces are estimates.
-- **The eval results come from Haiku via the Claude Code CLI**, not the raw API. The `openai` adapter has
-  run live once (one DeepSeek briefing). The `anthropic` adapter hasn't, and the 100-run sweep used the fake
+- **Real-model evals cover two models.** Haiku ran via the Claude Code CLI, and DeepSeek through the
+  `openai` adapter. The `anthropic` adapter hasn't run against a live API, and the 100-run sweep used the fake
   model.
 - **Cross-product comparisons aren't grounded.** "Largest line" or "fastest growing" can be stated while only
   one product's fact is cited. The semantic check flags these. A fix would be ranking facts computed by code

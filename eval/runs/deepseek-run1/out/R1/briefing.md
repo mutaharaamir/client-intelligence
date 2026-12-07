@@ -1,5 +1,5 @@
 # Halden Bet — at risk briefing
-*As of 2026-11-01 · client C001 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 24 statements checked, 23 passed, 1 removed, 0 flagged*
+*As of 2026-11-01 · client C001 · generated with openai (deepseek-chat) via https://api.deepseek.com · verification: 24 statements checked, 23 passed, 1 removed, 0 flagged (details in verification.md)*
 
 > **Rep's question:** Is this account at risk, why, and what should I do?  
 > **Rep's context:** Usage feels down and they have been complaining. How worried should I be?
@@ -63,10 +63,6 @@
 | Relationship (notes) | High | no issues found |
 
 - **info** · history truncated: customer since 2021-02-01 but earliest contract on file starts 2023-02-01; earlier contract history not available [4][33]
-
-## Verification notes
-24 statements checked, 23 passed, 1 removed, 0 flagged.
-- Removed from *Headline*: "Risk level: HIGH. Live usage is down sharply year on year in both live products, support has deteriorated badly with P1 latency tickets and CSAT near the bottom of the scale, and the renewal proposal cuts ARR by more than a quarter." — no citation
 
 ## Sources
 *`calc:` sources are values computed by a tool; their input rows are listed here and in full in evidence.json → facts. Other sources are rows in the starter data.*

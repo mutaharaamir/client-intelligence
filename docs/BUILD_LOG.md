@@ -116,3 +116,10 @@ note-citation removals gone.
   The other removals moved around between runs (uncited sentences 11 → 8; a few typed numbers such as "12"
   months, "€200,000", "+10%"), which is run-to-run variance rather than the fix. "12 months" is the same
   pattern as "90 days", with no placeholder to point to yet.
+
+## Verification notes moved out of the briefing
+- The "Verification notes" section listed removed statements, with their text, at the bottom of a rep-facing
+  briefing. It now goes to `verification.md` next to `briefing.md`; the briefing keeps the counts in its header
+  line and the ⚠ marks on flagged statements. Eval no longer requires the section.
+- The committed sample briefings were split with a one-off script (section moved verbatim), not re-generated,
+  so their LLM output is unchanged.
