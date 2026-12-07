@@ -11,7 +11,7 @@ Checks per run
   sections    all required headings present
   must_cite   per-case: the writer surfaced the key signals (citations checked, see cases.yaml)
   headline    per-case: headline contains an expected verdict word
-  gaps        per-case: the data gaps section discloses the planted data problem
+  gaps        per-case: the data gaps section (in verification.md) discloses the planted data problem
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ from .loader import load
 from .orchestrator import run
 
 EVAL_DIR = REPO_ROOT / "eval"
-CODE_SECTIONS = {"Account snapshot", "Data gaps & confidence", "Sources"}
+CODE_SECTIONS = {"Account snapshot", "Sources"}
 CITE = re.compile(r"\[([a-z_]+:[^\]]+|rep_context)\]")  # old-style inline citation
 
 
@@ -112,7 +112,6 @@ def check_run(run_dir: Path, case: dict, trigger_sections: list[str]) -> dict:
         *trigger_sections,
         "Check before you go",
         "Recommended next steps",
-        "Data gaps & confidence",
         "Sources",
     ]
     missing = [r for r in required if r not in secs]
@@ -130,7 +129,9 @@ def check_run(run_dir: Path, case: dict, trigger_sections: list[str]) -> dict:
             "detail": [] if ok else [f"headline lacks any of {case['headline_any']}"],
         }
     if case.get("gaps_contains"):
-        g = secs.get("Data gaps & confidence", "").lower()
+        vpath = run_dir / "verification.md"
+        vsecs = split_sections(vpath.read_text()) if vpath.exists() else {}
+        g = (vsecs.get("Data gaps & confidence") or secs.get("Data gaps & confidence", "")).lower()
         miss = [s for s in case["gaps_contains"] if s.lower() not in g]
         checks["gaps"] = {"pass": not miss, "detail": miss}
     return checks

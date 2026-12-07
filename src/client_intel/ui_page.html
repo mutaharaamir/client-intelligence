@@ -185,7 +185,7 @@ function showResult(r) {
   $("#main").innerHTML = `
     <div class="tabs">
       <button class="on" data-p="b">Briefing</button>
-      <button data-p="v">What was checked</button>
+      <button data-p="v">Checks &amp; data gaps</button>
     </div>
     <div class="tabpane doc" id="p-b">${r.briefing_html}</div>
     <div class="tabpane doc" id="p-v" hidden>${r.verification_html}</div>`;

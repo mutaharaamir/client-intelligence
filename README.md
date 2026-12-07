@@ -47,7 +47,7 @@ uv run brief-ui              # or: a local web page at http://127.0.0.1:8765
   optional context. Reps can also paste meeting notes: they are added for that briefing only, as
   `note:PASTED-n`, and go through the same extractor, claim checks and citations as stored notes
   (`loader.with_extra_notes`, which copies the cached data and never changes it). The briefing appears below the form, with hoverable `[n]` citations and a second tab
-  showing what the checks removed or flagged. An ambiguous name shows the candidate clients to pick from. It
+  ("Checks & data gaps") showing `verification.md`. An ambiguous name shows the candidate clients to pick from. It
   calls the same `orchestrator.run()` as the CLI and writes the same files to `out/`. Python's built-in HTTP
   server, bound to 127.0.0.1, no new dependencies. Works offline with `LLM_PROVIDER=fake`.
 - Other commands:
@@ -61,7 +61,7 @@ Each run writes `out/<client_id>_<trigger>/` containing:
 | File | Contents |
 |---|---|
 | `briefing.md` | The briefing, for the rep |
-| `verification.md` | What the verifier removed (with the reason) and what the semantic check flagged. Kept out of the briefing so the rep reads only what passed; the briefing's header line gives the counts |
+| `verification.md` | The ancillary detail, kept out of the briefing so the rep reads only what matters: what the verifier removed (with the reason), what the semantic check flagged, and the **Data gaps & confidence** section. The briefing's header line gives the verification counts and the overall data confidence |
 | `evidence.json` | Every fact with its value, display string, label and source rows. Also data issues, claim checks, raw tool outputs, the citation-number map (`sources`), the writer's draft *before* verification, and what the verifier removed or flagged |
 | `trace.json` | Every stage, with start offset, duration, thread, LLM tokens and cost, and stage-specific info |
 
@@ -97,7 +97,7 @@ cheap, easy to trace, and easy to test, and the brief values "as simple as works
 | Claim checks | Code compares each claim with the facts: usage direction vs year on year (±5% counts as flat), a stated renewal % vs the CRM opportunity vs ARR, complaints vs the ticket trend. Contradictions become "Check before you go" items | no |
 | Writer | Writes structured JSON sections. **It never types a number:** it refers to `{{usage.ODDS_LIVE.yoy_pct}}` and code substitutes the value and citation. Non-numeric claims cite rows (`[note:N-003]`, `[ticket:T-0284]`) | **yes** |
 | Verifier | A deterministic gate, then an advisory semantic check (below) | gate: no; check: **yes** |
-| Render | Values, citations, account snapshot table, confidence levels, data gaps section. All code | no |
+| Render | Values, citations, account snapshot table, Sources table; `verification.md` with the checks and the data gaps & confidence section. All code | no |
 
 **Where the model is used and why.** The model is used only where language is the job:
 - reading notes
@@ -203,9 +203,9 @@ Tools add their own issues, for example:
 - sparse CSAT
 - truncated contract history
 
-The **Data gaps & confidence** section lists every issue with its source rows. It also shows a per-area
-confidence level (High / Medium / Low / Unknown) **computed in code** from the issues that affect that area,
-plus an overall level.
+The **Data gaps & confidence** section (in `verification.md`, next to the checks; the briefing's header line
+shows the overall level) lists every issue with its source rows. It also shows a per-area confidence level
+(High / Medium / Low / Unknown) **computed in code** from the issues that affect that area, plus an overall level.
 
 What the profiling found in the starter data:
 - duplicate usage, contract and ticket rows
@@ -228,7 +228,7 @@ Tests assert each of these.
 | **citations** | Every bullet in the written sections has a citation marker, every marker resolves through the Sources table, and every citation it resolves to exists in the evidence |
 | **sections** | All required headings are present |
 | **must_cite** | Per case, in the eval file only: did the writer surface the key signals? Checked via citations, e.g. R3 must cite both `usage.STREAM.yoy_pct` and the note that contradicts it |
-| **headline / gaps** | Per case: headline verdict word; data gaps section discloses the planted problem |
+| **headline / gaps** | Per case: headline verdict word; the data gaps section in `verification.md` discloses the planted problem |
 
 ### Results: Claude Haiku via the Claude Code CLI
 

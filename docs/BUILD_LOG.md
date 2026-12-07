@@ -172,3 +172,11 @@ note-citation removals gone.
   future date being refused, and a pasted note's usage claim coming out "contradicted" and listed under Sources.
 - Rep-focused design: removed the run trace and token/cost bar (not useful to a rep), colour per trigger, the
   headline / "Check before you go" / next steps shown as coloured boxes.
+
+## Data gaps & confidence moved to verification.md
+- Like the verification notes, the data gaps & confidence section is ancillary to a rep, so it moved out of
+  `briefing.md` into `verification.md` (after the checks). It cites source rows by ID there, since that file has
+  no Sources table. The briefing's header line keeps the overall level ("data confidence: Low").
+- `brief-eval`: the section is no longer required in the briefing; the per-case `gaps` check reads it from
+  `verification.md` (re-checked offline on the three gaps cases: all pass). The web page's second tab is now
+  "Checks & data gaps". Saved runs under `eval/runs/` are left as they were generated.

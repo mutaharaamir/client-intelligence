@@ -1,7 +1,7 @@
 """data_quality: cleaning-log entries for this client plus whole-history consistency checks.
 
 Other tools also raise issues about what they compute (missing months, short history, no contract in force,
-sparse CSAT...). The briefing's "Data gaps & confidence" section is built from the union of all of them.
+sparse CSAT...). The "Data gaps & confidence" section of verification.md is built from the union of all of them.
 """
 
 from __future__ import annotations

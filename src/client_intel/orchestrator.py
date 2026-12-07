@@ -215,7 +215,7 @@ def run(
             },
         }
         (out / "briefing.md").write_text(md)
-        (out / "verification.md").write_text(render_verification(cname, cid, trigger, report))
+        (out / "verification.md").write_text(render_verification(cname, cid, trigger, report, results, facts))
         (out / "evidence.json").write_text(json.dumps(evidence, indent=2, default=str, ensure_ascii=False))
     (out / "trace.json").write_text(json.dumps(tr.to_dict(), indent=2, default=str))
 

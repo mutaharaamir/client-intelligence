@@ -18,7 +18,7 @@ every figure and claim is cited, plus `evidence.json` and `trace.json`.
 7. **`pending_signature` contracts are not in force.** Don't count their ARR as current.
 8. **Every tool output carries its source row IDs.** Every fact in the fact table must have `source_rows`
    or a `calc_id` whose inputs are row IDs.
-9. When data is missing/sparse/inconsistent, surface it (data_quality / gaps section) — never paper over it.
+9. When data is missing/sparse/inconsistent, surface it (data_quality / the gaps section in verification.md) — never paper over it.
 
 ## Architecture map
 ```
@@ -33,7 +33,7 @@ cli.py ─► orchestrator.run()            fixed DAG, every stage wrapped by @t
   8 comparator       comparator.py (deterministic: claims vs facts -> "Check before you go")
   9 writer           writer.py (LLM: JSON sections with {{fact_id}} + [table:ID] citations)
  10 verifier         verifier.py (deterministic remove+flag; semantic LLM check = flag only)
- 11 render           render.py (substitute values, snapshot table, confidence) -> out/<run>/
+ 11 render           render.py (substitute values, snapshot table; verification.md = checks + data gaps & confidence) -> out/<run>/
 ```
 - Data: `loader.py` is the only module that reads files; it returns cleaned frames + a `cleaning_log`.
 - Tools: `tools/registry.py`. Add a tool = write fn returning `ToolResult`, `@register`, list it in triggers.yaml.

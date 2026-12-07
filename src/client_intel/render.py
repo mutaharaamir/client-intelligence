@@ -1,6 +1,7 @@
-"""Rendering: placeholders -> values + citations, code-built sections (snapshot, gaps & confidence,
-sources), confidence levels computed from data issues, and the separate verification report
-(verification.md), which lists what the verifier removed or flagged so the briefing itself stays rep-facing.
+"""Rendering: placeholders -> values + citations, code-built sections (snapshot, sources), confidence levels
+computed from data issues, and the separate verification report (verification.md). That report holds the
+ancillary detail, so the briefing itself stays rep-facing: what the verifier removed or flagged, and the
+data gaps & confidence section.
 
 Citations in the briefing are numbered markers ([1], [2], ...) assigned in order of first appearance; the same
 source always gets the same number. The Sources section at the end maps each number to its citation
@@ -298,12 +299,22 @@ def snapshot(facts: FactTable, cit: Citations) -> str:
     return "| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
 
 
-def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict, cit: Citations) -> str:
+def overall_confidence(conf: dict) -> str:
+    """Lowest area level, ignoring Unknown (notes-only areas)."""
+    return min(
+        (lvl for lvl, _ in conf.values() if lvl != "Unknown"), key=lambda x: RANK[x], default="Unknown"
+    )
+
+
+def _code_ids(ids: Iterable[str]) -> str:
+    return " ".join(f"`{i}`" for i in dict.fromkeys(ids))
+
+
+def gaps_section(facts: FactTable, conf: dict, marks: Callable[[Iterable[str]], str] = _code_ids) -> str:
+    """Data gaps & confidence: per-area levels and every data issue with its source rows."""
     lines = []
     if conf:
-        overall = min(
-            (lvl for lvl, _ in conf.values() if lvl != "Unknown"), key=lambda x: RANK[x], default="Unknown"
-        )
+        overall = overall_confidence(conf)
         lines.append(
             f"**Overall confidence: {overall}** (lowest of the areas below; notes-only areas excluded)\n"
         )
@@ -315,7 +326,7 @@ def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict, c
         facts.issues, key=lambda i: {"high": 0, "warn": 1, "info": 2}[i.severity]
     )
     for i in issues:
-        rows = cit.marks(i.row_ids[:4])
+        rows = marks(i.row_ids[:4])
         more = f" (+{len(i.row_ids) - 4} more)" if len(i.row_ids) > 4 else ""
         lines.append(f"- **{i.severity}** · {i.kind.replace('_', ' ')}: {i.detail} {rows}{more}")
     for tool, err in facts.tool_errors.items():
@@ -325,12 +336,21 @@ def gaps_section(results: dict[str, ToolResult], facts: FactTable, conf: dict, c
     return "\n".join(lines)
 
 
-def render_verification(client_name: str, client_id: str, trigger: str, rep: VerificationReport) -> str:
-    """verification.md: what the verifier removed or flagged, kept out of the rep-facing briefing."""
+def render_verification(
+    client_name: str,
+    client_id: str,
+    trigger: str,
+    rep: VerificationReport,
+    results: dict[str, ToolResult] | None = None,
+    facts: FactTable | None = None,
+) -> str:
+    """verification.md: the ancillary detail kept out of the rep-facing briefing. What the verifier removed or
+    flagged, then (when facts are given) the data gaps & confidence section, citing source rows by ID."""
     lines = [
         f"# Verification report: {client_name} — {trigger.replace('_', ' ')}",
         f"*As of {AS_OF.isoformat()} · client {client_id} · companion to briefing.md*",
         "",
+        "## Checks on the briefing",
         "Removed statements never reach the briefing. Flagged statements stay in it, marked ⚠.",
         "",
         f"{rep.summary()}.",
@@ -344,6 +364,8 @@ def render_verification(client_name: str, client_id: str, trigger: str, rep: Ver
         lines.append(f"- ⚠ Flagged in *{f['where']}* (not removed): {f['problem']}")
     if not (rep.removed or rep.missing_sections or rep.flags):
         lines.append("- All statements passed.")
+    if facts is not None:
+        lines += ["", "## Data gaps & confidence", gaps_section(facts, confidence(results or {}, facts))]
     return "\n".join(lines) + "\n"
 
 
@@ -368,7 +390,7 @@ def render_markdown(
     conf = confidence(results, facts)
     out = [
         f"# {client_name} — {trigger.replace('_', ' ')} briefing",
-        f"*As of {AS_OF.isoformat()} · client {client_id} · generated with {model_label} · verification: {rep.summary()} (details in verification.md)*",
+        f"*As of {AS_OF.isoformat()} · client {client_id} · generated with {model_label} · verification: {rep.summary()} · data confidence: {overall_confidence(conf)} (details in verification.md)*",
         "",
         f"> **Rep's question:** {question}"
         + (f"  \n> **Rep's context:** {rep_context}" if rep_context else ""),
@@ -398,7 +420,6 @@ def render_markdown(
         *[render_bullet(b, facts, cit, flags.get(b.text)) for b in draft.next_steps],
         "",
     ]
-    out += ["## Data gaps & confidence", gaps_section(results, facts, conf, cit), ""]
     if draft.appendix:
         out += [
             "## Appendix: also worth a look",
