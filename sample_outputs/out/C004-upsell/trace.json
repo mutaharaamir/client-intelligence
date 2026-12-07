@@ -1,0 +1,324 @@
+{
+  "totals": {
+    "seconds": 11.63,
+    "llm_calls": 3,
+    "llm_calls_cached": 0,
+    "input_tokens": 15030,
+    "output_tokens": 2442,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.382,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.382,
+      "duration_s": 0.006,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Quillon Esports",
+        "status": "resolved",
+        "client_id": "C004",
+        "client_name": "Quillon Esports",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.388,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "upsell",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.389,
+      "duration_s": 0.064,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "whitespace",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.389,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.39,
+      "duration_s": 0.006,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.397,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 17,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.404,
+      "duration_s": 0.042,
+      "thread": "ThreadPoolExecutor-8_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 14,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:whitespace",
+      "start_s": 0.404,
+      "duration_s": 0.039,
+      "thread": "ThreadPoolExecutor-8_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 49,
+        "rows_used": 7,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.447,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-8_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.447,
+      "duration_s": 0.004,
+      "thread": "ThreadPoolExecutor-8_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 18,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.452,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-8_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.452,
+      "duration_s": 0.0,
+      "thread": "ThreadPoolExecutor-8_1",
+      "llm_calls": [],
+      "info": {
+        "claims": 0,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 0.453,
+      "duration_s": 2.848,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4319,
+          "output_tokens": 474,
+          "cached": false,
+          "seconds": 2.85,
+          "cost_usd": null,
+          "reply": "{\"focus\": \"This is a brand-new account (signed two months ago) with no usage headroom pressure, no support or relationship signals, and no notes \u2014 so the writer should frame expansion purely on segment peer evidence for STATS_ARCHIVE and WIDGETS, and be explicit that LIVE_DATA volume growth cannot yet be evidenced.\", \"lead_findings\": [\"best-evidenced expansion products are the segment-fit ones every Fantasy & Gaming peer already holds, ranked WIDGETS ahead of STATS_ARCHIVE (whitespace.WIDGETS.score, whitespace.WIDGETS.segment_fit, whitespace.WIDGETS.peer_share_pct, whitespace.STATS_ARCHIVE.score, whitespace.STATS_ARCHIVE.segment_fit)\", \"all other products are absent from the segment's peer set with zero demand tickets, so pitch nothing beyond those two (whitespace.ODDS_PRE.segment_fit, whitespace.ODDS_LIVE.segment_fit, whitespace.STREAM.segment_fit, whitespace.FAN_INSIGHTS.segment_fit, whitespace.INTEGRITY.segment_fit, whitespace.*.demand_tickets)\", \"no overage revenue to mine: LIVE_DATA has never exceeded included volume and latest usage sits far below the monthly allowance (usage.LIVE_DATA.months_over_included_12m, usage.LIVE_DATA.est_overage_eur_12m, usage.LIVE_DATA.latest_units, contract.line.LIVE_DATA.included_units_monthly)\", \"no blockers in support or open pipeline, but also no proof of value yet \u2014 zero tickets, zero CSAT responses and zero notes, and the only logged opportunity already closed as won (support.open_count, support.p1_12m, support.csat_n_12m, opp.open_count, opp.O-0004.expected_close_date)\", \"expansion timing: contract runs nearly a year with auto-renew and a distant notice deadline, and only one product is on paper \u2014 new-product upsell is the realistic path rather than renegotiation (contract.end_date, contract.notice_deadline, contract.products_held_count)\"], \"rep_claims\": [], \"extra_tools\": []}"
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "This is a brand-new account (signed two months ago) with no usage headroom pressure, no support or relationship signals, and no notes \u2014 so the writer should frame expansion purely on segment peer evidence for STATS_ARCHIVE and WIDGETS, and be explicit that LIVE_DATA volume growth cannot yet be evidenced.",
+          "lead_findings": [
+            "best-evidenced expansion products are the segment-fit ones every Fantasy & Gaming peer already holds, ranked WIDGETS ahead of STATS_ARCHIVE (whitespace.WIDGETS.score, whitespace.WIDGETS.segment_fit, whitespace.WIDGETS.peer_share_pct, whitespace.STATS_ARCHIVE.score, whitespace.STATS_ARCHIVE.segment_fit)",
+            "all other products are absent from the segment's peer set with zero demand tickets, so pitch nothing beyond those two (whitespace.ODDS_PRE.segment_fit, whitespace.ODDS_LIVE.segment_fit, whitespace.STREAM.segment_fit, whitespace.FAN_INSIGHTS.segment_fit, whitespace.INTEGRITY.segment_fit, whitespace.*.demand_tickets)",
+            "no overage revenue to mine: LIVE_DATA has never exceeded included volume and latest usage sits far below the monthly allowance (usage.LIVE_DATA.months_over_included_12m, usage.LIVE_DATA.est_overage_eur_12m, usage.LIVE_DATA.latest_units, contract.line.LIVE_DATA.included_units_monthly)",
+            "no blockers in support or open pipeline, but also no proof of value yet \u2014 zero tickets, zero CSAT responses and zero notes, and the only logged opportunity already closed as won (support.open_count, support.p1_12m, support.csat_n_12m, opp.open_count, opp.O-0004.expected_close_date)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 3.301,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 110,
+        "issues": 2,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 3.301,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 3.301,
+      "duration_s": 7.35,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6821,
+          "output_tokens": 1870,
+          "cached": false,
+          "seconds": 7.35,
+          "cost_usd": null,
+          "reply": "{\"headline\": [{\"text\": \"Growth case rests on segment peers only: sell WIDGETS first, then STATS_ARCHIVE \u2014 every other Fantasy & Gaming client holds both, and no other product has a peer or demand signal.\", \"cites\": [\"product:WIDGETS\", \"product:STATS_ARCHIVE\"]}, {\"text\": \"No volume expansion to sell into: LIVE_DATA has never gone over included volume and the latest month sits well under the monthly allowance, with no overage revenue.\", \"cites\": [\"{{usage.LIVE_DATA.months_over_included_12m}}\", \"{{usage.LIVE_DATA.est_overage_eur_12m}}\", \"{{usage.LIVE_DATA.latest_units}}\", \"{{contract.line.LIVE_DATA.included_units_monthly}}\"]}, {\"text\": \"Nothing blocks an approach \u2014 no open tickets, no P1s, no open opportunities \u2014 but there is also no proof of value yet: zero tickets, zero CSAT responses, no notes.\", \"cites\": [\"{{support.open_count}}\", \"{{support.p1_12m}}\", \"{{support.csat_n_12m}}\", \"{{opp.open_count}}\", \"{{notes.count}}\"]}], \"sections\": [{\"title\": \"Growth signals in usage\", \"bullets\": [{\"text\": \"No overage to mine: LIVE_DATA has stayed within included volume for every month on record, and estimated overage revenue is zero.\", \"cites\": [\"{{usage.LIVE_DATA.months_over_included_12m}}\", \"{{usage.LIVE_DATA.est_overage_eur_12m}}\"]}, {\"text\": \"Latest-month usage is far below the included allowance, so there is no case for a higher volume tier or larger allowance now.\", \"cites\": [\"{{usage.LIVE_DATA.latest_units}}\", \"{{contract.line.LIVE_DATA.included_units_monthly}}\"]}, {\"text\": \"Year-on-year and prior-window trends are not computable \u2014 the account has only a couple of months of usage data \u2014 so do not present any usage growth story to the client.\", \"cites\": [\"{{usage.LIVE_DATA.months_of_data}}\", \"{{usage.LIVE_DATA.yoy_pct}}\", \"{{usage.LIVE_DATA.vs_prev_pct}}\"]}, {\"text\": \"The current contract is single-product: LIVE_DATA only, at {{contract.arr_eur}} ARR, running to {{contract.end_date}}.\", \"cites\": [\"{{contract.products_held_count}}\", \"{{contract.arr_eur}}\", \"{{contract.end_date}}\"]}]}, {\"title\": \"New products (white space)\", \"bullets\": [{\"text\": \"Lead with WIDGETS: it has the strongest evidence \u2014 segment fit, held by every other Fantasy & Gaming peer, and it is often bought alongside the LIVE_DATA they already hold. Indicative entry price {{whitespace.WIDGETS.list_price_from_eur}}.\", \"cites\": [\"{{whitespace.WIDGETS.score}}\", \"{{whitespace.WIDGETS.segment_fit}}\", \"{{whitespace.WIDGETS.peer_share_pct}}\", \"{{whitespace.WIDGETS.list_price_from_eur}}\", \"product:WIDGETS\"]}, {\"text\": \"Second pitch STATS_ARCHIVE: same segment fit and full peer adoption, cheaper entry at {{whitespace.STATS_ARCHIVE.list_price_from_eur}}, but no related-product hook into LIVE_DATA.\", \"cites\": [\"{{whitespace.STATS_ARCHIVE.score}}\", \"{{whitespace.STATS_ARCHIVE.segment_fit}}\", \"{{whitespace.STATS_ARCHIVE.peer_share_pct}}\", \"{{whitespace.STATS_ARCHIVE.list_price_from_eur}}\", \"product:STATS_ARCHIVE\"]}, {\"text\": \"Best sequencing is WIDGETS first and STATS_ARCHIVE as the follow-on \u2014 pitching both at once stacks roughly {{whitespace.WIDGETS.list_price_from_eur}} plus {{whitespace.STATS_ARCHIVE.list_price_from_eur}} of new list value onto a client signed only recently.\", \"cites\": [\"{{whitespace.WIDGETS.list_price_from_eur}}\", \"{{whitespace.STATS_ARCHIVE.list_price_from_eur}}\", \"{{profile.customer_since}}\"]}, {\"text\": \"Pitch nothing else: ODDS_LIVE, ODDS_PRE, STREAM, FAN_INSIGHTS and INTEGRITY are not typically sold to this segment, no peer holds them, and there are no demand tickets. For ODDS_LIVE the LIVE_DATA prerequisite is met, but that is the only positive signal.\", \"cites\": [\"{{whitespace.ODDS_LIVE.segment_fit}}\", \"{{whitespace.ODDS_LIVE.peer_share_pct}}\", \"{{whitespace.ODDS_PRE.segment_fit}}\", \"{{whitespace.STREAM.segment_fit}}\", \"{{whitespace.FAN_INSIGHTS.segment_fit}}\", \"{{whitespace.INTEGRITY.segment_fit}}\", \"{{whitespace.ODDS_LIVE.demand_tickets}}\"]}, {\"text\": \"No prerequisite gaps for either lead product and no lost opportunities in the last year to overcome.\", \"cites\": [\"product:WIDGETS\", \"product:STATS_ARCHIVE\", \"opp:O-0004\"]}]}, {\"title\": \"Pipeline & blockers\", \"bullets\": [{\"text\": \"Nothing in the pipeline: no open opportunities, so any expansion has to be created from scratch. The only logged deal, O-0004, is the LIVE_DATA new business already closed won.\", \"cites\": [\"{{opp.open_count}}\", \"opp:O-0004\"]}, {\"text\": \"No support blockers: no open tickets, no P1 or P2 tickets in the last year, and no tickets about products not held.\", \"cites\": [\"{{support.open_count}}\", \"{{support.p1_12m}}\", \"{{support.p2_12m}}\", \"{{support.tickets_all_time}}\"]}, {\"text\": \"The real blocker is unproven value, not friction: the client has raised no tickets, returned no CSAT responses and there are no meeting notes, so there is no documented win to build the expansion story on.\", \"cites\": [\"{{support.tickets_12m}}\", \"{{support.csat_n_12m}}\", \"{{notes.count}}\"]}, {\"text\": \"Contract timing is relaxed: notice deadline is {{contract.notice_deadline}}, so there is room to run a usage-and-value conversation before any renewal pressure.\", \"cites\": [\"{{contract.notice_deadline}}\", \"{{contract.days_to_notice_deadline}}\"]}]}], \"check_before_you_go\": [], \"next_steps\": [{\"text\": \"Before pitching anything, agree a short value review with the client to establish what LIVE_DATA is delivering \u2014 there are no tickets, CSAT scores or notes to fall back on.\", \"cites\": [\"{{support.tickets_12m}}\", \"{{support.csat_n_12m}}\", \"{{notes.count}}\"]}, {\"text\": \"Build the WIDGETS pitch around the peer argument: both other Fantasy & Gaming clients hold it and it pairs with LIVE_DATA they already run.\", \"cites\": [\"{{whitespace.WIDGETS.peer_count}}\", \"{{whitespace.WIDGETS.peer_share_pct}}\", \"product:WIDGETS\"]}, {\"text\": \"Hold STATS_ARCHIVE as the second conversation at roughly {{whitespace.STATS_ARCHIVE.list_price_from_eur}} entry, and do not lead with it \u2014 it has no hook into the current contract.\", \"cites\": [\"{{whitespace.STATS_ARCHIVE.list_price_from_eur}}\", \"product:STATS_ARCHIVE\"]}, {\"text\": \"Drop any volume or tier upsell from the deck: usage is under the included allowance and overage revenue is zero.\", \"cites\": [\"{{usage.LIVE_DATA.latest_units}}\", \"{{contract.line.LIVE_DATA.included_units_monthly}}\", \"{{usage.LIVE_DATA.est_overage_eur_12m}}\"]}, {\"text\": \"Log any expansion interest as a new opportunity \u2014 nothing is currently open, so there is no pipeline to convert.\", \"cites\": [\"{{opp.open_count}}\"]}], \"appendix\": []}"
+        }
+      ],
+      "info": {
+        "malformed_items_dropped": []
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 10.652,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "21 statements checked, 21 passed, 0 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 10.653,
+      "duration_s": 0.966,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 3890,
+          "output_tokens": 98,
+          "cached": false,
+          "seconds": 0.96,
+          "cost_usd": null,
+          "reply": "{\"flags\": [{\"id\": \"s11\", \"problem\": \"The cited evidence only supports peer/demand facts for ODDS_LIVE, and nothing shows ODDS_LIVE's LIVE_DATA prerequisite is met or that 'that is the only positive signal'.\"}, {\"id\": \"s12\", \"problem\": \"'No lost opportunities' isn't supported \u2014 the only cited deal O-0004 is Closed Won, and no lost-opportunity evidence is provided.\"}]}"
+        }
+      ],
+      "info": {
+        "flags": 2
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 11.619,
+      "duration_s": 0.011,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

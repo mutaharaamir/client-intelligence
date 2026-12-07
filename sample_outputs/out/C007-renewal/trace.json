@@ -1,0 +1,329 @@
+{
+  "totals": {
+    "seconds": 10.57,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 15681,
+    "output_tokens": 2076,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.286,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.286,
+      "duration_s": 0.004,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "C007",
+        "status": "resolved",
+        "client_id": "C007",
+        "client_name": "Varrow Racing Authority",
+        "score": 1.0,
+        "method": "id",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.29,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "renewal",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.29,
+      "duration_s": 0.906,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "opportunities",
+          "support_summary",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.29,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-4_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.291,
+      "duration_s": 0.017,
+      "thread": "ThreadPoolExecutor-4_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.299,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-4_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 14,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.309,
+      "duration_s": 0.029,
+      "thread": "ThreadPoolExecutor-4_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 36,
+        "rows_used": 72,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.31,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-4_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.311,
+      "duration_s": 0.012,
+      "thread": "ThreadPoolExecutor-4_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 10,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.323,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-4_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.338,
+      "duration_s": 0.857,
+      "thread": "ThreadPoolExecutor-4_0",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 838,
+          "output_tokens": 121,
+          "cached": false,
+          "seconds": 0.85,
+          "cost_usd": null,
+          "reply": "{\"claims\": [{\"source\": \"note:N-009\", \"topic\": \"contract\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Renewal terms agreed commercially; their legal team is reviewing the data-rights clause.\"}, {\"source\": \"note:N-009\", \"topic\": \"contract\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"They want service to continue without interruption after 30 September while legal review completes.\"}]}"
+        }
+      ],
+      "info": {
+        "claims": 2,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.196,
+      "duration_s": 2.79,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 3754,
+          "output_tokens": 504,
+          "cached": false,
+          "seconds": 2.79,
+          "cost_usd": null,
+          "reply": "{\"focus\": \"The customer is already 32 days past contract end and 31 days past the pending contract's start date with no signed contract in force, so the writer should lead with the urgent need to get the \u20ac200k (+5.8%) renewal signed and explain whether usage supports the uplift.\", \"lead_findings\": [\"no signed contract is in force today: the last contract (K-0011) ended 2026-09-30, 32 days ago, leaving usage recorded without a covering contract line (contract.in_force, contract.last_contract_end_date, contract.days_since_last_contract_end, contract.pending.days_past_start, dq.issue_count / usage_without_contract)\", \"a \u20ac200,000 renewal (+5.8%, +\u20ac11k) sits unsigned in Negotiation, with its start date 31 days past and the open opportunity O-0005 32 days past its expected close date \u2014 this is the action item to close (contract.pending.arr_eur, contract.pending.arr_change_pct, contract.renewal_opp.amount_eur, contract.renewal_opp.vs_current_arr_eur, opp.O-0005.days_past_expected_close)\", \"usage is mixed, not uniformly growing: LIVE_DATA is up sharply (+16.9% YoY) while INTEGRITY is down (-6.0% YoY) and STATS_ARCHIVE is broadly flat (+3.4%), so the writer should weigh which lines justify the uplift versus under-used lines that are downsell risk (usage.LIVE_DATA.yoy_pct, usage.INTEGRITY.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, usage.INTEGRITY.est_overage_eur_12m, usage.LIVE_DATA.est_overage_eur_12m)\", \"support is calm (0 open tickets, no P1/P2, CSAT 4.33 over 12 months but only 3 responses) and the latest meeting note is 52 days old, so renewal risk is contractual/timing, not service quality, and relationship context is thin (support.open_count, support.p1_12m, support.csat_avg_12m, support.csat_n_12m, notes.latest_age_days)\"], \"rep_claims\": [], \"extra_tools\": []}"
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "The customer is already 32 days past contract end and 31 days past the pending contract's start date with no signed contract in force, so the writer should lead with the urgent need to get the \u20ac200k (+5.8%) renewal signed and explain whether usage supports the uplift.",
+          "lead_findings": [
+            "no signed contract is in force today: the last contract (K-0011) ended 2026-09-30, 32 days ago, leaving usage recorded without a covering contract line (contract.in_force, contract.last_contract_end_date, contract.days_since_last_contract_end, contract.pending.days_past_start, dq.issue_count / usage_without_contract)",
+            "a \u20ac200,000 renewal (+5.8%, +\u20ac11k) sits unsigned in Negotiation, with its start date 31 days past and the open opportunity O-0005 32 days past its expected close date \u2014 this is the action item to close (contract.pending.arr_eur, contract.pending.arr_change_pct, contract.renewal_opp.amount_eur, contract.renewal_opp.vs_current_arr_eur, opp.O-0005.days_past_expected_close)",
+            "usage is mixed, not uniformly growing: LIVE_DATA is up sharply (+16.9% YoY) while INTEGRITY is down (-6.0% YoY) and STATS_ARCHIVE is broadly flat (+3.4%), so the writer should weigh which lines justify the uplift versus under-used lines that are downsell risk (usage.LIVE_DATA.yoy_pct, usage.INTEGRITY.yoy_pct, usage.STATS_ARCHIVE.yoy_pct, usage.INTEGRITY.est_overage_eur_12m, usage.LIVE_DATA.est_overage_eur_12m)",
+            "support is calm (0 open tickets, no P1/P2, CSAT 4.33 over 12 months but only 3 responses) and the latest meeting note is 52 days old, so renewal risk is contractual/timing, not service quality, and relationship context is thin (support.open_count, support.p1_12m, support.csat_avg_12m, support.csat_n_12m, notes.latest_age_days)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 3.986,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 84,
+        "issues": 6,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 3.987,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-009",
+            "quote": "Renewal terms agreed commercially; their legal team is reviewing the data-rights clause.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-009",
+            "quote": "They want service to continue without interruption after 30 September while legal review completes.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 3.987,
+      "duration_s": 5.926,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5987,
+          "output_tokens": 1446,
+          "cached": false,
+          "seconds": 5.92,
+          "cost_usd": null,
+          "reply": "{\"headline\": [{\"text\": \"There is no signed contract in force: the last contract ended {{contract.last_contract_end_date}}, {{contract.days_since_last_contract_end}} ago, and the pending renewal still needs a signature.\", \"cites\": [\"contracts:K-0011\", \"contracts:K-0045\"]}, {\"text\": \"The unsigned renewal is {{contract.pending.arr_eur}}, up {{contract.pending.arr_change_pct}} ({{contract.renewal_opp.vs_current_arr_eur}}) on the last contract, at stage {{contract.renewal_opp.stage}}; get it signed before pushing anything else.\", \"cites\": [\"contracts:K-0045\", \"opp:O-0005\"]}, {\"text\": \"Usage supports the uplift only on LIVE_DATA ({{usage.LIVE_DATA.yoy_pct}}); INTEGRITY is down ({{usage.INTEGRITY.yoy_pct}}) and STATS_ARCHIVE is flat ({{usage.STATS_ARCHIVE.yoy_pct}}), so the price argument rests on the data feed.\", \"cites\": []}], \"sections\": [{\"title\": \"Renewal position\", \"bullets\": [{\"text\": \"The last signed contract (K-0011, {{contract.last_contract_arr_eur}}) expired {{contract.last_contract_end_date}}, {{contract.days_since_last_contract_end}} ago, and there is no signed contract in force ({{contract.in_force}}).\", \"cites\": [\"contracts:K-0011\"]}, {\"text\": \"The pending contract K-0045 ({{contract.pending.arr_eur}}) should have started {{contract.pending.start_date}} and is {{contract.pending.days_past_start}} past its start date unsigned; it does not auto-renew, so nothing rolls over automatically.\", \"cites\": [\"contracts:K-0045\"]}, {\"text\": \"The renewal opportunity O-0005 sits in {{contract.renewal_opp.stage}}, expected close was {{opp.O-0005.expected_close_date}} ({{opp.O-0005.days_past_expected_close}} ago). Its amount matches the pending contract at {{opp.O-0005.amount_eur}}.\", \"cites\": [\"opp:O-0005\"]}, {\"text\": \"Terms were agreed commercially as of the last note; the blocker is their legal team's review of the data-rights clause, not price.\", \"cites\": [\"note:N-009\"]}]}, {\"title\": \"Usage vs contract\", \"bullets\": [{\"text\": \"LIVE_DATA is the growth line: {{usage.LIVE_DATA.yoy_pct}} year on year, with no months above included volume ({{usage.LIVE_DATA.months_over_included_12m}}) and no overage bill ({{usage.LIVE_DATA.est_overage_eur_12m}}).\", \"cites\": []}, {\"text\": \"INTEGRITY is the soft line: {{usage.INTEGRITY.yoy_pct}} year on year, with only {{usage.INTEGRITY.months_over_included_12m}} month above included volume and trivial overage ({{usage.INTEGRITY.est_overage_eur_12m}}) \u2014 this is the downsell risk.\", \"cites\": []}, {\"text\": \"STATS_ARCHIVE is stable at {{usage.STATS_ARCHIVE.yoy_pct}} year on year with no overage ({{usage.STATS_ARCHIVE.est_overage_eur_12m}}); it neither justifies nor blocks an uplift.\", \"cites\": []}, {\"text\": \"Utilisation of included volume is {{usage.LIVE_DATA.utilisation_recent}} for LIVE_DATA, {{usage.INTEGRITY.utilisation_recent}} for INTEGRITY and {{usage.STATS_ARCHIVE.utilisation_recent}} for STATS_ARCHIVE \u2014 there is no signed line covering the recent period, so you cannot argue cap-hitting from data alone.\", \"cites\": []}]}, {\"title\": \"Relationship & support\", \"bullets\": [{\"text\": \"Support is quiet: {{support.tickets_recent}} ticket in the last {{support.window_days}}, {{support.open_count}} open, and no P1 or P2 in the last year ({{support.p1_12m}}, {{support.p2_12m}}).\", \"cites\": []}, {\"text\": \"CSAT averages {{support.csat_avg_12m}} over the last year, but on only {{support.csat_n_12m}} responses \u2014 treat it as indicative, not a trend.\", \"cites\": []}, {\"text\": \"The only relationship note is dated {{notes.latest_date}}, {{notes.latest_age_days}} ago, and confirms the customer wants uninterrupted service past the old end date while legal finishes \u2014 service quality is not the risk.\", \"cites\": [\"note:N-009\"]}]}], \"check_before_you_go\": [], \"next_steps\": [{\"text\": \"Confirm internally what interim arrangement (if any) covers usage since {{contract.last_contract_end_date}} \u2014 the customer asked for continuity and the action in the note is still open.\", \"cites\": [\"note:N-009\", \"contracts:K-0011\"]}, {\"text\": \"Get a date from their legal counsel on the data-rights clause review, then chase the K-0045 signature \u2014 it is {{contract.pending.days_past_start}} past its start date.\", \"cites\": [\"contracts:K-0045\"]}, {\"text\": \"Update or close O-0005: expected close passed {{opp.O-0005.days_past_expected_close}} ago and it is still in {{contract.renewal_opp.stage}}.\", \"cites\": [\"opp:O-0005\"]}, {\"text\": \"Lead the price conversation with LIVE_DATA's {{usage.LIVE_DATA.yoy_pct}} growth to defend the {{contract.pending.arr_change_pct}} increase, and have a response ready for INTEGRITY's {{usage.INTEGRITY.yoy_pct}} decline.\", \"cites\": [\"contracts:K-0045\"]}, {\"text\": \"Book a check-in: the last meeting note is {{notes.latest_age_days}} old, so the relationship view is stale going into signing.\", \"cites\": [\"note:N-009\"]}]}], \"appendix\": [{\"text\": \"Usage is being logged for all three products in the current month with no contract line covering it \u2014 worth flagging to finance/billing so the unsigned period doesn't become a dispute.\", \"cites\": [\"contracts:K-0011\"]}]}"
+        }
+      ],
+      "info": {
+        "malformed_items_dropped": []
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 9.913,
+      "duration_s": 0.001,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "19 statements checked, 19 passed, 0 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 9.915,
+      "duration_s": 0.649,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5102,
+          "output_tokens": 5,
+          "cached": false,
+          "seconds": 0.65,
+          "cost_usd": null,
+          "reply": "{\"flags\": []}"
+        }
+      ],
+      "info": {
+        "flags": 0
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 10.564,
+      "duration_s": 0.008,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

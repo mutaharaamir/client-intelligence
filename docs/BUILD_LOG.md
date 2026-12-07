@@ -188,3 +188,10 @@ note-citation removals gone.
 - Found on a real run: a flag whose own reason ended "not a mismatch on its face — no flag" (the same noise
   as in the DeepSeek eval). `verifier.SELF_CLEARED` now drops such flags into `flags_ignored`; they're listed
   in `verification.md` as ignored, not hidden. Test: `test_flags_show_as_bare_mark_and_self_cleared_flags_are_ignored`.
+
+## Final DeepSeek run → `sample_outputs/`
+- `uv run brief-eval --run final --no-cache` on `deepseek-chat`, then moved to `sample_outputs/` as the final
+  outputs. **11/11 pass every check**; 23 removed (0–7 per case), 25 flagged. No prompt changed since run 4.
+- Most removals: the writer typed a euro amount (e.g. "€541,500") although the placeholder existed. C003-renewal
+  lost 7 statements, 5 of them this way, so it reads thinner. A writer retry for failed bullets stays in "what I'd
+  do next".

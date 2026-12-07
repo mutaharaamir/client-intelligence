@@ -1,0 +1,365 @@
+{
+  "totals": {
+    "seconds": 13.01,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 18337,
+    "output_tokens": 2444,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.0,
+      "duration_s": 0.278,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.278,
+      "duration_s": 0.008,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Brenmoor League",
+        "status": "resolved",
+        "client_id": "C003",
+        "client_name": "Brenmoor Football League",
+        "score": 0.95,
+        "method": "fuzzy",
+        "candidates": [
+          [
+            "C003",
+            "Brenmoor Football League",
+            0.95
+          ],
+          [
+            "C012",
+            "Redfern Wagers",
+            0.483
+          ],
+          [
+            "C018",
+            "Yarrowby Basketball League",
+            0.475
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.286,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "meeting_prep",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.286,
+      "duration_s": 1.476,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.286,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.288,
+      "duration_s": 0.008,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.296,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 30,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.302,
+      "duration_s": 0.032,
+      "thread": "ThreadPoolExecutor-2_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 47,
+        "rows_used": 96,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.303,
+      "duration_s": 0.017,
+      "thread": "ThreadPoolExecutor-2_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 19,
+        "rows_used": 20,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.303,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.305,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-2_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.306,
+      "duration_s": 1.455,
+      "thread": "ThreadPoolExecutor-2_1",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 963,
+          "output_tokens": 335,
+          "cached": false,
+          "seconds": 1.43,
+          "cost_usd": null,
+          "reply": "{\"claims\": [{\"source\": \"note:N-006\", \"topic\": \"usage\", \"product_id\": \"STREAM\", \"direction\": \"up\", \"stated_magnitude_pct\": null, \"quote\": \"streaming usage is \\\"up massively\\\" since they moved all second-division matches onto our streams this season\"}, {\"source\": \"note:N-006\", \"topic\": \"relationship\", \"product_id\": null, \"direction\": \"up\", \"stated_magnitude_pct\": null, \"quote\": \"they are delighted\"}, {\"source\": \"note:N-006\", \"topic\": \"contract\", \"product_id\": null, \"direction\": \"up\", \"stated_magnitude_pct\": 10, \"quote\": \"Renewal \\\"basically agreed\\\" at around +10%, pending their board.\"}, {\"source\": \"note:N-006\", \"topic\": \"relationship\", \"product_id\": \"INTEGRITY\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Integrity alerts continue to be valued by the league.\"}, {\"source\": \"note:N-007\", \"topic\": \"other\", \"product_id\": \"INTEGRITY\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"two cases escalated to the league disciplinary panel\"}, {\"source\": \"note:N-007\", \"topic\": \"support\", \"product_id\": \"INTEGRITY\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"League happy with reporting format.\"}]}"
+        }
+      ],
+      "info": {
+        "claims": 6,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 1.763,
+      "duration_s": 2.845,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4869,
+          "output_tokens": 363,
+          "cached": false,
+          "seconds": 2.84,
+          "cost_usd": null,
+          "reply": "{\"focus\": \"Lead with the fact that the notice deadline has already lapsed 30 days ago on a non-auto-renewing contract ending in 60 days, so the renewal is now time-critical and the rep should anchor the lunch conversation on urgency and the proposed 10% uplift rather than treat this as a routine close.\", \"lead_findings\": [\"Contract ends in 60 days with no auto-renew and the 90-day notice deadline passed 30 days ago \u2014 the renewal is now a hard deadline, not a soft one (contract.days_to_end, contract.notice_deadline, contract.notice_deadline_passed, contract.auto_renew)\", \"Proposed renewal ARR is a 10% uplift over current ARR, so the commercial director will push on price justification while the rep needs to defend it (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.amount_eur, contract.arr_eur)\", \"STREAM usage is falling sharply \u2014 down ~23% year on year and the only line incurring overage \u2014 the client may challenge STREAM value or the fee at renewal (usage.STREAM.yoy_pct, usage.STREAM.est_overage_eur_12m, usage.STREAM.months_over_included_12m)\", \"Meeting notes are 44 days old and the recent support picture is quiet (1 ticket, 0 open, CSAT 4.14/12m) \u2014 nothing in tickets signals unhappiness, so any satisfaction claims in the notes need checking against the data (notes.latest_age_days, support.open_count, support.csat_avg_12m)\"], \"rep_claims\": [], \"extra_tools\": []}"
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with the fact that the notice deadline has already lapsed 30 days ago on a non-auto-renewing contract ending in 60 days, so the renewal is now time-critical and the rep should anchor the lunch conversation on urgency and the proposed 10% uplift rather than treat this as a routine close.",
+          "lead_findings": [
+            "Contract ends in 60 days with no auto-renew and the 90-day notice deadline passed 30 days ago \u2014 the renewal is now a hard deadline, not a soft one (contract.days_to_end, contract.notice_deadline, contract.notice_deadline_passed, contract.auto_renew)",
+            "Proposed renewal ARR is a 10% uplift over current ARR, so the commercial director will push on price justification while the rep needs to defend it (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.amount_eur, contract.arr_eur)",
+            "STREAM usage is falling sharply \u2014 down ~23% year on year and the only line incurring overage \u2014 the client may challenge STREAM value or the fee at renewal (usage.STREAM.yoy_pct, usage.STREAM.est_overage_eur_12m, usage.STREAM.months_over_included_12m)",
+            "Meeting notes are 44 days old and the recent support picture is quiet (1 ticket, 0 open, CSAT 4.14/12m) \u2014 nothing in tickets signals unhappiness, so any satisfaction claims in the notes need checking against the data (notes.latest_age_days, support.open_count, support.csat_avg_12m)"
+          ],
+          "rep_claims": [],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 4.608,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 111,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 4.608,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-006",
+            "quote": "streaming usage is \"up massively\" since they moved all second-division matches onto our streams this season",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "they are delighted",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Renewal \"basically agreed\" at around +10%, pending their board.",
+            "verdict": "supported"
+          },
+          {
+            "source": "note:N-006",
+            "quote": "Integrity alerts continue to be valued by the league.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-007",
+            "quote": "two cases escalated to the league disciplinary panel",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-007",
+            "quote": "League happy with reporting format.",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 4.608,
+      "duration_s": 6.755,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 7364,
+          "output_tokens": 1536,
+          "cached": false,
+          "seconds": 6.75,
+          "cost_usd": null,
+          "reply": "{\n  \"headline\": [\n    {\n      \"text\": \"Verdict: renewal is time-critical and the client's own words on streaming don't match the data. Contract ends in {{contract.days_to_end}} with no auto-renew, the notice deadline passed {{contract.days_since_notice_deadline}} ago, and the renewal opportunity is still at Proposal.\",\n      \"cites\": [\"contracts:K-0005\"]\n    },\n    {\n      \"text\": \"Notes from the last meeting say STREAM usage is \\\"up massively\\\"; the data says the opposite \u2014 STREAM usage is {{usage.STREAM.yoy_pct}} versus the same months last year. Expect that to come up, and don't repeat the note's framing.\",\n      \"cites\": [\"note:N-006\"]\n    },\n    {\n      \"text\": \"The renewal ask is {{contract.renewal_opp.vs_current_arr_pct}} over current ARR ({{contract.renewal_opp.amount_eur}} vs {{contract.arr_eur}}). The commercial director will push on price; the notes say it is \\\"basically agreed\\\" pending their board.\",\n      \"cites\": [\"note:N-006\"]\n    }\n  ],\n  \"sections\": [\n    {\n      \"title\": \"Where things stand\",\n      \"bullets\": [\n        {\n          \"text\": \"Contract K-0005 ends {{contract.end_date}}; days to end are {{contract.days_to_end}}. It does not auto-renew and the notice deadline was {{contract.notice_deadline}}, which passed {{contract.days_since_notice_deadline}} ago.\",\n          \"cites\": [\"contracts:K-0005\"]\n        },\n        {\n          \"text\": \"One open opportunity: the renewal at {{contract.renewal_opp.stage}}, proposed at {{contract.renewal_opp.amount_eur}} ({{contract.renewal_opp.vs_current_arr_pct}}), expected close {{opp.O-0003.expected_close_date}} \u2014 {{opp.O-0003.days_to_expected_close}} out. Next step per CRM: awaiting client board approval.\",\n          \"cites\": [\"opp:O-0003\"]\n        },\n        {\n          \"text\": \"Nothing is drafted or pending signature \u2014 {{contract.pending_count}} contracts not signed \u2014 so the renewal paperwork still has to move after the board decision.\",\n          \"cites\": [\"contracts:K-0005\"]\n        }\n      ]\n    },\n    {\n      \"title\": \"Usage and support\",\n      \"bullets\": [\n        {\n          \"text\": \"STREAM is the outlier: {{usage.STREAM.yoy_pct}} year on year, at {{usage.STREAM.utilisation_recent}} utilisation, and the only line that went over included volume ({{usage.STREAM.months_over_included_12m}} month in the last year, {{usage.STREAM.est_overage_eur_12m}} in overage). That is the ground the price conversation should stand on.\",\n          \"cites\": []\n        },\n        {\n          \"text\": \"The other three products are steady: INTEGRITY {{usage.INTEGRITY.yoy_pct}} at {{usage.INTEGRITY.utilisation_recent}}, STATS_ARCHIVE {{usage.STATS_ARCHIVE.yoy_pct}} at {{usage.STATS_ARCHIVE.utilisation_recent}}, FAN_INSIGHTS {{usage.FAN_INSIGHTS.yoy_pct}} at {{usage.FAN_INSIGHTS.utilisation_recent}}. No overage on any of them.\",\n          \"cites\": []\n        },\n        {\n          \"text\": \"Support is quiet: {{support.tickets_recent}} ticket in the last {{support.window_days}}, {{support.open_count}} open, no P1s in the last year. Average CSAT over the last year is {{support.csat_avg_12m}} on {{support.csat_n_12m}} responses.\",\n          \"cites\": []\n        },\n        {\n          \"text\": \"The recent tickets that could surface: a STATS_ARCHIVE feed outage and STREAM mobile buffering on second-division matches, both closed with CSAT {{support.csat_avg_recent}} where given.\",\n          \"cites\": [\"ticket:T-0243\", \"ticket:T-0222\"]\n        }\n      ]\n    },\n    {\n      \"title\": \"What they told us\",\n      \"bullets\": [\n        {\n          \"text\": \"The latest note is {{notes.latest_age_days}} old. It records the commercial director saying streaming usage is \\\"up massively\\\" since moving second-division matches onto our streams \u2014 the usage data contradicts this. It also records renewal \\\"basically agreed\\\" around the proposed uplift, pending board approval.\",\n          \"cites\": [\"note:N-006\"]\n        },\n        {\n          \"text\": \"The older note ({{notes.latest_date}} vs the April one) is marked dated; it covers integrity alert volumes and two escalations to the league disciplinary panel. Treat it as background, not current commitments.\",\n          \"cites\": [\"note:N-007\"]\n        },\n        {\n          \"text\": \"Commitment outstanding from the last meeting: Tomas to send renewal paperwork. That has not resulted in a drafted contract yet.\",\n          \"cites\": [\"note:N-006\", \"contracts:K-0005\"]\n        }\n      ]\n    }\n  ],\n  \"check_before_you_go\": [\n    {\n      \"text\": \"Notes say streaming usage is \\\"up massively\\\" \u2014 the data shows STREAM at {{usage.STREAM.yoy_pct}} versus the same months last year. Be ready to explain the gap without contradicting the client flatly; ask which metric they mean (total hours, matched hours, or 2nd-division specific).\",\n      \"cites\": [\"note:N-006\"]\n    }\n  ],\n  \"next_steps\": [\n    {\n      \"text\": \"At lunch, lead with the cliff: contract ends {{contract.end_date}} and notice lapsed {{contract.days_since_notice_deadline}} ago. Get a verbal commitment to board timing so the renewal can close before {{opp.O-0003.expected_close_date}}.\",\n      \"cites\": [\"contracts:K-0005\", \"opp:O-0003\"]\n    },\n    {\n      \"text\": \"Be ready to defend the {{contract.renewal_opp.vs_current_arr_pct}} uplift: cite INTEGRITY, STATS_ARCHIVE and FAN_INSIGHTS growth and the STREAM overage, and flag the contract lines by annual fee if asked for a breakdown.\",\n      \"cites\": []\n    },\n    {\n      \"text\": \"Ask the commercial director directly whether the \\\"up massively\\\" comment referred to something other than our STREAM hours, and correct the note after the meeting if not.\",\n      \"cites\": [\"note:N-006\"]\n    },\n    {\n      \"text\": \"Send the renewal paperwork as promised in the September note, and push the opportunity out of Proposal once board approval is confirmed.\",\n      \"cites\": [\"note:N-006\", \"opp:O-0003\"]\n    }\n  ],\n  \"appendix\": []\n}"
+        }
+      ],
+      "info": {
+        "malformed_items_dropped": []
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 11.364,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "19 statements checked, 18 passed, 1 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 1
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 11.365,
+      "duration_s": 1.635,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 5141,
+          "output_tokens": 210,
+          "cached": false,
+          "seconds": 1.63,
+          "cost_usd": null,
+          "reply": "{\"flags\": [{\"id\": \"s6\", \"problem\": \"Says \\\"0 contracts not signed\\\" implying nothing drafted, but the cited fact is only 'Contracts drafted but not signed' count and doesn't support the claim that nothing is drafted.\"}, {\"id\": \"s7\", \"problem\": \"Calls STREAM the 'only line that went over included volume', asserting all products' overage status while the cited evidence only covers STREAM.\"}, {\"id\": \"s8\", \"problem\": \"States 'No overage on any of them' when the cited facts are only YoY change and utilisation, with no overage data.\"}, {\"id\": \"s9\", \"problem\": \"Claims 'no P1s in the last year' but no cited fact covers P1 incidents.\"}, {\"id\": \"s12\", \"problem\": \"Labels the note 'dated'/older and background-only, but 2026-09-18 is the most recent meeting note per the cited fact.\"}]}"
+        }
+      ],
+      "info": {
+        "flags": 5
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 13.0,
+      "duration_s": 0.013,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}

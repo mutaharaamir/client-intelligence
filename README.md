@@ -10,8 +10,12 @@ uv run brief "Halden Bet" at_risk --context "Usage feels down and they have been
 #   briefing: out/C001_at_risk/briefing.md   evidence: .../evidence.json   trace: .../trace.json
 ```
 
-Eval runs are kept per model under [`eval/runs/`](eval/runs/), each with a write-up, results and all 11 sample
-briefings:
+**Final outputs: [`sample_outputs/`](sample_outputs/)**. The 11-case matrix run fresh on DeepSeek on the
+final code passes **11/11**, with 23 statements removed by the verifier and 25 flagged. Each case has its
+briefing, verification.md, evidence and trace.
+
+Earlier eval runs are kept per model under [`eval/runs/`](eval/runs/), each with a write-up, results and all
+11 sample briefings:
 - **[DeepSeek](eval/runs/deepseek/)** (`deepseek-chat` through the `openai` API adapter): run 2, with
   numbered `[n]` citations and a Sources table. **[Run 3](eval/runs/deepseek-run3/)** repeats it after the
   verifier and day-count fixes: 9/11, with both failures from writer variance (write-up in the folder).
@@ -260,6 +264,10 @@ sections, which three re-runs did not reproduce. I then made the writer salvage 
 bullet and saved raw replies in `trace.json`. A targeted re-run of the two cases
 ([`eval/runs/deepseek-run4/`](eval/runs/deepseek-run4/)) passed both, though neither reply needed salvaging.
 
+**Final run** ([`sample_outputs/`](sample_outputs/)): the full matrix again on DeepSeek, with `--no-cache`, on
+the final code. It passed **11/11**, with 23 removals and 25 flags, and no unsupported number in any briefing.
+Most removals were the writer typing a euro amount instead of its placeholder.
+
 **Case matrix (11 runs)**: full write-up in [`eval/runs/haiku/`](eval/runs/haiku/), raw output in
 [`eval/runs/haiku/results.md`](eval/runs/haiku/results.md). There were three rounds, with fixes in between. The final run:
 
@@ -334,6 +342,11 @@ After a real run, the `briefing-reviewer` subagent is meant to audit the briefin
 3. **Briefing quality:** shorter, tighter writing (briefings are 860–1,400 words, more than one page), and a
    more visual layout, such as per-product usage sparklines and a risk or renewal gauge at the top.
 4. **Writer robustness:**
+   - **Stop the writer typing euro amounts.** This was the main weakness in the
+     [final run](sample_outputs/). The writer often typed an amount such as "€541,500" in C001-renewal even
+     though its placeholder (`{{contract.renewal_opp.amount_eur}}`) existed, so the verifier removed the
+     statement. C003-renewal lost 7 statements, 5 of them this way, and reads thinner than the others. A
+     clearer prompt rule for money, or the repair pass below, would fix it.
    - **A repair pass for removed bullets.** Today a failing bullet is removed, never repaired, so a briefing
      can lose a useful point when the writer slips (18 removals across the 11 DeepSeek cases). One targeted
      second writer call, limited to the removed bullets and verified like the rest, could recover them.

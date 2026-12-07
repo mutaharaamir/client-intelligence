@@ -1,0 +1,401 @@
+{
+  "totals": {
+    "seconds": 15.33,
+    "llm_calls": 4,
+    "llm_calls_cached": 0,
+    "input_tokens": 21139,
+    "output_tokens": 2715,
+    "cost_usd": null
+  },
+  "stages": [
+    {
+      "name": "preflight",
+      "start_s": 0.05,
+      "duration_s": 0.316,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "provider": "openai (deepseek-chat) via https://api.deepseek.com"
+      },
+      "error": null
+    },
+    {
+      "name": "resolve_client",
+      "start_s": 0.366,
+      "duration_s": 0.004,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "query": "Halden Bet",
+        "status": "resolved",
+        "client_id": "C001",
+        "client_name": "Halden Bet",
+        "score": 1.0,
+        "method": "exact_name",
+        "candidates": []
+      },
+      "error": null
+    },
+    {
+      "name": "trigger_config",
+      "start_s": 0.37,
+      "duration_s": 0.015,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "trigger": "at_risk",
+        "required_tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "parallel_tools_and_extractor",
+      "start_s": 0.385,
+      "duration_s": 2.135,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "tools": [
+          "client_profile",
+          "data_quality",
+          "contract_status",
+          "usage_trend",
+          "support_summary",
+          "opportunities",
+          "meeting_notes"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tool:client_profile",
+      "start_s": 0.386,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 7,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:data_quality",
+      "start_s": 0.387,
+      "duration_s": 0.013,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 1,
+        "rows_used": 0,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:contract_status",
+      "start_s": 0.392,
+      "duration_s": 0.007,
+      "thread": "ThreadPoolExecutor-0_1",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 32,
+        "rows_used": 2,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:usage_trend",
+      "start_s": 0.4,
+      "duration_s": 0.033,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 47,
+        "rows_used": 96,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:support_summary",
+      "start_s": 0.403,
+      "duration_s": 0.012,
+      "thread": "ThreadPoolExecutor-0_2",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 22,
+        "rows_used": 14,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:opportunities",
+      "start_s": 0.412,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_3",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 4,
+        "rows_used": 1,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "tool:meeting_notes",
+      "start_s": 0.433,
+      "duration_s": 0.001,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [],
+      "info": {
+        "ok": true,
+        "facts": 3,
+        "rows_used": 3,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "name": "llm:extractor",
+      "start_s": 0.433,
+      "duration_s": 2.086,
+      "thread": "ThreadPoolExecutor-0_0",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 1156,
+          "output_tokens": 613,
+          "cached": false,
+          "seconds": 2.08,
+          "cost_usd": null,
+          "reply": "{\"claims\": [{\"source\": \"note:N-003\", \"topic\": \"competitor\", \"product_id\": \"ODDS_LIVE\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"trialling another in-play odds supplier \\\"for two leagues\\\" since the summer\"}, {\"source\": \"note:N-003\", \"topic\": \"contract\", \"product_id\": \"ODDS_LIVE\", \"direction\": \"down\", \"stated_magnitude_pct\": null, \"quote\": \"Procurement wants pricing for a reduced in-play scope at renewal.\"}, {\"source\": \"note:N-003\", \"topic\": \"contract\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Budget pressure from their finance team.\"}, {\"source\": \"note:N-003\", \"topic\": \"relationship\", \"product_id\": \"LIVE_DATA\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Still positive about the live data feed and pre-match odds.\"}, {\"source\": \"note:N-002\", \"topic\": \"support\", \"product_id\": \"ODDS_LIVE\", \"direction\": \"down\", \"stated_magnitude_pct\": null, \"quote\": \"Complaints about in-play price delays during the busy June fixtures.\"}, {\"source\": \"note:N-002\", \"topic\": \"support\", \"product_id\": \"ODDS_LIVE\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Asked for a written explanation and service credits.\"}, {\"source\": \"note:N-002\", \"topic\": \"relationship\", \"product_id\": null, \"direction\": \"down\", \"stated_magnitude_pct\": null, \"quote\": \"Tone noticeably cooler than last quarter.\"}, {\"source\": \"note:N-001\", \"topic\": \"relationship\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Good quarter overall.\"}, {\"source\": \"note:N-001\", \"topic\": \"relationship\", \"product_id\": \"ODDS_LIVE\", \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"Trading team happy with in-play coverage and pre-match pricing.\"}, {\"source\": \"note:N-001\", \"topic\": \"contract\", \"product_id\": null, \"direction\": null, \"stated_magnitude_pct\": null, \"quote\": \"They raised the price increase at the last renewal again but accepted it \\\"for now\\\".\"}, {\"source\": \"note:N-001\", \"topic\": \"intent\", \"product_id\": \"STREAM\", \"direction\": \"up\", \"stated_magnitude_pct\": null, \"quote\": \"Interest in more streaming for lower leagues next year, nothing concrete.\"}]}"
+        }
+      ],
+      "info": {
+        "claims": 11,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "llm:planner",
+      "start_s": 2.52,
+      "duration_s": 4.014,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 4992,
+          "output_tokens": 401,
+          "cached": false,
+          "seconds": 4.01,
+          "cost_usd": null,
+          "reply": "{\"focus\": \"Lead with a high risk verdict: a steep, broad-based usage decline and a collapse in support experience are compounded by a renewal already in negotiation at well below current ARR, with the auto-renew notice deadline now only a month away.\", \"lead_findings\": [\"usage falling sharply and consistently across the two biggest live products, well below contracted volume (usage.ODDS_LIVE.yoy_pct, usage.LIVE_DATA.yoy_pct, usage.ODDS_LIVE.utilisation_recent, usage.LIVE_DATA.utilisation_recent)\", \"support experience has deteriorated badly in the last quarter \u2014 P1s and latency tickets surging, CSAT very low (support.p1_recent, support.category.latency_recent, support.tickets_change_pct, support.csat_avg_recent, support.open_count)\", \"renewal is already in negotiation at a proposed ARR far below current contract value, so churn or downsell risk is live, not hypothetical (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, contract.renewal_opp.stage)\", \"auto-renew notice deadline is imminent and expected close is well after it, creating a decision window the rep must lead (contract.days_to_notice_deadline, contract.notice_deadline, contract.auto_renew, opp.O-0001.days_to_expected_close)\"], \"rep_claims\": [{\"source\": \"rep_context\", \"topic\": \"usage\", \"product_id\": null, \"direction\": \"down\", \"stated_magnitude_pct\": null, \"quote\": \"Usage feels down\"}, {\"source\": \"rep_context\", \"topic\": \"relationship\", \"product_id\": null, \"direction\": \"down\", \"stated_magnitude_pct\": null, \"quote\": \"they have been complaining\"}], \"extra_tools\": []}"
+        }
+      ],
+      "info": {
+        "plan": {
+          "focus": "Lead with a high risk verdict: a steep, broad-based usage decline and a collapse in support experience are compounded by a renewal already in negotiation at well below current ARR, with the auto-renew notice deadline now only a month away.",
+          "lead_findings": [
+            "usage falling sharply and consistently across the two biggest live products, well below contracted volume (usage.ODDS_LIVE.yoy_pct, usage.LIVE_DATA.yoy_pct, usage.ODDS_LIVE.utilisation_recent, usage.LIVE_DATA.utilisation_recent)",
+            "support experience has deteriorated badly in the last quarter \u2014 P1s and latency tickets surging, CSAT very low (support.p1_recent, support.category.latency_recent, support.tickets_change_pct, support.csat_avg_recent, support.open_count)",
+            "renewal is already in negotiation at a proposed ARR far below current contract value, so churn or downsell risk is live, not hypothetical (contract.renewal_opp.vs_current_arr_pct, contract.renewal_opp.vs_current_arr_eur, contract.renewal_opp.stage)",
+            "auto-renew notice deadline is imminent and expected close is well after it, creating a decision window the rep must lead (contract.days_to_notice_deadline, contract.notice_deadline, contract.auto_renew, opp.O-0001.days_to_expected_close)"
+          ],
+          "rep_claims": [
+            {
+              "source": "rep_context",
+              "topic": "usage",
+              "product_id": null,
+              "direction": "down",
+              "stated_magnitude_pct": null,
+              "quote": "Usage feels down"
+            },
+            {
+              "source": "rep_context",
+              "topic": "relationship",
+              "product_id": null,
+              "direction": "down",
+              "stated_magnitude_pct": null,
+              "quote": "they have been complaining"
+            }
+          ],
+          "extra_tools": []
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "name": "fact_table",
+      "start_s": 6.535,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "facts": 116,
+        "issues": 1,
+        "tool_errors": {}
+      },
+      "error": null
+    },
+    {
+      "name": "claim_checks",
+      "start_s": 6.535,
+      "duration_s": 0.0,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "verdicts": [
+          {
+            "source": "note:N-003",
+            "quote": "trialling another in-play odds supplier \"for two leagues\" since the summer",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-003",
+            "quote": "Procurement wants pricing for a reduced in-play scope at renewal.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-003",
+            "quote": "Budget pressure from their finance team.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-003",
+            "quote": "Still positive about the live data feed and pre-match odds.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-002",
+            "quote": "Complaints about in-play price delays during the busy June fixtures.",
+            "verdict": "contradicted"
+          },
+          {
+            "source": "note:N-002",
+            "quote": "Asked for a written explanation and service credits.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-002",
+            "quote": "Tone noticeably cooler than last quarter.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "Good quarter overall.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "Trading team happy with in-play coverage and pre-match pricing.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "They raised the price increase at the last renewal again but accepted it \"for now\".",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "note:N-001",
+            "quote": "Interest in more streaming for lower leagues next year, nothing concrete.",
+            "verdict": "uncheckable"
+          },
+          {
+            "source": "rep_context",
+            "quote": "Usage feels down",
+            "verdict": "partly_supported"
+          },
+          {
+            "source": "rep_context",
+            "quote": "they have been complaining",
+            "verdict": "uncheckable"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "llm:writer",
+      "start_s": 6.535,
+      "duration_s": 7.055,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 8789,
+          "output_tokens": 1596,
+          "cached": false,
+          "seconds": 7.05,
+          "cost_usd": null,
+          "reply": "{\"headline\": [{\"text\": \"Risk is high. Usage in the two biggest live products is down sharply year on year, support experience has collapsed, and the renewal in negotiation is priced well below current ARR while the auto-renew notice deadline is only {{contract.days_to_notice_deadline}} away.\", \"cites\": []}, {\"text\": \"What must happen: get a signed renewal or a priced reduced-scope option agreed before {{contract.notice_deadline}}, or the contract auto-renews at current terms and the customer escalates.\", \"cites\": [\"contracts:K-0002\"]}], \"sections\": [{\"title\": \"Risk assessment\", \"bullets\": [{\"text\": \"Hard data: the open renewal opportunity sits in {{contract.renewal_opp.stage}} at {{contract.renewal_opp.amount_eur}}, which is {{contract.renewal_opp.vs_current_arr_pct}} versus current ARR of {{contract.arr_eur}}.\", \"cites\": [\"opp:O-0001\"]}, {\"text\": \"Hard data: contract K-0002 auto-renews unless notice is given; notice deadline is {{contract.notice_deadline}} ({{contract.days_to_notice_deadline}} away) and the opportunity's expected close is {{opp.O-0001.expected_close_date}}, {{opp.O-0001.days_to_expected_close}} later.\", \"cites\": [\"contracts:K-0002\", \"opp:O-0001\"]}, {\"text\": \"Hard data: support experience has deteriorated badly \u2014 tickets opened in the last {{support.window_days}} rose {{support.tickets_change_pct}} versus the window before, with {{support.p1_recent}} P1s, and average CSAT is {{support.csat_avg_recent}}.\", \"cites\": []}, {\"text\": \"Notes say: the head of trading is trialling another in-play odds supplier for two leagues since the summer, and procurement wants pricing for a reduced in-play scope due to budget pressure. Treat as real but unverified.\", \"cites\": [\"note:N-003\"]}]}, {\"title\": \"Usage trend\", \"bullets\": [{\"text\": \"ODDS_LIVE is the largest decline: {{usage.ODDS_LIVE.yoy_pct}} year on year, at {{usage.ODDS_LIVE.utilisation_recent}} of included volume in the recent window.\", \"cites\": []}, {\"text\": \"LIVE_DATA is close behind at {{usage.LIVE_DATA.yoy_pct}} year on year, at {{usage.LIVE_DATA.utilisation_recent}} utilisation \u2014 both big live products are running well below contracted volume.\", \"cites\": []}, {\"text\": \"STREAM is down {{usage.STREAM.yoy_pct}} and ODDS_PRE is roughly flat at {{usage.ODDS_PRE.yoy_pct}}, with ODDS_PRE the most fully used at {{usage.ODDS_PRE.utilisation_recent}}.\", \"cites\": []}, {\"text\": \"The cut in live volume matches the competitor trial and reduced in-play scope ask, so this looks like substitution rather than a general market dip.\", \"cites\": [\"note:N-003\"]}]}, {\"title\": \"Support & relationship\", \"bullets\": [{\"text\": \"Ticket volume in the last {{support.window_days}} is {{support.tickets_recent}} versus {{support.tickets_previous}} in the prior window ({{support.tickets_change_pct}}).\", \"cites\": []}, {\"text\": \"The last {{support.window_days}} include {{support.p1_recent}} P1s, with {{support.category.latency_recent}} latency tickets and {{support.category.outage_recent}} outage ticket; {{support.open_count}} tickets are still open.\", \"cites\": [\"ticket:T-0284\", \"ticket:T-0279\"]}, {\"text\": \"CSAT is {{support.csat_avg_recent}} on {{support.csat_n_recent}} responses in the last {{support.window_days}} \u2014 the worst signal in the account.\", \"cites\": []}, {\"text\": \"Both open tickets are product-critical: a P1 in-play latency spike on ODDS_LIVE and a P2 on missing corner and card events in LIVE_DATA.\", \"cites\": [\"ticket:T-0284\", \"ticket:T-0279\"]}, {\"text\": \"Notes say the tone went noticeably cooler in the June service call and the customer asked for a written explanation and service credits; the most recent note is dated {{notes.latest_date}}, {{notes.latest_age_days}} old.\", \"cites\": [\"note:N-002\", \"note:N-003\"]}]}], \"check_before_you_go\": [{\"text\": \"The service call note says complaints were about in-play price delays in June \u2014 but ticket volume actually rose {{support.tickets_change_pct}} versus the prior window ({{support.tickets_recent}} vs {{support.tickets_previous}}). Did you under-read the service problem last quarter?\", \"cites\": [\"note:N-002\"]}, {\"text\": \"Your read that usage feels down is only partly right: LIVE_DATA at {{usage.LIVE_DATA.yoy_pct}} and ODDS_LIVE at {{usage.ODDS_LIVE.yoy_pct}} are down hard, but ODDS_PRE is {{usage.ODDS_PRE.yoy_pct}} and STREAM is {{usage.STREAM.yoy_pct}} \u2014 don't over-generalise the decline.\", \"cites\": []}, {\"text\": \"The latest note ({{notes.latest_date}}) is {{notes.latest_age_days}} old \u2014 has the competitor trial, procurement's reduced-scope ask or the open P1 escalated since?\", \"cites\": [\"note:N-003\"]}], \"next_steps\": [{\"text\": \"Before {{contract.notice_deadline}}: send procurement a priced reduced in-play scope option against the {{contract.renewal_opp.amount_eur}} proposal and get written agreement on whether they intend to serve notice.\", \"cites\": [\"contracts:K-0002\", \"opp:O-0001\", \"note:N-003\"]}, {\"text\": \"Today: escalate the open P1 in-play latency ticket and the open LIVE_DATA data-accuracy ticket to support leadership and give the customer named owners and a fix date.\", \"cites\": [\"ticket:T-0284\", \"ticket:T-0279\"]}, {\"text\": \"This week: reconcile the {{contract.renewal_opp.vs_current_arr_eur}} gap between current ARR and the proposed renewal, and decide with your manager what concession (scope, credits, term) you can offer to close before {{opp.O-0001.expected_close_date}}.\", \"cites\": [\"opp:O-0001\"]}, {\"text\": \"Within days: book a session with the head of trading to size the competitor trial and what would win back the two leagues, using the live volume decline ({{usage.ODDS_LIVE.yoy_pct}} ODDS_LIVE, {{usage.LIVE_DATA.yoy_pct}} LIVE_DATA) as the framing.\", \"cites\": [\"note:N-003\"]}, {\"text\": \"Before the call: check whether the SLA credit terms requested in June were ever paid or answered, and bring a remediation summary.\", \"cites\": [\"note:N-002\"]}], \"appendix\": []}"
+        }
+      ],
+      "info": {
+        "malformed_items_dropped": []
+      },
+      "error": null
+    },
+    {
+      "name": "verify:deterministic",
+      "start_s": 13.59,
+      "duration_s": 0.002,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {
+        "summary": "23 statements checked, 23 passed, 0 removed, semantic check not run",
+        "conflict_bullets_added_by_code": 0
+      },
+      "error": null
+    },
+    {
+      "name": "llm:semantic_verifier",
+      "start_s": 13.593,
+      "duration_s": 1.72,
+      "thread": "MainThread",
+      "llm_calls": [
+        {
+          "model": "deepseek-flash",
+          "input_tokens": 6202,
+          "output_tokens": 105,
+          "cached": false,
+          "seconds": 1.72,
+          "cost_usd": null,
+          "reply": "{\"flags\": [{\"id\": \"s1\", \"problem\": \"The cited evidence only supports the notice-deadline fact; the usage decline, support collapse, and below-ARR renewal pricing claims are not backed by any cited facts in this statement's evidence.\"}, {\"id\": \"s10\", \"problem\": \"The note only reports a competitor trial and reduced-scope ask; the conclusion that the cut is substitution rather than market dip is the author's opinion, not data in the cited note.\"}]}"
+        }
+      ],
+      "info": {
+        "flags": 2
+      },
+      "error": null
+    },
+    {
+      "name": "render",
+      "start_s": 15.313,
+      "duration_s": 0.014,
+      "thread": "MainThread",
+      "llm_calls": [],
+      "info": {},
+      "error": null
+    }
+  ]
+}
